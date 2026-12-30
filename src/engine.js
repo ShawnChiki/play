@@ -61,8 +61,16 @@ const FSD=`in vec2 vT;in vec4 vC;in vec3 vW;uniform sampler2D uT;uniform vec4 uC
 
 /* coloured glass: multiplies what is behind it, so overlaps mix like ink */
 const FSG=`in vec3 vN,vW;in vec4 vC,vL;uniform vec3 uEye;out vec4 o;void main(){vec3 n=normalize(vN),v=normalize(uEye-vW);float f=1.-abs(dot(n,v));o=vec4(mix(vec3(1.),vC.rgb,clamp(vC.a*(.55+.45*f*f)+.35*pow(f,6.),0.,1.)),1.);}`;
+/* an old television picture: torn lines, colour fringes, static in any quarter of the screen */
+const FSV=`in vec3 vP;uniform sampler2D uT;uniform float uTime,uG;uniform vec4 uSt;out vec4 o;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 u=vP.xy+.5;float g=uG,t=uTime,row=floor(u.y*60.),k=h(vec2(row,floor(t*13.)));u.x+=step(1.-g*.45,k)*(h(vec2(row,floor(t*13.)+3.))-.5)*.3*g+sin(u.y*8.+t*2.5)*.0025*(1.+9.*g);
+vec2 b=floor(u*vec2(9.,7.));if(h(b+floor(t*7.))<g*.16)u+=(vec2(h(b+1.),h(b+2.))-.5)*.22;float s=.0025+.016*g;vec2 v=vec2(u.x,1.-u.y);
+vec3 c=vec3(texture(uT,v+vec2(s,0.)).r,texture(uT,v).g,texture(uT,v-vec2(s,0.)).b);float q=u.x<.5?(u.y>.5?uSt.x:uSt.z):(u.y>.5?uSt.y:uSt.w);
+float n=h(floor(vP.xy*vec2(230.,160.))+floor(t*30.)*.37);c=mix(c,vec3(n),clamp(q+.05+.1*g,0.,1.));c*=.86+.14*sin(vP.y*620.);c*=1.+.16*smoothstep(.12,0.,abs(fract(vP.y*.9+t*.16)-.5));
+vec2 e=abs(vP.xy)*2.;c*=1.-.55*pow(max(e.x,e.y),7.);c+=.10*smoothstep(.22,0.,length((vP.xy-vec2(-.27,.3))*vec2(1.,1.7)));o=vec4(c*1.12,1.);}`;
+const VSV=`layout(location=0)in vec3 aP;uniform mat4 uM;out vec3 vP;void main(){vP=aP;gl_Position=uM*vec4(aP,1.);}`;
 const glass=[],putGlass=(m,mat,c,a=.8)=>glass.push([m,mat,c,a]);
-let P1,P2,P3,P4,shTex,shFbo,atlasTex;const SH=2048;
+let P1,P2,P3,P4,P5,shTex,shFbo,atlasTex;const SH=2048;
 
 /* ---------- shapes ---------- */
 const meshes=[];
@@ -136,7 +144,7 @@ const FACES={front:Q0,back:qaxis(0,1,0,PI),left:qaxis(0,1,0,-PI/2),right:qaxis(0
 /* print on a face of a turned object: off = middle of that face in the object's own space */
 const printOn=(t,p,q,face,off,w,h,c,a)=>print(t,add(p,qrot(q,off)),qmul(q,FACES[face]),w,h,c,a);
 
-function initGL(){if(!gl)return false;P1=program(VS,FS);P2=program(VSS,FSS);P3=program(VSD,FSD);P4=program(VS,FSG);
+function initGL(){if(!gl)return false;P1=program(VS,FS);P2=program(VSS,FSS);P3=program(VSD,FSD);P4=program(VS,FSG);P5=program(VSV,FSV);
   shTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shTex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SH,SH);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   shFbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,shFbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shTex,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   makeShapes();
@@ -166,12 +174,17 @@ function render(o){
   const live=meshes.filter(m=>m.data.length);live.forEach(m=>m.upload());
   const R=o.shadow||12,c=o.shadowAt||cam.tgt,sun=o.sun||SUN,LV=look(add(c,sun,60),c,[0,0,-1]),LP=[1/R,0,0,0,0,1/R,0,0,0,0,-1/60,0,0,0,-1,1],LVP=mmul(LP,LV),clip=o.clip||NOCLIP;
   gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,shFbo);gl.viewport(0,0,SH,SH);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P2.p);gl.uniformMatrix4fv(P2.u.uLVP,false,LVP);gl.uniform4fv(P2.u.uClip,clip);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);live.forEach(m=>m!==S.ground&&m.draw());gl.disable(gl.POLYGON_OFFSET_FILL);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,shFbo);gl.viewport(0,0,SH,SH);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P2.p);gl.uniformMatrix4fv(P2.u.uLVP,false,LVP);gl.uniform4fv(P2.u.uClip,o.shadowClip||clip);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);live.forEach(m=>m!==S.ground&&m.draw());gl.disable(gl.POLYGON_OFFSET_FILL);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.clearColor(...o.bgc,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const u=P1.u;gl.useProgram(P1.p);gl.uniformMatrix4fv(u.uVP,false,cam.VP);gl.uniformMatrix4fv(u.uLVP,false,LVP);gl.uniform3fv(u.uBg,o.bgc);gl.uniform3fv(u.uTint,o.tint||[.50,.44,.62]);gl.uniform3fv(u.uSun,sun);gl.uniform3fv(u.uEye,cam.eye);gl.uniform4fv(u.uClip,clip);gl.uniform4fv(u.uCap,o.cap||[0,0,0,0]);gl.uniform3fv(u.uFog,o.fog||[0,0,0]);
   const pr=o.prims;gl.uniform1i(u.uNP,pr?pr.n:0);if(pr){gl.uniform4fv(u.uPA,pr.A);gl.uniform4fv(u.uPB,pr.B)}gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shTex);gl.uniform1i(u.uSh,0);live.forEach(m=>m.draw());
+  if(o.tv){const t=o.tv;gl.useProgram(P5.p);gl.activeTexture(gl.TEXTURE2);if(!t.tex){t.tex=gl.createTexture();t.fresh=true}gl.bindTexture(gl.TEXTURE_2D,t.tex);if(t.fresh){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,t.canvas);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);t.fresh=false}
+    gl.uniform1i(P5.u.uT,2);gl.uniform1f(P5.u.uTime,t.time%600);gl.uniform1f(P5.u.uG,t.glitch);gl.uniform4fv(P5.u.uSt,t.stat);gl.uniformMatrix4fv(P5.u.uM,false,mmul(cam.VP,t.mat));gl.bindVertexArray(t.mesh.vao);gl.drawElements(gl.TRIANGLES,t.mesh.n,gl.UNSIGNED_INT,0)}
   if(glass.length){gl.useProgram(P4.p);gl.uniformMatrix4fv(P4.u.uVP,false,cam.VP);gl.uniform3fv(P4.u.uEye,cam.eye);gl.enable(gl.BLEND);gl.blendFunc(gl.DST_COLOR,gl.ZERO);gl.depthMask(false);gl.enable(gl.CULL_FACE);const ms=new Set(glass.map(g=>g[0]));for(const g of glass)put(...g);glass.length=0;for(const m of ms){m.upload();m.draw()}gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true)}
   if(decals.length){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,atlasTex);if(words.dirty){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,wctx.canvas);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);words.dirty=false}
     const a=new Float32Array(decals),n=a.length/24;decals=[];gl.bindBuffer(gl.ARRAY_BUFFER,dbuf);if(a.length>dcap){dcap=a.length*2;gl.bufferData(gl.ARRAY_BUFFER,dcap*4,gl.DYNAMIC_DRAW)}gl.bufferSubData(gl.ARRAY_BUFFER,0,a);
     gl.useProgram(P3.p);gl.uniformMatrix4fv(P3.u.uVP,false,cam.VP);gl.uniform4fv(P3.u.uClip,clip);gl.uniform1i(P3.u.uT,1);if(o.wordsOnTop)gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(dvao);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);gl.depthMask(true)}
   gl.bindVertexArray(null)}
+/* photograph one thing on a plain colour: returns nothing, draws it into a 2D canvas */
+function snap(id,turnBy,bg,ctx,x,y,w,h){const keep={...cam};Object.assign(cam,{yaw:0,pitch:.28,dist:6.4,fov:.6,tgt:[0,.5,0],need:0});const o={bgc:bg,shadow:2.2,tint:[.6,.55,.72]};camera(o);put(S.ground,xf([0,0,0]),bg);putThing(id,[0,0,0],qaxis(0,1,0,turnBy));render(o);
+  const ch=H*.37,cw=ch*w/h;ctx.drawImage(canvas,(.5+railOf()/2)*W-cw/2,(.5-liftOf()/2)*H-ch*.56,cw,ch,x,y,w,h);Object.assign(cam,keep)}

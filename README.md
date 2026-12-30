@@ -6,26 +6,28 @@ Shawn Chiki is an artist, sculptor and architect who designs one-of-a-kind plays
 
 ## This repo
 
-Eight options for an interactive 3D front page. Each one has a tab and its own link:
+Six options for an interactive 3D front page. Each one has a tab and its own link:
 
 | | Option | What you do |
 |---|---|---|
 | 1 | [Pile](https://shawnchiki.github.io/play/#pile) | Throw foam blocks around; named ones turn to face you |
-| 2 | [Sandbox](https://shawnchiki.github.io/play/#sandbox) | Dig, pour, build castles, move the toys |
-| 3 | [Skate](https://shawnchiki.github.io/play/#skate) | Skate a park where every edge can be ground on |
-| 4 | [Climb](https://shawnchiki.github.io/play/#climb) | Climb a tower, one floor per category |
-| 6 | [Knobs](https://shawnchiki.github.io/play/#knobs) | Turn up qualities like Built or Sound to find projects |
-| 8 | [Balloons](https://shawnchiki.github.io/play/#balloons) | Turn overlapping balloons through hidden dimensions |
-| 9 | [Pipes](https://shawnchiki.github.io/play/#pipes) | Watch 3D pipes grow, and hear them |
-| 0 | [Slice](https://shawnchiki.github.io/play/#slice) | Cut through a lump full of rooms, tunnels and creatures |
+| 2 | [Sandbox](https://shawnchiki.github.io/play/#sandbox) | Pour sand, dig, build castles, move the toys |
+| 3 | [Climb](https://shawnchiki.github.io/play/#climb) | Climb a tower, one floor per category |
+| 4 | [TV](https://shawnchiki.github.io/play/#tv) | Mix eight knobs and a glitchy old TV shows the four projects that match |
+| 5 | [Web](https://shawnchiki.github.io/play/#web) | A rhizome of every project, pulled together by shared tags |
+| 6 | [Slice](https://shawnchiki.github.io/play/#slice) | Cut through a lump full of rooms, then go inside and take the tunnels |
 
-Slide (5) and Grow (7) are put away in `src/parked/`. Move a file back into `src/options/` to bring it back.
+Skate, Slide, Grow, Balloons and Pipes are put away in `src/parked/`. Move a file back into `src/options/` to bring it back. Tabs number themselves in file order.
 
 ## Editing it
 
 - **Words and projects:** `src/page.html`. Each project is an `<article>`. The 3D scenes read their words from there.
-- **A project's qualities:** the `data-q` list on each project line. Knobs and Balloons use them.
+- **A project's qualities:** the `data-q` list on each project line. The TV's knobs use them.
+- **A project's tags:** the `data-t` list. The Web uses them.
+- **A project's picture:** add `data-img="img/name.jpg"` to its line. It shows on the TV and on the project's card.
 - **The little 3D models:** `src/things.js`.
 - **One option:** its own file in `src/options/`.
 - **Buttons, tabs and cards:** `src/style.css`.
 - Then run `python3 build.py`, which joins everything into `index.html`.
+
+Every push to `main` publishes the site through `.github/workflows/publish.yml`.

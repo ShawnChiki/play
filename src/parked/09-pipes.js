@@ -1,4 +1,4 @@
-/* 9 PIPES: 3D pipes that grow through space, like the old Windows screen saver. One pipe per category, with its sign on the line. */
+/* PIPES: 3D pipes that grow through space, like the old Windows screen saver. One pipe per category, with its sign on the line. */
 OPT.push((()=>{
   const G=[13,8,9],U=1.25;let full,pipes=[],tick=0,on=false,ac=null,out,fade=1,rest=0,hot=null,dead=0;
   const DIR=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],key=p=>p[0]+G[0]*(p[1]+G[1]*p[2]),ok=p=>p.every((v,i)=>v>=0&&v<G[i])&&!full[key(p)],W=p=>p.map((v,i)=>(v-(G[i]-1)/2)*U);
@@ -11,7 +11,7 @@ OPT.push((()=>{
     o.d=d;const q=add(a,d);full[key(q)]=1;o.pts.push(q);o.grow=0;const L=o.pts.length;/* its sign goes where the pipe comes to the outside */
     if(!o.sign&&L>o.want&&(q[2]>=G[2]-2||q[2]<2||q[1]>=G[1]-2||q[0]<2||q[0]>=G[0]-2)&&pipes.every(k=>!k.sign||len(sub(k.sign,q))>2.6)){o.sign=q;note(floor(rnd(5))+10,.9)}}
   const sq=()=>qmul(qaxis(0,1,0,cam.yaw),qaxis(1,0,0,-cam.pitch));
-  return{id:'pipes',n:'9',name:'Pipes',bg:'#0a0a0a',ink:'#fff',edge:'#fff',font:'N5L',hint:'Drag to fly around the pipes. Click one to open it. With sound on they write their own tune.',touchHint:'Drag to fly around the pipes. Tap one to open it. With sound on they write their own tune.',cam:{pitch:.22,dist:27,need:19,yaw:.35,tgt:[0,-.1,0]},shadow:12,pmin:-1.2,pmax:1.2,tint:[.42,.42,.52],
+  return{id:'pipes',name:'Pipes',bg:'#0a0a0a',ink:'#fff',edge:'#fff',font:'N5L',hint:'Drag to fly around the pipes. Click one to open it. With sound on they write their own tune.',touchHint:'Drag to fly around the pipes. Tap one to open it. With sound on they write their own tune.',cam:{pitch:.22,dist:27,need:19,yaw:.35,tgt:[0,-.1,0]},shadow:12,pmin:-1.2,pmax:1.2,tint:[.42,.42,.52],
     tools:[{label:()=>on?'Sound is on':'Turn sound on',on:()=>on,do:sound},{label:'New pipes',do:begin}],
     init(){this.mk=S.ball;begin();if(calm)for(let i=0;i<40;i++)pipes.forEach(o=>o.done||step1(o))},
     step(dt){if(!ptr.down&&!calm&&$('#card').hidden)cam.yaw+=dt*.08;let live=0;for(const o of pipes){if(o.done)continue;live++;o.grow+=dt*(7.5+o.p.i%3);if(o.grow>=1){step1(o)}}

@@ -20,12 +20,15 @@
 <button id="all" class="btn">All projects</button>
 <div id="foot"><button id="near" class="btn" hidden></button><p id="hint"></p><div id="tools"></div></div>
 <div id="tip" aria-hidden="true"></div>
+<aside id="panel" hidden></aside>
 
 <!-- PROJECTS. This is the real text of the site: the 3D scenes read their words from here,
      and search engines and AI read it directly. Edit it like a normal page.
      data-word is printed on the 3D objects ( | starts a second line).
-     data-q lists a project's qualities; the Knobs and Balloons pages use them. They can be any of:
-     built object virtual sound climb ai glitch together -->
+     data-q lists a project's qualities for the TV knobs. They can be any of:
+     built object virtual sound climb ai glitch together
+     data-t lists its tags for the Web page, separated by ; . Any new tag you write shows up by itself.
+     data-img is an optional picture, like data-img="photos/womp.jpg". It appears on the TV and on the card. -->
 <main id="list" tabindex="-1">
   <button class="btn close">Close</button>
   <div class="in">
@@ -36,21 +39,21 @@
       <h2>Parkour</h2>
       <p>Climbable obstacles drawn around the body in VR, then cut from plywood on a CNC. The project Bodies in Play was presented at ACADIA 2026 in Detroit.</p>
       <ul>
-        <li data-q="built virtual climb together"><b>Urban Youth Park, South Bay competition</b> <span>2026</span></li>
-        <li data-q="built virtual climb together"><b>Procedural parkour boxes</b> <span>2026</span></li>
-        <li data-q="built virtual climb together"><b>Free Kids Academy</b> <span>2025 to 2026</span></li>
-        <li data-q="built climb together"><b>Modular Parkour Park</b> <span>2025 to 2026</span></li>
-        <li data-q="virtual climb together"><b>VR Drawing on 3D Scans</b> <span>2023</span></li>
-        <li data-q="virtual climb"><b>VR Draw-to-Climb, full size</b> <span>2021</span></li>
-        <li data-q="object climb"><b>Parkour Manor</b> <span>2012</span></li>
+        <li data-q="built virtual climb together" data-t="Playscape; Built Full Scale; Built Playscapes; Climbable Environments; Parks; Playground; Parkour; VR / XR Sculpting; Wood; Galleries / Exhibits; Multi-Scale; Multi-Use; Multi-Player Collaboration; Multi-Media Process; 2026"><b>Urban Youth Park, South Bay competition</b> <span>2026</span></li>
+        <li data-q="built virtual climb together" data-t="Playscape; Built Full Scale; Built Playscapes; Climbable Environments; Parks; Playground; Parkour; VR / XR Sculpting; Procedural Geometry; Wood; CNC; Multi-Use; Multi-Player Collaboration; Multi-Media Process; 2026"><b>Procedural parkour boxes</b> <span>2026</span></li>
+        <li data-q="built virtual climb together" data-t="Playscape; Built Full Scale; Built Playscapes; Climbable Environments; Parks; Playground; Parkour; Wood; Multi-Use; Multi-Player Collaboration; VR / XR Sculpting; Multi-Media Process; 2025; 2026"><b>Free Kids Academy</b> <span>2025 to 2026</span></li>
+        <li data-q="built climb together" data-t="Playscape; Built Full Scale; Built Playscapes; Climbable Environments; Parks; Playground; Parkour; Procedural Geometry; Digital / Virtual; Speculative Playscapes; Multi-Use; Multi-Player Collaboration; Multi-Media Process; 2025; 2026"><b>Modular Parkour Park</b> <span>2025 to 2026</span></li>
+        <li data-q="virtual climb together" data-t="Playscape; Virtual Worlds; Climbable Environments; Blobby but Buildable; VR / XR Sculpting; Gravity Sketch; Digital / Virtual; Speculative Playscapes; Multi-Scale; Multi-Use; Multi-Player Collaboration; Multi-Media; 2023"><b>VR Drawing on 3D Scans</b> <span>2023</span></li>
+        <li data-q="virtual climb" data-t="Playscape; Virtual Worlds; Climbable Environments; Blobby but Buildable; VR / XR Sculpting; Gravity Sketch; Digital / Virtual; Speculative Playscapes; Multi-Use; Multi-Player Collaboration; Multi-Media; 2021"><b>VR Draw-to-Climb, full size</b> <span>2021</span></li>
+        <li data-q="object climb" data-t="Playscape; Sculptures / Models; Climbable Environments; School Project; Parkour; CNC; Wood; Speculative Playscapes; Multi-Use; Multi-Media; 2012"><b>Parkour Manor</b> <span>2012</span></li>
       </ul>
     </article>
     <article id="skateparks" data-word="Skateparks">
       <h2>Skateparks</h2>
       <p>Parks for skateboards and fingerboards. Pentimento Park turns loose lines sketched in the air into one smooth surface you can build.</p>
       <ul>
-        <li data-q="built together"><b>SLURP, LA River fingerboard park</b> <span>with Three Face</span></li>
-        <li data-q="virtual"><b>Pentimento Park</b> <span>2026</span></li>
+        <li data-q="built together" data-t="Built Full Scale; Playscape; Parks; Skate; Climbable Environments"><b>SLURP, LA River fingerboard park</b> <span>with Three Face</span></li>
+        <li data-q="virtual" data-t="VR / XR Sculpting; Skate; Playscape; Virtual Worlds; Procedural Geometry; 2026"><b>Pentimento Park</b> <span>2026</span></li>
       </ul>
       <a class="go" href="https://shawnchiki.github.io/xr/pentimento-park/">Open Pentimento Park</a>
     </article>
@@ -58,12 +61,12 @@
       <h2>Games</h2>
       <p>Climbing, chasing and drawing games for phones and the Quest headset, many of them playable together.</p>
       <ul>
-        <li data-q="object virtual ai climb together"><b>Multi-Gravity Tag</b> <span>2025</span></li>
-        <li data-q="virtual ai climb together"><b>Unreal ProcGen, Red City</b> <span>2025</span></li>
-        <li data-q="virtual sound climb together"><b>Worm Scav</b> <span>2024</span></li>
-        <li data-q="virtual climb together"><b>Multi-Scale Collaborative Sculpting</b> <span>2021 to 2023</span></li>
-        <li data-q="virtual climb together"><b>Irrational Architecture</b> <span>2020 to 2022</span></li>
-        <li data-q="virtual climb together"><b>SculptrVR play</b> <span>2020 to 2022</span></li>
+        <li data-q="object virtual ai climb together" data-t="Playscape; Sculptures / Models; Climbable Environments; Virtual Worlds; VR / XR Sculpting; GameSpaces; Machine Learning; Procedural Geometry; Digital / Virtual; Speculative Playscapes; Multi-Use; Multi-Player Collaboration; Multi-Gravity; Multi-Media Process; 3D Printing; 2025"><b>Multi-Gravity Tag</b> <span>2025</span></li>
+        <li data-q="virtual ai climb together" data-t="Playscape; Virtual Worlds; Climbable Environments; SCI-Arc; GameSpaces; Procedural Geometry; Machine Learning; Digital / Virtual; 3D Printing; Speculative Playscapes; Multi-Use; Multi-Player Collaboration; Multi-Media Process; 2025"><b>Unreal ProcGen, Red City</b> <span>2025</span></li>
+        <li data-q="virtual sound climb together" data-t="Playscape; Bodies &amp; Performances; Climbable Environments; GameSpaces; VR / XR Sculpting; SculptrVR; Digital / Virtual; Imaginary Worlds; Multi-Scale; Multi-Player Collaboration; Multi-Gravity; Multi-Media; 2024"><b>Worm Scav</b> <span>2024</span></li>
+        <li data-q="virtual climb together" data-t="Playscape; Sculptures / Models; Climbable Environments; GameSpaces; VR / XR Sculpting; SculptrVR; Digital / Virtual; Virtual Worlds; Imaginary Worlds; Multi-Scale; Multi-Player Collaboration; 2021; 2022; 2023"><b>Multi-Scale Collaborative Sculpting</b> <span>2021 to 2023</span></li>
+        <li data-q="virtual climb together" data-t="Playscape; Virtual Worlds; Climbable Environments; GameSpaces; VR / XR Sculpting; SculptrVR; Digital / Virtual; Imaginary Worlds; Multi-Scale; Multi-Use; Multi-Player Collaboration; Multi-Gravity; Multi-Media; 2020; 2021; 2022"><b>Irrational Architecture</b> <span>2020 to 2022</span></li>
+        <li data-q="virtual climb together" data-t="Playscape; Bodies &amp; Performances; Climbable Environments; GameSpaces; VR / XR Sculpting; SculptrVR; Digital / Virtual; Virtual Worlds; Imaginary Worlds; Multi-Scale; Multi-Player Collaboration; 2020; 2021; 2022"><b>SculptrVR play</b> <span>2020 to 2022</span></li>
       </ul>
       <a class="go" href="https://shawnchiki.github.io/games/">Open Chiki Games</a>
     </article>
@@ -71,9 +74,9 @@
       <h2>Modeling Tools</h2>
       <p>VR and browser tools for shaping things with your hands, then building them.</p>
       <ul>
-        <li data-q="virtual climb"><a href="https://shawnchiki.github.io/xr/chiki-logs/">Chiki Logs</a> <span>2026</span></li>
-        <li data-q="virtual"><a href="https://shawnchiki.github.io/xr/puffery/">Puffery, inflatables</a> <span>2026</span></li>
-        <li data-q="virtual"><a href="https://shawnchiki.github.io/xr/pentimento-park/">Pentimento Park, skateparks</a> <span>2026</span></li>
+        <li data-q="virtual climb" data-t="VR / XR Sculpting; Playscape; Climbable Environments; Wood; CNC; Procedural Geometry; 2026"><a href="https://shawnchiki.github.io/xr/chiki-logs/">Chiki Logs</a> <span>2026</span></li>
+        <li data-q="virtual" data-t="VR / XR Sculpting; Playscape; Virtual Worlds; 2026"><a href="https://shawnchiki.github.io/xr/puffery/">Puffery, inflatables</a> <span>2026</span></li>
+        <li data-q="virtual" data-t="VR / XR Sculpting; Skate; Playscape; Virtual Worlds; Procedural Geometry; 2026"><a href="https://shawnchiki.github.io/xr/pentimento-park/">Pentimento Park, skateparks</a> <span>2026</span></li>
       </ul>
       <a class="go" href="https://shawnchiki.github.io/xr/">Open the tools</a>
     </article>
@@ -81,16 +84,16 @@
       <h2>Playgrounds</h2>
       <p>Wood, logs and wild shapes to climb on. Chiki Logs designs log climbers at full size in VR.</p>
       <ul>
-        <li data-q="object virtual climb"><b>Log climber</b></li>
-        <li data-q="virtual climb"><b>Procedural Playscapes I</b> <span>2026</span></li>
-        <li data-q="virtual"><a href="https://vimeo.com/1156255829">Shapes in a Square</a> <span>2026</span></li>
-        <li data-q="virtual climb"><a href="https://vimeo.com/1156255579">Negative Blocks</a> <span>2026</span></li>
-        <li data-q="virtual climb"><a href="https://vimeo.com/1156255861">Angled Lines</a> <span>2026</span></li>
-        <li data-q="virtual climb"><a href="https://vimeo.com/1156258226">Mounds Within Mounds</a> <span>2026</span></li>
-        <li data-q="virtual climb"><a href="https://vimeo.com/1156258528">Cone to Blocks</a> <span>2026</span></li>
-        <li data-q="virtual climb"><a href="https://vimeo.com/1156261143">Colorful Play Boxes</a> <span>2026</span></li>
-        <li data-q="virtual ai climb"><b>Slop Island</b> <span>2025, with Breanna Browning</span></li>
-        <li data-q="built climb together"><b>The Living Wall</b> <span>2010</span></li>
+        <li data-q="object virtual climb" data-t="Playscape; Climbable Environments; Wood; Sculptures / Models"><b>Log climber</b></li>
+        <li data-q="virtual climb" data-t="Playscape; Visual Art; Sculptures / Models; Climbable Environments; Virtual Worlds; SCI-Arc; Playground; Procedural Geometry; Grasshopper; Speculative Playscapes; Multi-Use; Multi-Media Process; 2026"><b>Procedural Playscapes I</b> <span>2026</span></li>
+        <li data-q="virtual" data-t="Playscape; Virtual Worlds; Climbable Environments; Grasshopper; Visual Art; GameSpaces; Procedural Geometry; Digital / Virtual; Speculative Playscapes; Multi-Use; 2026"><a href="https://vimeo.com/1156255829">Shapes in a Square</a> <span>2026</span></li>
+        <li data-q="virtual climb" data-t="Playscape; Virtual Worlds; Climbable Environments; Grasshopper; Visual Art; GameSpaces; Procedural Geometry; Digital / Virtual; Speculative Playscapes; Multi-Use; 2026"><a href="https://vimeo.com/1156255579">Negative Blocks</a> <span>2026</span></li>
+        <li data-q="virtual climb" data-t="Playscape; Virtual Worlds; Climbable Environments; Grasshopper; Visual Art; GameSpaces; Procedural Geometry; Digital / Virtual; Speculative Playscapes; Multi-Use; 2026"><a href="https://vimeo.com/1156255861">Angled Lines</a> <span>2026</span></li>
+        <li data-q="virtual climb" data-t="Playscape; Virtual Worlds; Climbable Environments; Grasshopper; Visual Art; GameSpaces; Procedural Geometry; Digital / Virtual; Speculative Playscapes; Multi-Use; 2026"><a href="https://vimeo.com/1156258226">Mounds Within Mounds</a> <span>2026</span></li>
+        <li data-q="virtual climb" data-t="Playscape; Virtual Worlds; Climbable Environments; Grasshopper; Visual Art; GameSpaces; Procedural Geometry; Digital / Virtual; Speculative Playscapes; Multi-Use; 2026"><a href="https://vimeo.com/1156258528">Cone to Blocks</a> <span>2026</span></li>
+        <li data-q="virtual climb" data-t="Playscape; Virtual Worlds; Climbable Environments; Grasshopper; Visual Art; GameSpaces; Procedural Geometry; Digital / Virtual; Multi-Use; Multi-Gravity; 2026"><a href="https://vimeo.com/1156261143">Colorful Play Boxes</a> <span>2026</span></li>
+        <li data-q="virtual ai climb" data-t="Playscape; Virtual Worlds; Climbable Environments; SCI-Arc; Blobby but Buildable; Machine Learning; Digital / Virtual; Imaginary Worlds; Multi-Use; Multi-Media Process; 2025"><b>Slop Island</b> <span>2025, with Breanna Browning</span></li>
+        <li data-q="built climb together" data-t="Playscape; Built Full Scale; Built Playscapes; Climbable Environments; Parks; School Project; Playground; Wood; Multi-Use; Multi-Player Collaboration; 2010"><b>The Living Wall</b> <span>2010</span></li>
       </ul>
       <a class="go" href="https://shawnchiki.github.io/xr/chiki-logs/">Open Chiki Logs</a>
     </article>
@@ -98,19 +101,19 @@
       <h2>Movies</h2>
       <p>Puppet films, music videos and moving glitch. ChikiMovieMagic is a VR studio for sculpting a world, stepping into its puppets and filming the show.</p>
       <ul>
-        <li data-q="virtual sound together"><b>Come Alive</b> <span>2025</span></li>
-        <li data-q="virtual sound ai together"><b>World News</b> <span>2025</span></li>
-        <li data-q="virtual sound together"><b>Zoon</b> <span>2023</span></li>
-        <li data-q="sound ai together"><b>Pronoia</b> <span>2023</span></li>
-        <li data-q="virtual sound together"><b>Blackbone</b> <span>2020</span></li>
-        <li data-q="sound together"><b>Knots</b> <span>2018</span></li>
-        <li data-q="sound together"><b>Shelves</b> <span>2018</span></li>
-        <li data-q="sound glitch together"><b>Beekeeper</b> <span>2018</span></li>
-        <li data-q="virtual sound together"><b>Mars Vids</b> <span>2015 to 2017</span></li>
-        <li data-q="sound together"><b>Hahas</b> <span>2015</span></li>
-        <li data-q="sound together"><b>Joey Mason</b> <span>2014</span></li>
-        <li data-q="virtual glitch"><b>Glitch Landscapes</b> <span>2022</span></li>
-        <li data-q="sound glitch"><b>Glitch Tunnels</b> <span>2018 to 2022</span></li>
+        <li data-q="virtual sound together" data-t="Virtual Worlds; Bodies &amp; Performances; Bands; Procedural Geometry; Digital / Virtual; Music Video; Imaginary Worlds; Multi-Scale; Multi-Use; Multi-Player Collaboration; Multi-Media Process; 2025"><b>Come Alive</b> <span>2025</span></li>
+        <li data-q="virtual sound ai together" data-t="Playscape; Virtual Worlds; Bands; VR / XR Sculpting; Gravity Sketch; Music Video; Multi-Scale; Multi-Player Collaboration; 2025"><b>World News</b> <span>2025</span></li>
+        <li data-q="virtual sound together" data-t="Playscape; Virtual Worlds; Bodies &amp; Performances; Bands; VR / XR Sculpting; SculptrVR; Music Video; Multi-Player Collaboration; 2023"><b>Zoon</b> <span>2023</span></li>
+        <li data-q="sound ai together" data-t="Visual Art; Bands; Music Video; Multi-Media; 2023"><b>Pronoia</b> <span>2023</span></li>
+        <li data-q="virtual sound together" data-t="Bodies &amp; Performances; Bands; VR / XR Sculpting; Music Video; 2020"><b>Blackbone</b> <span>2020</span></li>
+        <li data-q="sound together" data-t="Visual Art; Space Cubs; Bands; Procedural Geometry; Ableton; Music Video; Stage Lighting &amp; Projections; Multi-Media; 2018"><b>Knots</b> <span>2018</span></li>
+        <li data-q="sound together" data-t="Bodies &amp; Performances; Space Cubs; Bands; Music Video; Multi-Player Collaboration; Multi-Media; 2018"><b>Shelves</b> <span>2018</span></li>
+        <li data-q="sound glitch together" data-t="Visual Art; Bands; Glitch Art; Ableton; Music Video; Multi-Media; 2018"><b>Beekeeper</b> <span>2018</span></li>
+        <li data-q="virtual sound together" data-t="Bodies &amp; Performances; Climbable Environments; Parks; Music Video; Bands; Sound; Digital / Virtual; Imaginary Worlds; Multi-Player Collaboration; Multi-Media; 2015; 2016; 2017"><b>Mars Vids</b> <span>2015 to 2017</span></li>
+        <li data-q="sound together" data-t="Bodies &amp; Performances; Bands; Music Video; Multi-Player Collaboration; Multi-Media Process; 2015"><b>Hahas</b> <span>2015</span></li>
+        <li data-q="sound together" data-t="Bodies &amp; Performances; Bands; Music Video; Multi-Scale; 2014"><b>Joey Mason</b> <span>2014</span></li>
+        <li data-q="virtual glitch" data-t="Visual Art; Glitch Art; Digital / Virtual; Imaginary Worlds; Galleries / Exhibits; Multi-Use; Multi-Media Process; 2022"><b>Glitch Landscapes</b> <span>2022</span></li>
+        <li data-q="sound glitch" data-t="Visual Art; Glitch Art; Digital / Virtual; Galleries / Exhibits; 2018; 2019; 2020; 2021; 2022"><b>Glitch Tunnels</b> <span>2018 to 2022</span></li>
       </ul>
       <a class="go" href="https://shawnchiki.github.io/xr/chiki-movie-magic/">Open ChikiMovieMagic</a>
     </article>
@@ -118,18 +121,18 @@
       <h2>Installations</h2>
       <p>Sound, light and habitats you can walk into and play. Interactive Womp Womp is a giant instrument for a crowd.</p>
       <ul>
-        <li data-q="built sound together"><b>Interactive Womp Womp</b> <span>2022</span></li>
-        <li data-q="built object virtual together"><b>Fologram Dreamscapes</b> <span>2024</span></li>
-        <li data-q="built together"><b>Pollinator Lounge</b> <span>2024, with Joyce Hwang</span></li>
-        <li data-q="built object virtual climb together"><b>Wasp Habitat</b> <span>2024, with Joyce Hwang</span></li>
-        <li data-q="built sound together"><b>Bat Music (To Middle Species, With Love)</b> <span>2021, with Joyce Hwang</span></li>
-        <li data-q="built together"><b>Bat Tower</b> <span>2010, with Joyce Hwang</span></li>
-        <li data-q="virtual sound glitch together"><b>Live VR performance projections</b> <span>2024</span></li>
-        <li data-q="sound glitch together"><b>Toronto Harbourfront stage</b> <span>2022</span></li>
-        <li data-q="sound together"><b>Guerilla Toss stage</b> <span>2016</span></li>
-        <li data-q="sound together"><b>Space Cubs</b> <span>2017 to 2019</span></li>
-        <li data-q="sound"><b>Lesionread tour</b></li>
-        <li data-q="object"><b>Red Man Control</b> <span>2012 to 2014</span></li>
+        <li data-q="built sound together" data-t="Playscape; Built Full Scale; Media Installations; Sound; Festival Installation; Grant Funded; Ableton; Built Playscapes; Multi-Player Collaboration; Multi-Gravity; Multi-Media; Wood; 2022"><b>Interactive Womp Womp</b> <span>2022</span></li>
+        <li data-q="built object virtual together" data-t="Built Full Scale; Sculptures / Models; ACADIA; VR / XR Sculpting; Procedural Geometry; Galleries / Exhibits; Festival Installation; Multi-Scale; Multi-Player Collaboration; Multi-Media Process; 2024"><b>Fologram Dreamscapes</b> <span>2024</span></li>
+        <li data-q="built together" data-t="Animal Architecture; Built Full Scale; Built Playscapes; Parks; Teaching; UB; Joyce Hwang; Wood; Multi-Scale; Multi-Use; 2024"><b>Pollinator Lounge</b> <span>2024, with Joyce Hwang</span></li>
+        <li data-q="built object virtual climb together" data-t="Animal Architecture; Built Full Scale; Sculptures / Models; Climbable Environments; Parks; Teaching; UB; Joyce Hwang; VR / XR Sculpting; 3D Printing; Multi-Scale; Multi-Player Collaboration; Multi-Gravity; Multi-Media Process; Virtual Worlds; 2024"><b>Wasp Habitat</b> <span>2024, with Joyce Hwang</span></li>
+        <li data-q="built sound together" data-t="Animal Architecture; Media Installations; Parks; Sound; Joyce Hwang; Digital / Virtual; Galleries / Exhibits; Multi-Player Collaboration; Multi-Media; 2021"><b>Bat Music (To Middle Species, With Love)</b> <span>2021, with Joyce Hwang</span></li>
+        <li data-q="built together" data-t="Animal Architecture; Built Full Scale; Built Playscapes; Parks; Joyce Hwang; Procedural Geometry; Wood; 2010"><b>Bat Tower</b> <span>2010, with Joyce Hwang</span></li>
+        <li data-q="virtual sound glitch together" data-t="Playscape; Bodies &amp; Performances; Visual Art; Stage Lighting &amp; Projections; Bands; VR / XR Sculpting; Digital / Virtual; Imaginary Worlds; Multi-Scale; Multi-Player Collaboration; Multi-Gravity; Multi-Media; 2024"><b>Live VR performance projections</b> <span>2024</span></li>
+        <li data-q="sound glitch together" data-t="Bodies &amp; Performances; Stage Lighting &amp; Projections; Bands; Glitch Art; Multi-Player Collaboration; 2022"><b>Toronto Harbourfront stage</b> <span>2022</span></li>
+        <li data-q="sound together" data-t="Bodies &amp; Performances; Stage Lighting &amp; Projections; Bands; Multi-Player Collaboration; 2016"><b>Guerilla Toss stage</b> <span>2016</span></li>
+        <li data-q="sound together" data-t="Bodies &amp; Performances; Stage Lighting &amp; Projections; Bands; Multi-Player Collaboration; 2017; 2018; 2019"><b>Space Cubs</b> <span>2017 to 2019</span></li>
+        <li data-q="sound" data-t="Bodies &amp; Performances; Climbable Environments; Parks; Bands; Stage Lighting &amp; Projections"><b>Lesionread tour</b></li>
+        <li data-q="object" data-t="Bodies &amp; Performances; Parks; School Project; Cardboard; 2012; 2014"><b>Red Man Control</b> <span>2012 to 2014</span></li>
       </ul>
       <a class="go" href="https://shawnchiki.github.io/instruments/">Play the instruments</a>
     </article>
@@ -142,23 +145,23 @@
       <h2>Climbable Sculptures</h2>
       <p>Sculptures made to be climbed, at every scale from a 3D print to a room.</p>
       <ul>
-        <li data-q="object virtual ai climb"><b>Hallucinated Climbables</b> <span>2024 to 2025</span></li>
-        <li data-q="built object virtual ai"><b>Fat &amp; Filigree</b> <span>2025</span></li>
-        <li data-q="virtual together"><b>Collaboration Without Consensus</b> <span>2025</span></li>
-        <li data-q="ai climb"><b>Architecture After AI</b> <span>2023 to 2024</span></li>
-        <li data-q="ai together"><b>Duck-Shed Hybrids</b> <span>2024</span></li>
-        <li data-q="object virtual climb"><b>VR Strange Topology</b> <span>2023</span></li>
-        <li data-q="virtual together"><b>Spongebob Angelphroot</b> <span>2023</span></li>
-        <li data-q="object virtual climb together"><b>Conjured Reality</b> <span>2021 to 2022</span></li>
-        <li data-q="virtual"><b>VR Fluid Scale</b> <span>2022</span></li>
+        <li data-q="object virtual ai climb" data-t="Playscape; Sculptures / Models; Climbable Environments; Blobby but Buildable; Machine Learning; VR / XR Sculpting; 3D Printing; Speculative Playscapes; Galleries / Exhibits; Multi-Scale; Multi-Use; Multi-Media Process; Digital / Virtual; Virtual Worlds; Multi-Media; 2024; 2025"><b>Hallucinated Climbables</b> <span>2024 to 2025</span></li>
+        <li data-q="built object virtual ai" data-t="Built Full Scale; Sculptures / Models; Climbable Environments; SCI-Arc; Blobby but Buildable; Machine Learning; VR / XR Sculpting; 3D Printing; Built Playscapes; Galleries / Exhibits; Multi-Scale; Multi-Media Process; 2025"><b>Fat &amp; Filigree</b> <span>2025</span></li>
+        <li data-q="virtual together" data-t="Playscape; Virtual Worlds; Theory; VR / XR Sculpting; Gravity Sketch; SculptrVR; Digital / Virtual; Galleries / Exhibits; Imaginary Worlds; Multi-Scale; Multi-Player Collaboration; Multi-Gravity; 2025"><b>Collaboration Without Consensus</b> <span>2025</span></li>
+        <li data-q="ai climb" data-t="Playscape; Visual Art; Blobby but Buildable; Machine Learning; Midjourney; Digital / Virtual; Speculative Playscapes; Galleries / Exhibits; Multi-Use; 2023; 2024"><b>Architecture After AI</b> <span>2023 to 2024</span></li>
+        <li data-q="ai together" data-t="Playscape; Visual Art; ACADIA; Blobby but Buildable; Theory; Machine Learning; Midjourney; Digital / Virtual; Galleries / Exhibits; Imaginary Worlds; Multi-Use; 2024"><b>Duck-Shed Hybrids</b> <span>2024</span></li>
+        <li data-q="object virtual climb" data-t="Sculptures / Models; Climbable Environments; Blobby but Buildable; 3D Printing; VR / XR Sculpting; Gravity Sketch; Digital / Virtual; Speculative Playscapes; Virtual Worlds; Multi-Scale; Multi-Use; Multi-Media; 2023"><b>VR Strange Topology</b> <span>2023</span></li>
+        <li data-q="virtual together" data-t="Playscape; Virtual Worlds; Visual Art; VR / XR Sculpting; Digital / Virtual; Multi-Scale; Multi-Player Collaboration; Multi-Media; 2023"><b>Spongebob Angelphroot</b> <span>2023</span></li>
+        <li data-q="object virtual climb together" data-t="Playscape; Sculptures / Models; Climbable Environments; Blobby but Buildable; VR / XR Sculpting; SculptrVR; 3D Printing; Galleries / Exhibits; Speculative Playscapes; Multi-Media; Digital / Virtual; Multi-Scale; Multi-Media Process; 2022; 2021"><b>Conjured Reality</b> <span>2021 to 2022</span></li>
+        <li data-q="virtual" data-t="Playscape; Visual Art; GameSpaces; VR / XR Sculpting; SculptrVR; Digital / Virtual; Imaginary Worlds; Multi-Scale; Multi-Media; 2022"><b>VR Fluid Scale</b> <span>2022</span></li>
       </ul>
     </article>
     <article id="about" data-word="About">
       <h2>About</h2>
       <p>Shawn Chiki is an artist, sculptor and architect making one-of-a-kind playscapes. From January 2027 he teaches at INDA, the International Program in Design and Architecture at Chulalongkorn University in Bangkok. He builds his own VR and browser design tools, and uses play as both method and material.</p>
       <ul>
-        <li data-q="object glitch"><b>Glitch Fashion</b> <span>2018 to 2026</span></li>
-        <li data-q="glitch"><b>Content-Aware Feedback x1000</b> <span>2011, 2018</span></li>
+        <li data-q="object glitch" data-t="Bodies &amp; Performances; Climbable Environments; Glitch Art; Galleries / Exhibits; Multi-Media; 2018; 2019; 2020; 2021; 2022; 2023; 2024; 2025; 2026"><b>Glitch Fashion</b> <span>2018 to 2026</span></li>
+        <li data-q="glitch" data-t="Visual Art; Glitch Art; Digital / Virtual; Galleries / Exhibits; Multi-Media Process; 2018"><b>Content-Aware Feedback x1000</b> <span>2011, 2018</span></li>
       </ul>
       <a class="go" href="https://github.com/ShawnChiki">See the code on GitHub</a>
     </article>
@@ -166,15 +169,15 @@
       <h2>Teaching</h2>
       <p>Workshops and studios where students sculpt, scan, print and climb what they make.</p>
       <ul>
-        <li data-q="object virtual climb together"><b>Fusing Dimensions</b> <span>2023 to 2024, with Kevin Kline</span></li>
-        <li data-q="object virtual climb together"><b>Merging Realities</b> <span>2024 to 2025, with Kevin Kline</span></li>
-        <li data-q="object virtual climb together"><b>Little Room, Big Room</b> <span>2024, with Dennis Maher</span></li>
-        <li data-q="object virtual climb together"><b>Model City Builders</b> <span>2021 to 2023, with Dennis Maher</span></li>
-        <li data-q="virtual climb together"><b>Digital Twins</b> <span>2023, with Randy Fernando</span></li>
-        <li data-q="object together"><b>Print-a-City</b> <span>2022, with Kevin Kline</span></li>
-        <li data-q="object ai climb together"><b>UB 333 studio</b> <span>2025</span></li>
-        <li data-q="ai climb together"><b>UB 122 AI class</b></li>
-        <li data-q="object together"><b>UB 101 studio</b></li>
+        <li data-q="object virtual climb together" data-t="Playscape; Sculptures / Models; Climbable Environments; Teaching; BCAT; Kevin Kline; VR / XR Sculpting; Gravity Sketch; 3D Printing; Multi-Scale; Multi-Use; Multi-Media; 2023; 2024"><b>Fusing Dimensions</b> <span>2023 to 2024, with Kevin Kline</span></li>
+        <li data-q="object virtual climb together" data-t="Playscape; Sculptures / Models; Climbable Environments; Teaching; BCAT; Kevin Kline; VR / XR Sculpting; Gravity Sketch; Digital / Virtual; Multi-Scale; Multi-Use; Multi-Player Collaboration; Multi-Media; 2024; 2025"><b>Merging Realities</b> <span>2024 to 2025, with Kevin Kline</span></li>
+        <li data-q="object virtual climb together" data-t="Playscape; Sculptures / Models; Climbable Environments; Teaching; AH150; Dennis Maher; VR / XR Sculpting; Gravity Sketch; 3D Printing; Galleries / Exhibits; Multi-Scale; Multi-Use; Multi-Player Collaboration; Multi-Gravity; Multi-Media; 2024"><b>Little Room, Big Room</b> <span>2024, with Dennis Maher</span></li>
+        <li data-q="object virtual climb together" data-t="Playscape; Sculptures / Models; Climbable Environments; Teaching; AH150; Dennis Maher; VR / XR Sculpting; Gravity Sketch; SculptrVR; 3D Printing; Speculative Playscapes; Multi-Scale; Multi-Use; Multi-Player Collaboration; Multi-Media; 2021; 2022; 2023"><b>Model City Builders</b> <span>2021 to 2023, with Dennis Maher</span></li>
+        <li data-q="virtual climb together" data-t="Playscape; Virtual Worlds; Media Installations; Climbable Environments; Teaching; UB; VR / XR Sculpting; Gravity Sketch; Digital / Virtual; Speculative Playscapes; Multi-Scale; Multi-Use; Multi-Player Collaboration; Multi-Media; 2023"><b>Digital Twins</b> <span>2023, with Randy Fernando</span></li>
+        <li data-q="object together" data-t="Playscape; Sculptures / Models; Grant Funded; Teaching; BCAT; Kevin Kline; Procedural Geometry; 3D Printing; Galleries / Exhibits; Multi-Scale; Multi-Use; Multi-Player Collaboration; Multi-Media; 2022"><b>Print-a-City</b> <span>2022, with Kevin Kline</span></li>
+        <li data-q="object ai climb together" data-t="Sculptures / Models; Teaching; UB; Machine Learning; 3D Printing; Galleries / Exhibits; Multi-Use; 2025"><b>UB 333 studio</b> <span>2025</span></li>
+        <li data-q="ai climb together" data-t="Visual Art; Teaching; UB; Machine Learning; Speculative Playscapes; Multi-Use"><b>UB 122 AI class</b></li>
+        <li data-q="object together" data-t="Sculptures / Models; Teaching; UB; Cardboard; Galleries / Exhibits"><b>UB 101 studio</b></li>
       </ul>
     </article>
   </div>

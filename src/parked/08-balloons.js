@@ -1,4 +1,4 @@
-/* 8 BALLOONS: each category is a balloon living in up to eight dimensions, one for every quality in the work.
+/* BALLOONS: each category is a balloon living in up to eight dimensions, one for every quality in the work.
    You see the 3D slice of it. Turning through a hidden dimension makes balloons swell, shrink and pass through each other.
    The beads are projects, sitting at their own qualities, so a bead inside two balloons belongs with both. */
 OPT.push((()=>{
@@ -6,7 +6,7 @@ OPT.push((()=>{
   const ident=()=>Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>+(i===j)));
   const turn=(a,b,t)=>{const c=cos(t),s=sin(t);for(let j=0;j<N;j++){const x=R[a][j],y=R[b][j];R[a][j]=c*x-s*y;R[b][j]=s*x+c*y}};
   const see=v=>{const o=[];for(let i=0;i<N;i++){let s=0;for(let j=0;j<N;j++)s+=R[i][j]*v[j];o.push(s)}let hid=0;for(let i=3;i<D;i++)hid+=o[i]*o[i];return{p:[o[0],o[1]+3.7,o[2]],hid}};
-  return{id:'balloons',n:'8',name:'Balloons',bg:'#ffffff',font:'N5',hint:'Drag to turn the balloons through their hidden dimensions. Click a balloon or a bead to open it.',touchHint:'Drag to turn the balloons through hidden dimensions. Tap one to open it.',cam:{pitch:.12,dist:21,need:13,tgt:[0,3.6,0]},shadow:12,orbit:false,cursor:'move',wordsOnTop:true,
+  return{id:'balloons',name:'Balloons',bg:'#ffffff',font:'N5',hint:'Drag to turn the balloons through their hidden dimensions. Click a balloon or a bead to open it.',touchHint:'Drag to turn the balloons through hidden dimensions. Tap one to open it.',cam:{pitch:.12,dist:21,need:13,tgt:[0,3.6,0]},shadow:12,orbit:false,cursor:'move',wordsOnTop:true,
     tools:[{label:'Fewer dimensions',do(){D=max(3,D-1)}},{label:()=>D+' dimensions',do(){D=D===8?3:D+1}},{label:'More dimensions',do(){D=min(8,D+1)}}],
     init(){R=ident();const col={parkour:'red',skateparks:'sky',games:'violet',tools:'blue',playgrounds:'green',movies:'orange',installations:'orange',inflatables:'pink',sculptures:'yellow',about:'sky',teaching:'lime'};
       const mean=Array(N).fill(0);ITEMS.forEach(t=>t.q.forEach((v,i)=>mean[i]+=v/ITEMS.length));const vari=mean.map((m,i)=>[ITEMS.reduce((a,t)=>a+(t.q[i]-m)**2,0),i]).sort((a,b)=>b[0]-a[0]).map(a=>a[1]);/* the most telling qualities come first */

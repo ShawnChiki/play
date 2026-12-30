@@ -72,3 +72,16 @@ a.go{margin:0 8px 8px 0}
 #card .part{margin:18px 0 6px}
 #card .btn,#list .btn{outline:0}
 .btn:focus-visible{outline:3px solid #000}
+#card img{width:100%;display:block;margin:0 0 14px}
+.tag{border:2px solid #000;background:#fff;color:#000;font-size:14px;line-height:1;padding:6px 8px;margin:0 6px 6px 0}
+.tag:hover{background:#000;color:#fff}
+#panel{position:fixed;right:24px;top:88px;bottom:24px;width:300px;background:#fff;color:#000;overflow:auto;padding:12px 14px}
+#panel[hidden]{display:none}
+#panel .row{display:grid;grid-template-columns:18px 1fr 92px;gap:10px;align-items:center;padding:5px 0;font-size:14px;line-height:1.15}
+#panel .row i{width:18px;height:18px;background:var(--h);cursor:grab}
+#panel .row button{border:0;background:none;padding:2px 0;text-align:left;font:inherit;line-height:1.15}
+#panel .row button:hover{text-decoration:underline}
+#panel .row.off button{color:#555}
+#panel input{width:100%;margin:0;accent-color:var(--h);height:20px}
+.withpanel #foot{right:340px}.withpanel #card{right:340px}
+@media (max-width:700px){#panel{left:0;right:0;width:auto;top:auto;height:44%;bottom:calc(48px + env(safe-area-inset-bottom))}.withpanel #foot{right:14px;bottom:calc(44% + 60px)}.withpanel #hint{display:none}.withpanel #card{right:16px;z-index:2}}

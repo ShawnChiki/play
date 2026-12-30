@@ -1,4 +1,4 @@
-/* 3 SKATE: ride a fingerboard around a park. Every box, ramp, rail and lip can be ground on. */
+/* SKATE: ride a fingerboard around a park. Every box, ramp, rail and lip can be ground on. */
 OPT.push((()=>{
   let mesh,obs=[],rails=[],p,v,fwd,up,air,jumped,gr=null,flip=0,flipv=0,trail=[],cyaw=0,cope=null,sparks=[],still=0,look3=null,touchTo=null;
   /* ---------- ground: a three-lobed bowl, two kickers, a bank all the way round ---------- */
@@ -38,7 +38,7 @@ OPT.push((()=>{
     /* lock on to the nearest edge while coming down from a jump */
     if(air&&jumped&&still<=0&&v[1]<2.2)for(const r of rails)for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i],d=sub(b,a),l2=dot(d,d),t=dot(sub(p,a),d)/l2;if(t<0||t>1)continue;const q=add(a,d,t),dy=p[1]-q[1];if(dy>-.35&&dy<.5&&hypot(p[0]-q[0],p[2]-q[2])<.5){const n=norm(d),k=dot(v,n);gr={r,s:r.L[i-1]+t*sqrt(l2),dir:(abs(k)>.4?k:dot(fwd,n))<0?-1:1,v:clamp(hypot(v[0],v[2]),4,11)};air=false;jumped=false;flip=flipv=0;return}}
     const far=hypot(p[0],p[2]);if(far>26){v[0]-=p[0]/far*40*e;v[2]-=p[2]/far*40*e}if(far>32||p[1]<-9||!isFinite(p[0]))reset()}
-  return{id:'skate',n:'3',name:'Skate',bg:'#00b050',font:'N5',keys:true,hint:'Skate with WASD or the arrows. Space jumps, land on any edge to grind it. Space again in the air flips.',touchHint:'Hold where you want to go. Tap to jump, land on any edge to grind it.',cam:{fov:.95},shadow:15,orbit:false,cursor:'default',tint:[.44,.44,.62],fog:[36,75],
+  return{id:'skate',name:'Skate',bg:'#00b050',font:'N5',keys:true,hint:'Skate with WASD or the arrows. Space jumps, land on any edge to grind it. Space again in the air flips.',touchHint:'Hold where you want to go. Tap to jump, land on any edge to grind it.',cam:{fov:.95},shadow:15,orbit:false,cursor:'default',tint:[.44,.44,.62],fog:[36,75],
     tools:[{label:'Back to the start',do:reset}],
     init(){const O=[-.3,.8],lip=[];for(let a=0;a<360;a++){const t=a/360*TAU;let lo=0,hi=12;for(let k=0;k<22;k++){const m=(lo+hi)/2;sd(O[0]+cos(t)*m,O[1]+sin(t)*m)<0?lo=m:hi=m}lip.push(lo)}
       const at=u=>{const a=(((u%1)+1)%1)*360,k=a|0;return mix(lip[k%360],lip[(k+1)%360],a-k)};

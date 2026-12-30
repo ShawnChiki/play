@@ -1,8 +1,8 @@
-/* 4 CLIMB: a tower you scroll up. Every floor is made of its own category's stuff. About is the basement, Teaching the top. */
+/* CLIMB: a tower you scroll up. Every floor is made of its own category's stuff. About is the basement, Teaching the top. */
 OPT.push((()=>{
   const GAP=3.7,TURN=1.95,R=2.9;let L=[],N,s=1,to=1,idle=0,steps=[],sv=0,shown=-1;const ang=i=>i*TURN,led=i=>[sin(ang(i))*R,.55+i*GAP,cos(ang(i))*R];
   const name=i=>L[i]?L[i].title:'';
-  return{id:'climb',n:'4',name:'Climb',bg:'#ff2a1a',font:'N6',fs:.8,hint:'Scroll, drag or use the arrow keys to climb. Click a floor to open it.',touchHint:'Drag up and down to climb. Tap a floor to open it.',cam:{pitch:.24,dist:16.5,need:9.5,tgt:[0,1.5,0]},shadow:10,orbit:false,cursor:'ns-resize',tint:[.52,.40,.55],
+  return{id:'climb',name:'Climb',bg:'#ff2a1a',font:'N6',fs:.8,hint:'Scroll, drag or use the arrow keys to climb. Click a floor to open it.',touchHint:'Drag up and down to climb. Tap a floor to open it.',cam:{pitch:.24,dist:16.5,need:9.5,tgt:[0,1.5,0]},shadow:10,orbit:false,cursor:'ns-resize',tint:[.52,.40,.55],
     tools:[{label:()=>shown<N-1?'\u25B2 '+name(shown+1):'',do(){to=min(N-1,round(to)+1);idle=9}},{label:()=>shown>0?'\u25BC '+name(shown-1):'',do(){to=max(0,round(to)-1);idle=9}}],
     init(){L=['about','parkour','skateparks','games','tools','playgrounds','movies','installations','inflatables','sculptures','teaching'].map(id=>PROJ.find(p=>p.id===id));N=L.length;
       const M=(N-1)*26;for(let i=0;i<=M;i++){const t=i/26,f=t%1;if(f<.13||f>.87)continue;const a=ang(t);steps.push([xf([sin(a)*2.75,.75+t*GAP,cos(a)*2.75],qaxis(0,1,0,a),[.46,.15,.9]),i%2?C.white:C.black])}},

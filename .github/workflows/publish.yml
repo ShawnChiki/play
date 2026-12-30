@@ -1,0 +1,25 @@
+# Publishes the site on every push to main.
+name: Publish site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: publish-site
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir _site && cp index.html _site/ && if [ -d img ]; then cp -r img _site/; fi
+      - uses: actions/upload-pages-artifact@v3
+      - id: go
+        uses: actions/deploy-pages@v4

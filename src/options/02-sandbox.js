@@ -1,6 +1,6 @@
-/* 2 SANDBOX: a big wooden sandbox. Rake with your finger, stamp castles, pick the toys up and put them down. */
+/* SANDBOX: a big wooden sandbox. Rake with your finger, stamp castles, pick the toys up and put them down. */
 OPT.push((()=>{
-  const LX=28,LZ=18,D=.125,NX=LX/D,NZ=LZ/D,W1=NX+1,H=new Float32Array(W1*(NZ+1)),wet=new Uint8Array(H.length);let mesh,pos,nor,tool='dig',at=null,last=null,toys=[],held=null,box0=null,active=0;
+  const LX=28,LZ=18,D=.125,NX=LX/D,NZ=LZ/D,W1=NX+1,H=new Float32Array(W1*(NZ+1)),wet=new Uint8Array(H.length);let mesh,pos,nor,tool='pour',at=null,last=null,toys=[],held=null,box0=null,active=0;
   const h=(x,z)=>{const u=clamp((x+LX/2)/D,0,NX-.001),v=clamp((z+LZ/2)/D,0,NZ-.001),i=u|0,j=v|0,a=u-i,b=v-j,k=i+j*W1;return mix(mix(H[k],H[k+1],a),mix(H[k+W1],H[k+W1+1],a),b)};
   const touch=(i0,i1,j0,j1)=>{const b=[max(1,i0),min(NX-1,i1),max(1,j0),min(NZ-1,j1)];box0=box0?[min(box0[0],b[0]),max(box0[1],b[1]),min(box0[2],b[2]),max(box0[3],b[3])]:b;active=1.1};
   const each=(x,z,R,f)=>{const i0=((x-R+LX/2)/D)|0,i1=((x+R+LX/2)/D|0)+1,j0=((z-R+LZ/2)/D)|0,j1=((z+R+LZ/2)/D|0)+1;for(let j=max(0,j0);j<=min(NZ,j1);j++)for(let i=max(0,i0);i<=min(NX,i1);i++){const dx=i*D-LX/2-x,dz=j*D-LZ/2-z;f(i+j*W1,hypot(dx,dz),dx,dz)}touch(i0-3,i1+3,j0-3,j1+3)};
@@ -17,8 +17,8 @@ OPT.push((()=>{
   const cast=r=>{for(let t=6;t<70;t+=.12){const p=add(r.o,r.d,t);if(p[1]<4&&abs(p[0])<LX/2-.3&&abs(p[2])<LZ/2-.3&&p[1]<h(p[0],p[2]))return p;if(p[1]<-2)return null}return null};
   const hit=r=>{let b=null;for(const t of toys){const k=t.p?hitBox(r,add(t.at,qrot(t.q,[0,1.4,0])),t.q,[t.w/2,1.4,.8]):hitBall(r,add(t.at,[0,.6,0]),.95);if(k&&(!b||k.t<b.t))b={t:k.t,o:t}}return b};
   const spots={parkour:[-10.3,3.9],skateparks:[-6,5.2],games:[-1.6,4.4],tools:[2.9,2.4],playgrounds:[-9.9,-.4],movies:[-5.2,.7],installations:[.3,-.6],inflatables:[7,.1],sculptures:[3.9,-4.7],about:[7.3,6.6],teaching:[9.6,-4.9]};
-  return{id:'sandbox',n:'2',name:'Sandbox',bg:'#1746ff',ink:'#fff',font:'NK',hint:'Dig in the sand. Drag the toys around, click one to open it.',touchHint:'Dig in the sand. Drag the toys around, tap one to open it.',cam:{pitch:.88,dist:34,need:29,yaw:0,tgt:[0,0,.3]},shadow:19,cursor:'crosshair',tint:[.56,.46,.60],pmin:.35,
-    tools:[['dig','Dig'],['pour','Pour'],['castle','Castles']].map(([k,l])=>({label:l,on:()=>tool===k,do(){tool=k}})).concat({label:'Smooth it over',do(){land();remesh()}}),
+  return{id:'sandbox',name:'Sandbox',bg:'#1746ff',ink:'#fff',font:'NK',hint:'Pour the sand. Drag the toys around, click one to open it.',touchHint:'Pour the sand. Drag the toys around, tap one to open it.',cam:{pitch:.88,dist:34,need:29,yaw:0,tgt:[0,0,.3]},shadow:19,cursor:'crosshair',tint:[.56,.46,.60],pmin:.35,
+    tools:[['pour','Pour'],['dig','Dig'],['castle','Castles']].map(([k,l])=>({label:l,on:()=>tool===k,do(){tool=k}})).concat({label:'Smooth it over',do(){land();remesh()}}),
     init(){const V=H.length;pos=new Float32Array(V*3);nor=new Float32Array(V*3);const ix=[];for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const k=i+j*W1;pos[k*3]=i*D-LX/2;pos[k*3+2]=j*D-LZ/2;if(i<NX&&j<NZ)ix.push(k,k+W1,k+1,k+1,k+W1,k+W1+1)}mesh=new Mesh(pos,nor,null,ix,true);land();remesh();
       toys=PROJ.map(p=>{const[x,z]=spots[p.id];return{p,c:colorOn(p,C.sand),at:[x,h(x,z),z],vy:0,q:Q0,yaw:rnd(-.22,.22),w:max(2.2,word(p.word).a*.74),tw:p.word.includes('|')?1.25:.95}}).concat([['bucket',11.6,1.6,.4],['shovel',-7.6,-6.4,.7],['beachball',11.5,6.4,0]].map(([id,x,z,yaw])=>({id,at:[x,h(x,z),z],vy:0,q:Q0,yaw,w:1.4})))},
     down(r){const t=hit(r);if(t){held=t.o;this.pl=[0,t.o.at[1]+.9,0];const p=onPlane(r,add(r.o,r.d,t.t),[0,1,0]);this.off=sub(held.at,p);this.hy=add(r.o,r.d,t.t)[1];return true}at=cast(r);last=null;return !!at},

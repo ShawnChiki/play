@@ -1,4 +1,4 @@
-/* 7 GROW: a small set of parts that click together. Click a part and another one grows from that side. */
+/* GROW: a small set of parts that click together. Click a part and another one grows from that side. */
 OPT.push((()=>{
   let grid=new Map,clear=new Set,parts=[],left=[],ghost=null,queue=0,tick=0;const key=p=>p.join(),kinds=['cube','arch','stair','wedge','drum','quarter','cross','cube'],cols=['red','blue','white','black','yellow','pink','green','sky'];
   const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,0,1],[0,0,-1],[0,1,0]];
@@ -11,7 +11,7 @@ OPT.push((()=>{
   function begin(){grid=new Map;clear=new Set;parts=[];left=PROJ.slice().sort(()=>rnd()-.5);place([0,0,0]);queue=58;ghost=null}
   const hit=r=>{let b=null;for(const p of parts){const t=hitBox(r,W(p.at),Q0,[p.proj?1:.5,.5,.5]);if(t&&(!b||t.t<b.t))b={...t,p}}return b};
   const W=g=>[g[0]*1.02,g[1]*1.02+.5,g[2]*1.02];
-  return{id:'grow',n:'7',name:'Grow',bg:'#ff7a00',font:'NC',hint:'Click any part to grow another from that side. Click a word to open it.',touchHint:'Tap any part to grow another from that side. Tap a word to open it.',cam:{pitch:.42,dist:15,need:10.5,yaw:-.45,tgt:[0,2.5,0]},shadow:11,cursor:'crosshair',tint:[.50,.40,.58],
+  return{id:'grow',name:'Grow',bg:'#ff7a00',font:'NC',hint:'Click any part to grow another from that side. Click a word to open it.',touchHint:'Tap any part to grow another from that side. Tap a word to open it.',cam:{pitch:.42,dist:15,need:10.5,yaw:-.45,tgt:[0,2.5,0]},shadow:11,cursor:'crosshair',tint:[.50,.40,.58],
     tools:[{label:'Grow 20 more',do(){queue+=20}},{label:'Start over',do:begin}],init(){begin()},
     step(dt){if(!calm&&!ptr.down&&!ghost)cam.yaw=.5*sin(time*.18-.9);tick+=dt;while(queue>0&&tick>.045){tick-=.045;queue--;auto()}if(!queue)tick=0;for(const b of parts){b.v+=((1-b.s)*190-b.v*15)*dt;b.s+=b.v*dt}
       const h=max(...parts.map(p=>p.g[1]));cam.tgt[1]=mix(cam.tgt[1],1+h*.42,dt*1.5);cam.dist=mix(cam.dist,14+h*.6,dt)},
