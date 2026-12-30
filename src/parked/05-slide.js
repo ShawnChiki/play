@@ -5,7 +5,7 @@ OPT.push((()=>{
   const fr=t=>{t=((t%1)+1)%1;const p=at(t),q=at(t+.0008),d=norm(sub(q,p)),s=norm(cross(d,[0,1,0])),u=cross(s,d);return{p,d,s,u}};
   /* steady speed: turn a distance along the slide into the curve's own t */
   const tOf=s=>{s=((s%L)+L)%L;let a=0,b=M;while(b-a>1){const m=(a+b)>>1;T[m]<=s?a=m:b=m}return(a+(s-T[a])/(T[b]-T[a]))/M};
-  return{id:'slide',name:'Slide',bg:'#00aeff',font:'N9',hint:'Hold to go faster, scroll to go back. Click a sign to open it.',touchHint:'Hold to go faster. Tap a sign to open it.',orbit:false,cam:{fov:1.25},fog:[26,90],shadow:16,cursor:'pointer',tint:[.60,.54,.78],
+  return{id:'slide',n:'5',name:'Slide',bg:'#00aeff',font:'N9',hint:'Hold to go faster, scroll to go back. Click a sign to open it.',touchHint:'Hold to go faster. Tap a sign to open it.',orbit:false,cam:{fov:1.25},fog:[26,90],shadow:16,cursor:'pointer',tint:[.60,.54,.78],
     tools:[{label:()=>abs(vel)<.01?'Go':'Stop',do(){vel=abs(vel)<.01?5:0;this.stop=!this.stop}}],
     init(){T[0]=0;for(let i=1;i<=M;i++)T[i]=T[i-1]+len(sub(at(i/M),at((i-1)/M)));L=T[M];cyc=[C.yellow,C.red,C.white,C.pink,C.orange,C.green];
       mesh=param((u,v)=>{const f=fr(u),a=mix(-PI*1.02,PI*.02,v),r=R;return add(add(f.p,f.s,cos(a)*r),f.u,sin(a)*r)},M,14,u=>cyc[floor(u*60)%6]);

@@ -1,22 +1,24 @@
-/* 9 PIPES: a field of springy pipes. Sweep through to strum them; with sound on, each one sings. */
+/* 9 PIPES: 3D pipes that grow through space, like the old Windows screen saver. One pipe per category, with its sign on the line. */
 OPT.push((()=>{
-  const NX=17,NZ=9;let G=[],on=false,ac=null,out,prev=null,wave=0;
+  const G=[13,8,9],U=1.25;let full,pipes=[],tick=0,on=false,ac=null,out,fade=1,rest=0,hot=null,dead=0;
+  const DIR=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],key=p=>p[0]+G[0]*(p[1]+G[1]*p[2]),ok=p=>p.every((v,i)=>v>=0&&v<G[i])&&!full[key(p)],W=p=>p.map((v,i)=>(v-(G[i]-1)/2)*U);
   /* 19 notes to the octave: a scale that sits between the piano keys */
-  const deg=[0,3,6,11,14],hz=i=>110*pow(2,(deg[i%5]+19*floor(i/5))/19);
-  function ring(g,a){if(!on||!ac||ac.currentTime-g.last<.09)return;g.last=ac.currentTime;const t=ac.currentTime,o=ac.createOscillator(),m=ac.createOscillator(),d=ac.createGain(),k=ac.createGain(),f=hz(g.note);o.frequency.value=f;m.frequency.value=f*2.76;d.gain.setValueAtTime(f*1.6*a,t);d.gain.exponentialRampToValueAtTime(.5,t+.25);k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(.16*a,t+.004);k.gain.exponentialRampToValueAtTime(.0004,t+1.5);m.connect(d).connect(o.frequency);o.connect(k).connect(out);o.start(t);m.start(t);o.stop(t+1.6);m.stop(t+1.6)}
-  function sound(){on=!on;if(on&&!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const c=ac.createDynamicsCompressor(),e=ac.createDelay(1),f=ac.createGain();e.delayTime.value=.27;f.gain.value=.28;out=ac.createGain();out.connect(c);out.connect(e);e.connect(f).connect(e);f.connect(c);c.connect(ac.destination)}ac.resume()}
-  const seat={'2,6':0,'5,6':1,'8,7':2,'11,6':3,'14,6':4,'3,3':5,'6,2':6,'9,3':7,'12,2':8,'15,3':9};
-  function strum(r,dx,dy){if(hypot(dx,dy)<1)return;const push=min(1,hypot(dx,dy)/40),rt=[cos(cam.yaw),0,-sin(cam.yaw)],fw=[sin(cam.yaw),0,cos(cam.yaw)],d=norm(add(mul(rt,dx),fw,dy));
-    for(const g of G){const top=[g.x,g.h,g.z],a=project(top),b=project([g.x,g.h*.25,g.z]);/* did the pointer cross this pipe on screen? */
-      const x0=r.x-dx,y0=r.y-dy,t=clamp(((r.y-a[1])/(b[1]-a[1]||1)));if(r.y<a[1]-12||r.y>b[1]+20)continue;const px=mix(a[0],b[0],t),w=14*20/a[2];if((x0-px)*(r.x-px)<=0||abs(r.x-px)<w){g.vx+=d[0]*push*7.5;g.vz+=d[2]*push*7.5;ring(g,.3+.7*push)}}}
-  return{id:'pipes',name:'Pipes',bg:'#7a2bff',ink:'#fff',font:'N5L',hint:'Sweep through the pipes. Turn the sound on and play them. Click a word to open it.',touchHint:'Sweep through the pipes. Turn the sound on and play them. Tap a word to open it.',cam:{pitch:.5,dist:19,need:16,yaw:.25,tgt:[0,1.6,.4]},shadow:13,cursor:'crosshair',tint:[.45,.38,.72],orbit:false,
-    tools:[{label:()=>on?'Sound is on':'Turn sound on',on:()=>on,do:sound},{label:'Send a wave',do(){wave=.001}}],
-    init(){const cs=['yellow','red','white','sky','orange','pink'];for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){const p=seat[i+','+j],proj=p===undefined?null:PROJ[p],x=(i-8)*.92+(j%2)*.46,z=(j-4)*.95,h=proj?3+(j<5?1.7:0):1.5+.75*sin(i*.55+j*.5)+.45*cos(j*1.1-i*.2);G.push({x,z,h,proj,c:proj?C.white:C[cs[(i+j*2)%6]],a:0,b:0,vx:0,vz:0,note:floor(clamp((3.4-h)*4.5+2,0,19)),last:0})}this.enter()},
-    enter(){if(!calm)wave=.001},
-    down(){return true},drag(r,dx,dy){strum(r,dx,dy)},move(r,dx,dy){strum(r,dx,dy)},
-    step(dt){if(wave){const w0=wave;wave+=dt*13;for(const g of G){const k=g.x+9;if(k>=w0&&k<wave){g.vx+=6;ring(g,.45)}}if(wave>19)wave=0}
-      for(const g of G){const k=g.proj?70:130,d=2.4;g.vx+=(-k*g.a-d*g.vx)*dt;g.vz+=(-k*g.b-d*g.vz)*dt;g.a+=g.vx*dt;g.b+=g.vz*dt;const l=hypot(g.a,g.b);if(l>1.1){g.a*=1.1/l;g.b*=1.1/l}}},
-    draw(){put(S.ground,xf([0,0,0]),this.bgc);for(const g of G){const n=5,r=g.proj?.09:.2;let a=[g.x,0,g.z];for(let i=1;i<=n;i++){const u=i/n,b=[g.x+g.a*u*u,g.h*u*(1-.12*u*(g.a*g.a+g.b*g.b)),g.z+g.b*u*u];put(S.cyl,seg(a,b,r),g.c,.35);a=b;if(i<n)put(S.ball,xf(b,Q0,r*2),g.c)}
-        if(!g.proj)put(S.ball,xf(a,Q0,r*2.7),g.c,.5);else{const p=g.proj,w=max(1.5,p.word.length*.3),q=qmul(qaxis(0,1,0,cam.yaw),qaxis(0,0,1,-g.a*.5)),t=add(a,[0,.3,0]),c=p.c===C.violet?C.black:p.c;g.t=t;g.q=q;g.w=w;put(box(w,.78,.4,.07),xf(t,q),c);printOn(p.word,t,q,'front',[0,0,.212],w*.9,.6,inkOn(c))}}},
-    pick(r){let b=null;for(const g of G)if(g.proj&&g.t){const t=hitBox(r,g.t,g.q,[g.w/2,.4,.2]);if(t&&(!b||t.t<b.t))b={t:t.t,p:g.proj}}return b&&b.p}}
+  const deg=[0,3,6,11,14],hz=i=>98*pow(2,(deg[i%5]+19*floor(i/5))/19);
+  function note(n,a){if(!on||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),m=ac.createOscillator(),d=ac.createGain(),k=ac.createGain(),f=hz(n);o.frequency.value=f;m.frequency.value=f*2.76;d.gain.setValueAtTime(f*1.6*a,t);d.gain.exponentialRampToValueAtTime(.5,t+.3);k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(.13*a,t+.004);k.gain.exponentialRampToValueAtTime(.0004,t+1.7);m.connect(d).connect(o.frequency);o.connect(k).connect(out);o.start(t);m.start(t);o.stop(t+1.8);m.stop(t+1.8)}
+  function sound(){on=!on;if(on&&!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const c=ac.createDynamicsCompressor(),e=ac.createDelay(1),f=ac.createGain();e.delayTime.value=.31;f.gain.value=.34;out=ac.createGain();out.connect(c);out.connect(e);e.connect(f).connect(e);f.connect(c);c.connect(ac.destination)}on?ac.resume():ac.suspend()}
+  function begin(){full=new Uint8Array(G[0]*G[1]*G[2]);fade=1;rest=0;dead=0;pipes=PROJ.map((p,i)=>{let a;do a=G.map(n=>floor(rnd(n)));while(!ok(a));full[key(a)]=1;return{p,c:p.c===C.black?C.steel:p.c,pts:[a],d:pick(DIR),grow:1,sign:null,done:false,want:4+floor(rnd(7))}})}
+  function step1(o){const a=o.pts[o.pts.length-1];let d=o.d;const n=add(a,d);if(!ok(n)||rnd()<.26){const c=DIR.filter(v=>ok(add(a,v)));if(!c.length){o.done=true;return}d=c.includes(d)&&rnd()<.4?d:pick(c);if(d!==o.d)note(2+(a[1]*2+a[0])%16,.5)}
+    o.d=d;const q=add(a,d);full[key(q)]=1;o.pts.push(q);o.grow=0;const L=o.pts.length;/* its sign goes where the pipe comes to the outside */
+    if(!o.sign&&L>o.want&&(q[2]>=G[2]-2||q[2]<2||q[1]>=G[1]-2||q[0]<2||q[0]>=G[0]-2)&&pipes.every(k=>!k.sign||len(sub(k.sign,q))>2.6)){o.sign=q;note(floor(rnd(5))+10,.9)}}
+  const sq=()=>qmul(qaxis(0,1,0,cam.yaw),qaxis(1,0,0,-cam.pitch));
+  return{id:'pipes',n:'9',name:'Pipes',bg:'#0a0a0a',ink:'#fff',edge:'#fff',font:'N5L',hint:'Drag to fly around the pipes. Click one to open it. With sound on they write their own tune.',touchHint:'Drag to fly around the pipes. Tap one to open it. With sound on they write their own tune.',cam:{pitch:.22,dist:27,need:19,yaw:.35,tgt:[0,-.1,0]},shadow:12,pmin:-1.2,pmax:1.2,tint:[.42,.42,.52],
+    tools:[{label:()=>on?'Sound is on':'Turn sound on',on:()=>on,do:sound},{label:'New pipes',do:begin}],
+    init(){this.mk=S.ball;begin();if(calm)for(let i=0;i<40;i++)pipes.forEach(o=>o.done||step1(o))},
+    step(dt){if(!ptr.down&&!calm&&$('#card').hidden)cam.yaw+=dt*.08;let live=0;for(const o of pipes){if(o.done)continue;live++;o.grow+=dt*(7.5+o.p.i%3);if(o.grow>=1){step1(o)}}
+      const used=pipes.reduce((a,o)=>a+o.pts.length,0);if(!live||used>G[0]*G[1]*G[2]*.34){rest+=dt;pipes.forEach(o=>o.done=true);if(rest>18&&$('#card').hidden){fade-=dt*.8;if(fade<=0)begin()}}},
+    draw(){const r=.25*max(0,fade);for(const o of pipes){const h=hot===o.p?1.22:1,g=.85;for(let i=0;i<o.pts.length;i++){const a=W(o.pts[i]);const pr=o.pts[i-1],nx=o.pts[i+1],bend=pr&&nx&&dot(sub(o.pts[i],pr),sub(nx,o.pts[i]))<.5;const lastOne=i===o.pts.length-1&&!o.done,at=lastOne&&pr?lerp3(W(pr),a,min(1,o.grow)):a;
+          if(pr)put(S.cyl,seg(W(pr),at,r*h),o.c,g);if(!pr||!nx||bend)put(S.ball,xf(at,Q0,r*h*(i%7===3?3:2.08)),o.c,g)}
+        if(o.sign&&fade>.5){const q=sq(),p=add(W(o.sign),qrot(q,[0,0,.75])),two=o.p.word.includes('|'),w=max(1.7,word(o.p.word).a*(two?1.02:.62)),h2=two?1.12:.74;put(box(w,h2,.7,.08),xf(p,q),o.c,.15);printOn(o.p.word,p,q,'front',[0,0,.362],w*.93,h2*.88,inkOn(o.c));o.w=w}}},
+    move(r){const p=this.pick(r);if(p!==hot){hot=p;if(p)note(5+p.i,.8)}},
+    pick(r){let b=null;for(const o of pipes){if(o.sign){const t=hitBox(r,W(o.sign),sq(),[o.w/2||.9,.5,.4]);if(t&&(!b||t.t<b.t))b={t:t.t,p:o.p}}for(let i=1;i<o.pts.length;i++){const a=W(o.pts[i-1]),c=W(o.pts[i]),m=lerp3(a,c,.5),t=hitBox(r,m,Q0,sub(c,a).map(v=>abs(v)/2+.24));if(t&&(!b||t.t<b.t))b={t:t.t,p:o.p}}}return b&&b.p}}
 })());

@@ -1,22 +1,26 @@
-/* 8 BALLOONS: inflatables tied to the ground. Push them about, or hold one to pump it up. */
+/* 8 BALLOONS: each category is a balloon living in up to eight dimensions, one for every quality in the work.
+   You see the 3D slice of it. Turning through a hidden dimension makes balloons swell, shrink and pass through each other.
+   The beads are projects, sitting at their own qualities, so a bead inside two balloons belongs with both. */
 OPT.push((()=>{
-  let B=[],held=null,cur3=null,cv=[0,0,0],M=[];
-  const pw=(x,e)=>sign(x)*pow(abs(x),e);
-  /* puffy skins: a ball squared off, with seams pulled in */
-  const skin=(e,g,k,tall=1)=>param((u,v)=>{const a=u*TAU,b=(v-.5)*PI,s=1-k*pow(abs(cos(a*g/2)),10)*cos(b);return[pw(cos(b),e)*pw(cos(a),e)*s,pw(sin(b),e)*s*tall,-pw(cos(b),e)*pw(sin(a),e)*s]},56,28);
-  return{id:'balloons',name:'Balloons',bg:'#ff2f87',font:'N5',hint:'Push them around, or hold one to pump it up. Click one to open it.',touchHint:'Push them around, or hold one to pump it up. Tap one to open it.',cam:{pitch:.2,dist:18,need:13,tgt:[0,3.9,0]},shadow:12,cursor:'grab',tint:[.55,.36,.60],pmin:.05,pmax:.9,
-    init(){M=[skin(1,8,.10),skin(.62,4,.05),skin(1,12,.08,1.12),skin(.8,6,.12,.9),skin(.7,8,.07,1.1)];
-      B=PROJ.map((p,i)=>{const a=i/10*TAU,r=i%2?2.3:4.6,x=sin(a)*r,z=cos(a)*r*.62,l=[4.6,3.1,5.6,2.6,4,5.4,2.7,4.9,3.4,6][i];return{p,base:[x,0,z],l,p3:[x+rnd(-.3,.3),l*.6,z],v:[0,0,0],r0:p.word.length>8?1.28:1.05,s:.2,sv:0,want:1,m:M[i%5],c:p.c===C.pink?C.black:p.c,yaw:0}})},
-    down(r){held=null;let b=null;for(const o of B){const t=hitBall(r,o.p3,o.r0*o.s);if(t&&(!b||t.t<b.t))b={t:t.t,o}}if(b){held=b.o;this.at=add(r.o,r.d,b.t);this.n=norm([r.d[0],0,r.d[2]]);this.to=held.p3;this.off=sub(held.p3,this.at)}return !!held},
-    drag(r){const q=held&&onPlane(r,this.at,this.n);if(q)this.to=add(q,this.off)},up(){held=null},
-    move(r,dx,dy){const q=onPlane(r,[0,4,1],norm([sin(cam.yaw),0,cos(cam.yaw)]));if(q){const o=cur3||q;cv=mul(sub(q,o),30);cur3=q}for(const b of B){const t=hitBall(r,b.p3,b.r0*b.s*1.1);if(t)b.v=add(b.v,cv,.045)}},
-    step(dt,t){for(const b of B){const hold=held===b;if(hold&&performance.now()-st>250&&!moved)b.want=min(1.75,b.want+dt*.7);else b.want=mix(b.want,1,dt*.28);b.sv+=((b.want-b.s)*70-b.sv*7)*dt;b.s+=b.sv*dt;
-        b.v[1]+=9*dt;if(!calm){b.v[0]+=sin(t*.7+b.base[0])*.35*dt;b.v[2]+=cos(t*.6+b.base[2])*.35*dt}
-        if(hold&&moved)b.v=lerp3(b.v,mul(sub(this.to,b.p3),9),min(1,dt*14));b.v=mul(b.v,1-1.1*dt);b.p3=add(b.p3,b.v,dt)}
-      for(let k=0;k<2;k++){for(let i=0;i<10;i++)for(let j=i+1;j<10;j++){const a=B[i],b=B[j],d=sub(a.p3,b.p3),l=len(d)||.01,R=(a.r0*a.s+b.r0*b.s)*.98;if(l<R){const n=mul(d,1/l),q=(R-l)*.32;a.p3=add(a.p3,n,q);b.p3=add(b.p3,n,-q);const w=dot(sub(a.v,b.v),n);if(w<0){a.v=add(a.v,n,-w*.8);b.v=add(b.v,n,w*.8)}}}
-        for(const b of B){const R=b.r0*b.s,knot=[0,-R*1.02,0],d=sub(add(b.p3,knot),b.base),l=len(d);if(l>b.l){const n=mul(d,1/l);b.p3=add(b.p3,n,-(l-b.l)*.6);const w=dot(b.v,n);if(w>0)b.v=add(b.v,n,-w)}if(b.p3[1]<R){b.p3[1]=R;b.v[1]=abs(b.v[1])*.4}}}},
-    draw(){put(S.ground,xf([0,0,0]),this.bgc);for(const b of B){const R=b.r0*b.s,tilt=qto([0,1,0],norm([b.v[0]*.05,1,b.v[2]*.05])),k=add(b.p3,qrot(tilt,[0,-R*1.02,0]));put(b.m,xf(b.p3,qmul(tilt,qaxis(0,1,0,b.base[0])),R),b.c,.75);put(S.cone,xf(k,tilt,[.3,.3,.3]),b.c);
-        const l=len(sub(k,b.base)),sag=max(0,b.l-l)*.55;let a=b.base;for(let i=1;i<=8;i++){const u=i/8,q=lerp3(b.base,k,u);q[0]+=sin(u*PI)*sag*.7;q[1]-=sin(u*PI)*sag*.3;q[1]=max(.03,q[1]);put(S.cyl,seg(a,q,.025),C.black);a=q}put(S.drum,xf(add(b.base,[0,.12,0]),Q0,[.7,.24,.7]),C.black);
-        const f=norm(sub(cam.eye,b.p3)),x=norm(cross([0,1,0],f)),y=cross(f,x),o=word(b.p.word),h=min(R*1.66/o.a,R*.62),c=inkOn(b.c);decals.push(...basis(mul(x,h*o.a),mul(y,h),f,add(b.p3,f,R*1.05)),...c,1,o.u0,o.v0,o.u1,o.v1)}},
-    pick(r){let b=null;for(const o of B){const t=hitBall(r,o.p3,o.r0*o.s);if(t&&(!b||t.t<b.t))b={t:t.t,p:o.p}}return b&&b.p}}
+  let D=5,B=[],P=[],R=[],fix=null,spin=[0,0];const N=8,RAD=2.05,SC=2.3;
+  const ident=()=>Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>+(i===j)));
+  const turn=(a,b,t)=>{const c=cos(t),s=sin(t);for(let j=0;j<N;j++){const x=R[a][j],y=R[b][j];R[a][j]=c*x-s*y;R[b][j]=s*x+c*y}};
+  const see=v=>{const o=[];for(let i=0;i<N;i++){let s=0;for(let j=0;j<N;j++)s+=R[i][j]*v[j];o.push(s)}let hid=0;for(let i=3;i<D;i++)hid+=o[i]*o[i];return{p:[o[0],o[1]+3.7,o[2]],hid}};
+  return{id:'balloons',n:'8',name:'Balloons',bg:'#ffffff',font:'N5',hint:'Drag to turn the balloons through their hidden dimensions. Click a balloon or a bead to open it.',touchHint:'Drag to turn the balloons through hidden dimensions. Tap one to open it.',cam:{pitch:.12,dist:21,need:13,tgt:[0,3.6,0]},shadow:12,orbit:false,cursor:'move',wordsOnTop:true,
+    tools:[{label:'Fewer dimensions',do(){D=max(3,D-1)}},{label:()=>D+' dimensions',do(){D=D===8?3:D+1}},{label:'More dimensions',do(){D=min(8,D+1)}}],
+    init(){R=ident();const col={parkour:'red',skateparks:'sky',games:'violet',tools:'blue',playgrounds:'green',movies:'orange',installations:'orange',inflatables:'pink',sculptures:'yellow',about:'sky',teaching:'lime'};
+      const mean=Array(N).fill(0);ITEMS.forEach(t=>t.q.forEach((v,i)=>mean[i]+=v/ITEMS.length));const vari=mean.map((m,i)=>[ITEMS.reduce((a,t)=>a+(t.q[i]-m)**2,0),i]).sort((a,b)=>b[0]-a[0]).map(a=>a[1]);/* the most telling qualities come first */
+      const place=q=>vari.map(i=>(q[i]-mean[i])*SC);const r=seeded(5);
+      B=PROJ.map(p=>{const m=ITEMS.filter(t=>t.cat===p),a=p.id==='inflatables'?[0,0,1,0,1,0,0,0]:m.length?QUAL.map((_,i)=>m.reduce((s,t)=>s+t.q[i],0)/m.length):mean;return{p,v:place(a).map(x=>x*2+(r()-.5)*2.2),c:C[col[p.id]],r:0}});
+      for(let k=0;k<260;k++)for(const a of B)for(const b of B)if(a!==b){const d=a.v.map((x,i)=>x-b.v[i]),l=hypot(...d)||.01;if(l<3.1){const m=(3.1-l)*.06/l;a.v=a.v.map((x,i)=>x+d[i]*m);b.v=b.v.map((x,i)=>x-d[i]*m)}}
+      {const m=B[0].v.map((_,i)=>B.reduce((t,b)=>t+b.v[i],0)/B.length);B.forEach(b=>b.v=b.v.map((x,i)=>x-m[i]))}
+      P=ITEMS.map(t=>{const v=place(t.q),h=B.find(b=>b.p===t.cat);return{t,v:v.map((x,i)=>mix(x*1.15,h.v[i],.55)+(r()-.5)*.7),s:0}})},
+    down(){return true},drag(r,dx,dy){spin=[dx*.0055,dy*.0055];turn(0,D>3?3:2,spin[0]);turn(1,D>4?4:2,spin[1]);if(D>5)turn(2,5,(dx+dy)*.002)},wheel(d){turn(0,2,d*.0012)},
+    step(dt){if(!ptr.down){turn(0,D>3?3:2,spin[0]);turn(1,D>4?4:2,spin[1]);spin=spin.map(v=>v*.94);if(!calm&&$('#card').hidden){turn(0,2,dt*.09);if(D>3)turn(2,3,dt*.11);if(D>4)turn(1,4,dt*.08);if(D>5)turn(0,5,dt*.06);if(D>6)turn(1,6,dt*.07);if(D>7)turn(2,7,dt*.05)}}
+      for(const b of B){const s=see(b.v);b.at=s.p;const r=sqrt(max(0,RAD*RAD-s.hid*.42));b.r=mix(b.r,r,1-exp(-dt*12))}for(const p of P){const s=see(p.v);p.at=s.p;p.s=mix(p.s,max(0,1-sqrt(s.hid)/3.2),1-exp(-dt*12))}},
+    draw(){for(const b of B){if(b.r<.04)continue;putGlass(S.ball,xf(b.at,Q0,b.r*2),b.c,.66);const k=add(b.at,[0,-b.r*1.03,0]);putGlass(S.cone,xf(k,Q0,b.r*.2),b.c,1);let a=k;for(let i=1;i<=6;i++){const q=add(k,[sin(i*.9+b.p.i+(calm?0:time*1.4))*.05*i*.4,-i*.16*b.r,0]);put(S.cyl,seg(a,q,.012),C.black);a=q}}
+      for(const p of P)if(p.s>.03)put(S.ball,xf(p.at,Q0,.36*p.s),p.t.c===C.white?C.black:p.t.c,.6);
+      /* biggest first; a name steps aside when a bigger one is already written there */
+      const put1=[];for(const b of B.slice().sort((a,b)=>b.r-a.r)){const q=project(b.at),w=b.r;const clash=put1.some(o=>abs(o[0]-q[0])<(o[2]+w)*42*20/q[2]*.8&&abs(o[1]-q[1])<26);const on=b.r>.45&&!clash;if(on)put1.push([q[0],q[1],w]);b.o=mix(b.o||0,+on,.12);if(b.o>.03)print(b.p.word,add(b.at,[0,0,b.r*.2]),qaxis(1,0,0,-cam.pitch),b.r*1.6,b.r*.62,C.black,b.o)}},
+    pick(r){let b=null;for(const p of P)if(p.s>.25){const t=hitBall(r,p.at,.17*p.s+.05);if(t&&(!b||t.t<b.t))b={t:t.t,p:p.t}}if(b)return b.p;for(const o of B)if(o.r>.2){const t=hitBall(r,o.at,o.r*.8);if(t&&(!b||t.t<b.t))b={t:t.t,p:o.p}}return b&&b.p}}
 })());

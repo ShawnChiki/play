@@ -16,7 +16,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #tabs a:hover{padding-left:22px}
 #tabs a[aria-current]{background:#000;color:#fff;padding-left:30px}
 
-.btn{border:0;background:#000;color:#fff;font:700 17px/1 Chiki,sans-serif;padding:12px 16px}
+.btn{border:0;outline:2px solid var(--edge);background:#000;color:#fff;font:700 17px/1 Chiki,sans-serif;padding:12px 16px}
 .btn:hover{background:#fff;color:#000}
 .btn[aria-pressed=true]{background:#fff;color:#000;box-shadow:inset 0 0 0 3px #000}
 #all{position:fixed;right:24px;top:24px}
@@ -30,8 +30,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #card[hidden]{display:none}
 #card h2{font:900 38px/1.05 Chiki,sans-serif;margin:0 70px 14px 0;overflow-wrap:break-word}
 #card p,#list p{margin:0 0 16px}
-#card a,#list article a{display:inline-block;background:#000;color:#fff;text-decoration:none;font:700 18px/1 Chiki,sans-serif;padding:12px 16px}
-#card a:hover,#list article a:hover{background:#1746ff}
+#card a.go,#list article a.go{display:inline-block;background:#000;color:#fff;text-decoration:none;font:700 18px/1 Chiki,sans-serif;padding:12px 16px}
+#card a.go:hover,#list article a.go:hover{background:#1746ff}
 .close{position:absolute;right:14px;top:14px}
 #card .close,#list .close{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000;padding:9px 11px;font-size:15px}
 #card .close:hover,#list .close:hover{background:#000;color:#fff}
@@ -60,3 +60,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 body:has(#card:not([hidden])) #foot{visibility:hidden}
 #name a,#name p{background:var(--bg);width:fit-content}
+#near{pointer-events:auto;font-size:20px;background:#fff;color:#000;box-shadow:inset 0 0 0 3px #000}
+#near:hover{background:#000;color:#fff}
+#near[hidden],#tools [hidden]{display:none}
+ul{list-style:none;margin:0 0 18px;padding:0}
+li{padding:6px 0;border-top:2px solid #000;line-height:1.3}
+li b,li a{font-weight:600;color:#000}
+li a:hover{background:#ffd000}
+li span{color:#444;font-size:15px;display:block}
+a.go{margin:0 8px 8px 0}
+#card .part{margin:18px 0 6px}
+#card .btn,#list .btn{outline:0}
+.btn:focus-visible{outline:3px solid #000}

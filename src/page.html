@@ -18,12 +18,14 @@
 <header id="name"><a href="#pile">Shawn Chiki</a><p>designing for play, using play</p></header>
 <nav id="tabs" aria-label="Interface options"></nav>
 <button id="all" class="btn">All projects</button>
-<div id="foot"><p id="hint"></p><div id="tools"></div></div>
+<div id="foot"><button id="near" class="btn" hidden></button><p id="hint"></p><div id="tools"></div></div>
 <div id="tip" aria-hidden="true"></div>
 
 <!-- PROJECTS. This is the real text of the site: the 3D scenes read their words from here,
      and search engines and AI read it directly. Edit it like a normal page.
-     data-word is the short word printed on the 3D objects. -->
+     data-word is printed on the 3D objects ( | starts a second line).
+     data-q lists a project's qualities; the Knobs and Balloons pages use them. They can be any of:
+     built object virtual sound climb ai glitch together -->
 <main id="list" tabindex="-1">
   <button class="btn close">Close</button>
   <div class="in">
@@ -31,51 +33,149 @@
     <p class="lead">Artist, sculptor and architect designing playscapes for play, using play.</p>
 
     <article id="parkour" data-word="Parkour">
-      <h2>Parkour obstacles</h2>
-      <p>Climbable plywood obstacles drawn around the body in VR, then cut on a CNC machine. The project, Bodies in Play, was presented at ACADIA 2026 in Detroit.</p>
-    </article>
-    <article id="fingerboard" data-word="Fingerboard">
-      <h2>Fingerboard parks</h2>
-      <p>SLURP is a big fingerboard obstacle at the DIY fingerboard park on the LA River, sculpted and built with Three Face.</p>
-    </article>
-    <article id="logs" data-word="Logs">
-      <h2>Log playgrounds</h2>
-      <p>Climbable log jams designed at full size in VR, with joints made on a 4-axis CNC. Chiki Logs is the tool, and anyone can open it.</p>
-      <a href="https://shawnchiki.github.io/xr/chiki-logs/">Open Chiki Logs</a>
-    </article>
-    <article id="sculpture" data-word="Sculpture">
-      <h2>Climbable sculptures</h2>
-      <p>Sculptures made to be climbed. Fusing Dimensions took kitbashed 3D prints, scanned them, and turned them into places to climb in VR.</p>
-    </article>
-    <article id="inflatables" data-word="Inflatables">
-      <h2>Inflatables</h2>
-      <p>Puffery is a VR tool for sculpting big colourful inflatables, drawing their seams and testing how they blow up.</p>
-      <a href="https://shawnchiki.github.io/xr/puffery/">Open Puffery</a>
+      <h2>Parkour</h2>
+      <p>Climbable obstacles drawn around the body in VR, then cut from plywood on a CNC. The project Bodies in Play was presented at ACADIA 2026 in Detroit.</p>
+      <ul>
+        <li data-q="built virtual climb together"><b>Urban Youth Park, South Bay competition</b> <span>2026</span></li>
+        <li data-q="built virtual climb together"><b>Procedural parkour boxes</b> <span>2026</span></li>
+        <li data-q="built virtual climb together"><b>Free Kids Academy</b> <span>2025 to 2026</span></li>
+        <li data-q="built climb together"><b>Modular Parkour Park</b> <span>2025 to 2026</span></li>
+        <li data-q="virtual climb together"><b>VR Drawing on 3D Scans</b> <span>2023</span></li>
+        <li data-q="virtual climb"><b>VR Draw-to-Climb, full size</b> <span>2021</span></li>
+        <li data-q="object climb"><b>Parkour Manor</b> <span>2012</span></li>
+      </ul>
     </article>
     <article id="skateparks" data-word="Skateparks">
       <h2>Skateparks</h2>
-      <p>Pentimento Park turns loose lines sketched in the air into one smooth skatepark surface you can build.</p>
-      <a href="https://shawnchiki.github.io/xr/pentimento-park/">Open Pentimento Park</a>
+      <p>Parks for skateboards and fingerboards. Pentimento Park turns loose lines sketched in the air into one smooth surface you can build.</p>
+      <ul>
+        <li data-q="built together"><b>SLURP, LA River fingerboard park</b> <span>with Three Face</span></li>
+        <li data-q="virtual"><b>Pentimento Park</b> <span>2026</span></li>
+      </ul>
+      <a class="go" href="https://shawnchiki.github.io/xr/pentimento-park/">Open Pentimento Park</a>
     </article>
     <article id="games" data-word="Games">
       <h2>Games</h2>
       <p>Climbing, chasing and drawing games for phones and the Quest headset, many of them playable together.</p>
-      <a href="https://shawnchiki.github.io/games/">Open Chiki Games</a>
+      <ul>
+        <li data-q="object virtual ai climb together"><b>Multi-Gravity Tag</b> <span>2025</span></li>
+        <li data-q="virtual ai climb together"><b>Unreal ProcGen, Red City</b> <span>2025</span></li>
+        <li data-q="virtual sound climb together"><b>Worm Scav</b> <span>2024</span></li>
+        <li data-q="virtual climb together"><b>Multi-Scale Collaborative Sculpting</b> <span>2021 to 2023</span></li>
+        <li data-q="virtual climb together"><b>Irrational Architecture</b> <span>2020 to 2022</span></li>
+        <li data-q="virtual climb together"><b>SculptrVR play</b> <span>2020 to 2022</span></li>
+      </ul>
+      <a class="go" href="https://shawnchiki.github.io/games/">Open Chiki Games</a>
+    </article>
+    <article id="tools" data-word="Modeling|Tools">
+      <h2>Modeling Tools</h2>
+      <p>VR and browser tools for shaping things with your hands, then building them.</p>
+      <ul>
+        <li data-q="virtual climb"><a href="https://shawnchiki.github.io/xr/chiki-logs/">Chiki Logs</a> <span>2026</span></li>
+        <li data-q="virtual"><a href="https://shawnchiki.github.io/xr/puffery/">Puffery, inflatables</a> <span>2026</span></li>
+        <li data-q="virtual"><a href="https://shawnchiki.github.io/xr/pentimento-park/">Pentimento Park, skateparks</a> <span>2026</span></li>
+      </ul>
+      <a class="go" href="https://shawnchiki.github.io/xr/">Open the tools</a>
+    </article>
+    <article id="playgrounds" data-word="Playgrounds">
+      <h2>Playgrounds</h2>
+      <p>Wood, logs and wild shapes to climb on. Chiki Logs designs log climbers at full size in VR.</p>
+      <ul>
+        <li data-q="object virtual climb"><b>Log climber</b></li>
+        <li data-q="virtual climb"><b>Procedural Playscapes I</b> <span>2026</span></li>
+        <li data-q="virtual"><a href="https://vimeo.com/1156255829">Shapes in a Square</a> <span>2026</span></li>
+        <li data-q="virtual climb"><a href="https://vimeo.com/1156255579">Negative Blocks</a> <span>2026</span></li>
+        <li data-q="virtual climb"><a href="https://vimeo.com/1156255861">Angled Lines</a> <span>2026</span></li>
+        <li data-q="virtual climb"><a href="https://vimeo.com/1156258226">Mounds Within Mounds</a> <span>2026</span></li>
+        <li data-q="virtual climb"><a href="https://vimeo.com/1156258528">Cone to Blocks</a> <span>2026</span></li>
+        <li data-q="virtual climb"><a href="https://vimeo.com/1156261143">Colorful Play Boxes</a> <span>2026</span></li>
+        <li data-q="virtual ai climb"><b>Slop Island</b> <span>2025, with Breanna Browning</span></li>
+        <li data-q="built climb together"><b>The Living Wall</b> <span>2010</span></li>
+      </ul>
+      <a class="go" href="https://shawnchiki.github.io/xr/chiki-logs/">Open Chiki Logs</a>
     </article>
     <article id="movies" data-word="Movies">
       <h2>Movies</h2>
-      <p>ChikiMovieMagic is a VR studio for sculpting a world, stepping into its puppets and filming the show.</p>
-      <a href="https://shawnchiki.github.io/xr/chiki-movie-magic/">Open ChikiMovieMagic</a>
+      <p>Puppet films, music videos and moving glitch. ChikiMovieMagic is a VR studio for sculpting a world, stepping into its puppets and filming the show.</p>
+      <ul>
+        <li data-q="virtual sound together"><b>Come Alive</b> <span>2025</span></li>
+        <li data-q="virtual sound ai together"><b>World News</b> <span>2025</span></li>
+        <li data-q="virtual sound together"><b>Zoon</b> <span>2023</span></li>
+        <li data-q="sound ai together"><b>Pronoia</b> <span>2023</span></li>
+        <li data-q="virtual sound together"><b>Blackbone</b> <span>2020</span></li>
+        <li data-q="sound together"><b>Knots</b> <span>2018</span></li>
+        <li data-q="sound together"><b>Shelves</b> <span>2018</span></li>
+        <li data-q="sound glitch together"><b>Beekeeper</b> <span>2018</span></li>
+        <li data-q="virtual sound together"><b>Mars Vids</b> <span>2015 to 2017</span></li>
+        <li data-q="sound together"><b>Hahas</b> <span>2015</span></li>
+        <li data-q="sound together"><b>Joey Mason</b> <span>2014</span></li>
+        <li data-q="virtual glitch"><b>Glitch Landscapes</b> <span>2022</span></li>
+        <li data-q="sound glitch"><b>Glitch Tunnels</b> <span>2018 to 2022</span></li>
+      </ul>
+      <a class="go" href="https://shawnchiki.github.io/xr/chiki-movie-magic/">Open ChikiMovieMagic</a>
     </article>
-    <article id="sound" data-word="Sound">
-      <h2>Sound</h2>
-      <p>Playable synths and sound toys that run in the browser.</p>
-      <a href="https://shawnchiki.github.io/instruments/">Open the instruments</a>
+    <article id="installations" data-word="Installations">
+      <h2>Installations</h2>
+      <p>Sound, light and habitats you can walk into and play. Interactive Womp Womp is a giant instrument for a crowd.</p>
+      <ul>
+        <li data-q="built sound together"><b>Interactive Womp Womp</b> <span>2022</span></li>
+        <li data-q="built object virtual together"><b>Fologram Dreamscapes</b> <span>2024</span></li>
+        <li data-q="built together"><b>Pollinator Lounge</b> <span>2024, with Joyce Hwang</span></li>
+        <li data-q="built object virtual climb together"><b>Wasp Habitat</b> <span>2024, with Joyce Hwang</span></li>
+        <li data-q="built sound together"><b>Bat Music (To Middle Species, With Love)</b> <span>2021, with Joyce Hwang</span></li>
+        <li data-q="built together"><b>Bat Tower</b> <span>2010, with Joyce Hwang</span></li>
+        <li data-q="virtual sound glitch together"><b>Live VR performance projections</b> <span>2024</span></li>
+        <li data-q="sound glitch together"><b>Toronto Harbourfront stage</b> <span>2022</span></li>
+        <li data-q="sound together"><b>Guerilla Toss stage</b> <span>2016</span></li>
+        <li data-q="sound together"><b>Space Cubs</b> <span>2017 to 2019</span></li>
+        <li data-q="sound"><b>Lesionread tour</b></li>
+        <li data-q="object"><b>Red Man Control</b> <span>2012 to 2014</span></li>
+      </ul>
+      <a class="go" href="https://shawnchiki.github.io/instruments/">Play the instruments</a>
+    </article>
+    <article id="inflatables" data-word="Inflatables">
+      <h2>Inflatables</h2>
+      <p>Big colourful shapes held up by air. Puffery is a VR tool for sculpting them, drawing their seams and testing how they blow up.</p>
+      <a class="go" href="https://shawnchiki.github.io/xr/puffery/">Open Puffery</a>
+    </article>
+    <article id="sculptures" data-word="Climbable|Sculptures">
+      <h2>Climbable Sculptures</h2>
+      <p>Sculptures made to be climbed, at every scale from a 3D print to a room.</p>
+      <ul>
+        <li data-q="object virtual ai climb"><b>Hallucinated Climbables</b> <span>2024 to 2025</span></li>
+        <li data-q="built object virtual ai"><b>Fat &amp; Filigree</b> <span>2025</span></li>
+        <li data-q="virtual together"><b>Collaboration Without Consensus</b> <span>2025</span></li>
+        <li data-q="ai climb"><b>Architecture After AI</b> <span>2023 to 2024</span></li>
+        <li data-q="ai together"><b>Duck-Shed Hybrids</b> <span>2024</span></li>
+        <li data-q="object virtual climb"><b>VR Strange Topology</b> <span>2023</span></li>
+        <li data-q="virtual together"><b>Spongebob Angelphroot</b> <span>2023</span></li>
+        <li data-q="object virtual climb together"><b>Conjured Reality</b> <span>2021 to 2022</span></li>
+        <li data-q="virtual"><b>VR Fluid Scale</b> <span>2022</span></li>
+      </ul>
     </article>
     <article id="about" data-word="About">
       <h2>About</h2>
       <p>Shawn Chiki is an artist, sculptor and architect making one-of-a-kind playscapes. From January 2027 he teaches at INDA, the International Program in Design and Architecture at Chulalongkorn University in Bangkok. He builds his own VR and browser design tools, and uses play as both method and material.</p>
-      <a href="https://github.com/ShawnChiki">See the code on GitHub</a>
+      <ul>
+        <li data-q="object glitch"><b>Glitch Fashion</b> <span>2018 to 2026</span></li>
+        <li data-q="glitch"><b>Content-Aware Feedback x1000</b> <span>2011, 2018</span></li>
+      </ul>
+      <a class="go" href="https://github.com/ShawnChiki">See the code on GitHub</a>
+    </article>
+    <article id="teaching" data-word="Teaching">
+      <h2>Teaching</h2>
+      <p>Workshops and studios where students sculpt, scan, print and climb what they make.</p>
+      <ul>
+        <li data-q="object virtual climb together"><b>Fusing Dimensions</b> <span>2023 to 2024, with Kevin Kline</span></li>
+        <li data-q="object virtual climb together"><b>Merging Realities</b> <span>2024 to 2025, with Kevin Kline</span></li>
+        <li data-q="object virtual climb together"><b>Little Room, Big Room</b> <span>2024, with Dennis Maher</span></li>
+        <li data-q="object virtual climb together"><b>Model City Builders</b> <span>2021 to 2023, with Dennis Maher</span></li>
+        <li data-q="virtual climb together"><b>Digital Twins</b> <span>2023, with Randy Fernando</span></li>
+        <li data-q="object together"><b>Print-a-City</b> <span>2022, with Kevin Kline</span></li>
+        <li data-q="object ai climb together"><b>UB 333 studio</b> <span>2025</span></li>
+        <li data-q="ai climb together"><b>UB 122 AI class</b></li>
+        <li data-q="object together"><b>UB 101 studio</b></li>
+      </ul>
     </article>
   </div>
 </main>

@@ -24,7 +24,7 @@ const look=(e,t,u)=>{const z=norm(sub(e,t)),x=norm(cross(u,z)),y=cross(z,x);retu
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 
 /* the playground palette */
-const C=Object.fromEntries(Object.entries({red:'#ff2a1a',blue:'#1746ff',yellow:'#ffd000',green:'#00b050',orange:'#ff7a00',pink:'#ff2f87',sky:'#00aeff',violet:'#7a2bff',white:'#ffffff',black:'#0a0a0a'}).map(([k,v])=>[k,hex(v)]));
+const C=Object.fromEntries(Object.entries({red:'#ff2a1a',blue:'#1746ff',yellow:'#ffd000',green:'#00b050',orange:'#ff7a00',pink:'#ff2f87',sky:'#00aeff',violet:'#7a2bff',white:'#ffffff',black:'#0a0a0a',lime:'#9be000',wood:'#d8954a',bark:'#8a4f22',sand:'#efbb52',steel:'#9aa7b8'}).map(([k,v])=>[k,hex(v)]));
 
 /* ---------- canvas ---------- */
 const canvas=document.getElementById('stage');
@@ -39,16 +39,19 @@ const VS=`layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(locat
 uniform mat4 uVP,uLVP;out vec3 vN,vW;out vec4 vC,vL;
 void main(){vec4 w=aM*vec4(aP,1.);vW=w.xyz;vec3 s=vec3(dot(aM[0].xyz,aM[0].xyz),dot(aM[1].xyz,aM[1].xyz),dot(aM[2].xyz,aM[2].xyz));
 vN=mat3(aM)*(aN/max(s,1e-6));vC=vec4(aC*aI.rgb,aI.a);vL=uLVP*w;gl_Position=uVP*w;}`;
-const FS=`in vec3 vN,vW;in vec4 vC,vL;uniform vec3 uBg,uTint,uSun,uEye,uBand[6];uniform vec4 uClip,uCap;uniform vec3 uFog;uniform float uBands;uniform sampler2DShadow uSh;out vec4 o;
+const FS=`in vec3 vN,vW;in vec4 vC,vL;uniform vec3 uBg,uTint,uSun,uEye;uniform vec4 uClip,uCap;uniform vec3 uFog;uniform float uSand;uniform int uNP;uniform vec4 uPA[40],uPB[40];uniform sampler2DShadow uSh;out vec4 o;
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float shade(vec3 n){vec3 c=vL.xyz*.5+.5;if(any(lessThan(c,vec3(0.)))||any(greaterThan(c,vec3(1.))))return 1.;c.z-=.0012+.0022*(1.-max(dot(n,uSun),0.));float s=0.,t=1./2048.;
 for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)s+=texture(uSh,vec3(c.xy+vec2(x,y)*t*1.4,c.z));return s/9.;}
-void main(){if(uClip.w<900.&&dot(vW,uClip.xyz)>uClip.w)discard;
+void main(){bool free=abs(vC.a-.77)<.004;/* .77 marks things the cut never touches */if(!free&&uClip.w<900.&&dot(vW,uClip.xyz)>uClip.w)discard;
+if(vC.a<-.5){int me=int(-vC.a-.5);/* a room or tunnel wall: gone wherever another one opens into it */
+for(int i=0;i<uNP;i++){if(i==me)continue;vec4 A=uPA[i],B=uPB[i];vec3 p=vW-A.xyz;if(B.w<.5){vec3 q=abs(p)/A.w;q.y/=B.x;if(pow(q.x,4.4)+pow(q.y,4.4)+pow(q.z,4.4)<.985)discard;}else{vec3 b=B.xyz-A.xyz;float t=dot(p,b)/dot(b,b);if(t>0.&&t<1.&&length(p-b*t)<A.w*.985)discard;}}}
 if(!gl_FrontFacing&&uCap.a>0.&&vC.a<.005){o=vec4(uCap.rgb,1.);return;}
 vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 b=vC.rgb;
-if(uBands>0.&&vC.a>1.5){float h=clamp(vW.y*uBands+2.,0.,5.);int i=int(h);b=uBand[i];}
+if(vC.a>1.5){vec2 k=floor(vW.xz*26.);b*=.90+.2*hash(k)-.12*step(.93,hash(k+7.));b*=mix(vec3(.66,.60,.58),vec3(1.),smoothstep(-1.1,-.15,vW.y));}
 float d=clamp(dot(n,uSun)/uSun.y,0.,1.1)*shade(n);
 vec3 dark=b*uTint*(.88+.22*n.y+.10*n.x);vec3 c=mix(dark,b,d);
-float g=vC.a>1.5?0.:vC.a;if(g>.01){vec3 v=normalize(uEye-vW);vec3 r=reflect(-v,n);c+=g*(smoothstep(.955,.975,dot(r,uSun))*.9+.35*pow(1.-max(dot(n,v),0.),3.));}
+float g=vC.a>1.5||vC.a<0.?0.:free?.35:vC.a;if(g>.01){vec3 v=normalize(uEye-vW);vec3 r=reflect(-v,n);c+=g*(smoothstep(.955,.975,dot(r,uSun))*.9+.35*pow(1.-max(dot(n,v),0.),3.));}
 float f=uFog.y>0.?smoothstep(uFog.x,uFog.y,distance(vW,uEye)):0.;o=vec4(mix(c,uBg,f),1.);}`;
 const VSS=`layout(location=0)in vec3 aP;layout(location=3)in mat4 aM;uniform mat4 uLVP;out vec3 vW;void main(){vec4 w=aM*vec4(aP,1.);vW=w.xyz;gl_Position=uLVP*w;}`;
 const FSS=`in vec3 vW;uniform vec4 uClip;void main(){if(uClip.w<900.&&dot(vW,uClip.xyz)>uClip.w)discard;}`;
@@ -56,7 +59,10 @@ const VSD=`layout(location=0)in vec3 aP;layout(location=3)in mat4 aM;layout(loca
 void main(){vec4 w=aM*vec4(aP,1.);vW=w.xyz;vT=vec2(mix(aU.x,aU.z,aP.x+.5),mix(aU.w,aU.y,aP.y+.5));vC=aI;gl_Position=uVP*w;gl_Position.z-=.00002*gl_Position.w;}`;
 const FSD=`in vec2 vT;in vec4 vC;in vec3 vW;uniform sampler2D uT;uniform vec4 uClip;out vec4 o;void main(){if(uClip.w<900.&&dot(vW,uClip.xyz)>uClip.w)discard;float a=texture(uT,vT).a*vC.a;if(a<.02)discard;o=vec4(vC.rgb*a,a);}`;
 
-let P1,P2,P3,shTex,shFbo,atlasTex;const SH=2048;
+/* coloured glass: multiplies what is behind it, so overlaps mix like ink */
+const FSG=`in vec3 vN,vW;in vec4 vC,vL;uniform vec3 uEye;out vec4 o;void main(){vec3 n=normalize(vN),v=normalize(uEye-vW);float f=1.-abs(dot(n,v));o=vec4(mix(vec3(1.),vC.rgb,clamp(vC.a*(.55+.45*f*f)+.35*pow(f,6.),0.,1.)),1.);}`;
+const glass=[],putGlass=(m,mat,c,a=.8)=>glass.push([m,mat,c,a]);
+let P1,P2,P3,P4,shTex,shFbo,atlasTex;const SH=2048;
 
 /* ---------- shapes ---------- */
 const meshes=[];
@@ -66,6 +72,8 @@ class Mesh{constructor(p,n,c,i,dyn){this.n=i.length;this.data=[];this.count=0;me
     const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(i),gl.STATIC_DRAW);
     this.ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.ib);this.cap=0;
     for(let k=0;k<5;k++){gl.enableVertexAttribArray(3+k);gl.vertexAttribPointer(3+k,4,gl.FLOAT,false,80,k*16);gl.vertexAttribDivisor(3+k,1)}gl.bindVertexArray(null)}
+  /* send only vertices a to b of a surface that moves */
+  part(p,n,a,b){for(const[k,d]of[[this.pb,p],[this.nb,n]]){gl.bindBuffer(gl.ARRAY_BUFFER,k);gl.bufferSubData(gl.ARRAY_BUFFER,a*12,d.subarray(a*3,b*3))}}
   update(p,n){gl.bindBuffer(gl.ARRAY_BUFFER,this.pb);gl.bufferSubData(gl.ARRAY_BUFFER,0,p);gl.bindBuffer(gl.ARRAY_BUFFER,this.nb);gl.bufferSubData(gl.ARRAY_BUFFER,0,n)}
   upload(){this.count=this.data.length/20;if(!this.count)return;gl.bindBuffer(gl.ARRAY_BUFFER,this.ib);const a=new Float32Array(this.data);if(a.length>this.cap){this.cap=a.length*1.5|0;gl.bufferData(gl.ARRAY_BUFFER,this.cap*4,gl.DYNAMIC_DRAW)}gl.bufferSubData(gl.ARRAY_BUFFER,0,a);this.data.length=0}
   draw(){if(!this.count)return;gl.bindVertexArray(this.vao);gl.vertexAttrib3f(2,1,1,1);gl.drawElementsInstanced(gl.TRIANGLES,this.n,gl.UNSIGNED_INT,0,this.count)}}
@@ -118,19 +126,21 @@ function makeShapes(){
 }
 
 /* ---------- words printed on things, in Shawn's own font ---------- */
-const words={};let wordY=0,wctx,decals=[],dvao,dbuf,dcap=0;
-function word(t){if(words[t])return words[t];wctx.font='900 78px Chiki';const w=min(1000,wctx.measureText(t).width+20);wctx.fillText(t,10,wordY+74);const r=words[t]={u0:0,v0:wordY/2048,u1:w/1024,v1:(wordY+100)/2048,a:w/100};wordY+=102;words.dirty=true;return r}
+const words={},ATW=2048;let shX=0,shY=0,shH=0,wctx,decals=[],dvao,dbuf,dcap=0;
+/* px = lettering size: big for categories, small for the many project names. A | starts a second line */
+function word(t,px=78){const o=words[t+px];if(o)return o;const L=t.split('|'),lh=px*1.02;wctx.font=`900 ${px}px Chiki`;const w=min(ATW,Math.ceil(max(...L.map(l=>wctx.measureText(l).width))+px*.24)),h=Math.ceil(lh*L.length+px*.24);
+  if(shX+w>ATW){shX=0;shY+=shH+2;shH=0}wctx.textAlign='center';L.forEach((l,i)=>wctx.fillText(l,shX+w/2,shY+px*.92+i*lh));const r=words[t+px]={u0:shX/ATW,v0:shY/ATW,u1:(shX+w)/ATW,v1:(shY+h)/ATW,a:w/h};shX+=w+2;shH=max(shH,h);words.dirty=true;return r}
 /* print t on a surface: centre, orientation (faces its +z), widest and tallest it may be */
-function print(t,p,q,w,h,c=C.black,a=1){const o=word(t),k=min(w/o.a,h);decals.push(...xf(p,q,[k*o.a,k,1]),c[0],c[1],c[2],a,o.u0,o.v0,o.u1,o.v1)}
+function print(t,p,q,w,h,c=C.black,a=1,px){const o=word(t,px),k=min(w/o.a,h);decals.push(...xf(p,q,[k*o.a,k,1]),c[0],c[1],c[2],a,o.u0,o.v0,o.u1,o.v1)}
 const FACES={front:Q0,back:qaxis(0,1,0,PI),left:qaxis(0,1,0,-PI/2),right:qaxis(0,1,0,PI/2),top:qaxis(1,0,0,-PI/2)};
 /* print on a face of a turned object: off = middle of that face in the object's own space */
 const printOn=(t,p,q,face,off,w,h,c,a)=>print(t,add(p,qrot(q,off)),qmul(q,FACES[face]),w,h,c,a);
 
-function initGL(){if(!gl)return false;P1=program(VS,FS);P2=program(VSS,FSS);P3=program(VSD,FSD);
+function initGL(){if(!gl)return false;P1=program(VS,FS);P2=program(VSS,FSS);P3=program(VSD,FSD);P4=program(VS,FSG);
   shTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shTex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SH,SH);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   shFbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,shFbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shTex,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   makeShapes();
-  const cv=document.createElement('canvas');cv.width=1024;cv.height=2048;wctx=cv.getContext('2d');atlasTex=gl.createTexture();
+  const cv=document.createElement('canvas');cv.width=ATW;cv.height=ATW;wctx=cv.getContext('2d');atlasTex=gl.createTexture();
   dvao=gl.createVertexArray();gl.bindVertexArray(dvao);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-.5,-.5,0,.5,-.5,0,-.5,.5,0,.5,.5,0]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
   dbuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,dbuf);for(let k=0;k<6;k++){gl.enableVertexAttribArray(3+k);gl.vertexAttribPointer(3+k,4,gl.FLOAT,false,96,k*16);gl.vertexAttribDivisor(3+k,1)}gl.bindVertexArray(null);
   return true}
@@ -159,8 +169,9 @@ function render(o){
   gl.bindFramebuffer(gl.FRAMEBUFFER,shFbo);gl.viewport(0,0,SH,SH);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P2.p);gl.uniformMatrix4fv(P2.u.uLVP,false,LVP);gl.uniform4fv(P2.u.uClip,clip);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);live.forEach(m=>m!==S.ground&&m.draw());gl.disable(gl.POLYGON_OFFSET_FILL);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.clearColor(...o.bgc,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const u=P1.u;gl.useProgram(P1.p);gl.uniformMatrix4fv(u.uVP,false,cam.VP);gl.uniformMatrix4fv(u.uLVP,false,LVP);gl.uniform3fv(u.uBg,o.bgc);gl.uniform3fv(u.uTint,o.tint||[.50,.44,.62]);gl.uniform3fv(u.uSun,sun);gl.uniform3fv(u.uEye,cam.eye);gl.uniform4fv(u.uClip,clip);gl.uniform4fv(u.uCap,o.cap||[0,0,0,0]);gl.uniform3fv(u.uFog,o.fog||[0,0,0]);
-  gl.uniform1f(u.uBands,o.bands||0);if(o.bandColors)gl.uniform3fv(u.uBand,o.bandColors.flat());gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shTex);gl.uniform1i(u.uSh,0);live.forEach(m=>m.draw());
+  const pr=o.prims;gl.uniform1i(u.uNP,pr?pr.n:0);if(pr){gl.uniform4fv(u.uPA,pr.A);gl.uniform4fv(u.uPB,pr.B)}gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shTex);gl.uniform1i(u.uSh,0);live.forEach(m=>m.draw());
+  if(glass.length){gl.useProgram(P4.p);gl.uniformMatrix4fv(P4.u.uVP,false,cam.VP);gl.uniform3fv(P4.u.uEye,cam.eye);gl.enable(gl.BLEND);gl.blendFunc(gl.DST_COLOR,gl.ZERO);gl.depthMask(false);gl.enable(gl.CULL_FACE);const ms=new Set(glass.map(g=>g[0]));for(const g of glass)put(...g);glass.length=0;for(const m of ms){m.upload();m.draw()}gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true)}
   if(decals.length){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,atlasTex);if(words.dirty){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,wctx.canvas);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);words.dirty=false}
     const a=new Float32Array(decals),n=a.length/24;decals=[];gl.bindBuffer(gl.ARRAY_BUFFER,dbuf);if(a.length>dcap){dcap=a.length*2;gl.bufferData(gl.ARRAY_BUFFER,dcap*4,gl.DYNAMIC_DRAW)}gl.bufferSubData(gl.ARRAY_BUFFER,0,a);
-    gl.useProgram(P3.p);gl.uniformMatrix4fv(P3.u.uVP,false,cam.VP);gl.uniform4fv(P3.u.uClip,clip);gl.uniform1i(P3.u.uT,1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(dvao);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);gl.depthMask(true)}
+    gl.useProgram(P3.p);gl.uniformMatrix4fv(P3.u.uVP,false,cam.VP);gl.uniform4fv(P3.u.uClip,clip);gl.uniform1i(P3.u.uT,1);if(o.wordsOnTop)gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(dvao);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);gl.depthMask(true)}
   gl.bindVertexArray(null)}
