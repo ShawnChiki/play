@@ -1,0 +1,62 @@
+:root{--bg:#ffd000;--ink:#000;--name:Chiki;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:#000;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;outline:0;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+
+#name{position:fixed;left:24px;top:16px;color:var(--ink);pointer-events:none}
+#name a{pointer-events:auto;color:inherit;text-decoration:none;font:400 calc(clamp(38px,5vw,76px)*var(--fs))/1 var(--name),Chiki,sans-serif;display:block;white-space:nowrap}
+#name p{margin:4px 0 0 4px;font-size:16px}
+
+/* index tabs stuck to the left edge, each in its own option's colour */
+#tabs{position:fixed;left:0;top:50%;transform:translateY(-42%);display:grid;gap:5px;justify-items:start}
+#tabs a{display:block;text-decoration:none;font:700 17px/1 Chiki,sans-serif;padding:9px 14px 9px 12px;min-width:104px;background:var(--c);color:var(--t);box-shadow:inset 0 0 0 2px #000;margin-left:-2px;transition:padding .15s}
+#tabs a b{display:inline-block;width:24px;font-weight:700}
+#tabs a:hover{padding-left:22px}
+#tabs a[aria-current]{background:#000;color:#fff;padding-left:30px}
+
+.btn{border:0;background:#000;color:#fff;font:700 17px/1 Chiki,sans-serif;padding:12px 16px}
+.btn:hover{background:#fff;color:#000}
+.btn[aria-pressed=true]{background:#fff;color:#000;box-shadow:inset 0 0 0 3px #000}
+#all{position:fixed;right:24px;top:24px}
+#foot{position:fixed;left:150px;right:24px;bottom:22px;display:grid;gap:12px;justify-items:center;text-align:center;pointer-events:none;color:var(--ink)}
+#hint{margin:0;font-size:18px;background:var(--bg);padding:3px 10px}
+#tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
+#tip{position:fixed;left:0;top:0;pointer-events:none;background:#000;color:#fff;font:700 20px/1 Chiki,sans-serif;padding:9px 13px;opacity:0;white-space:nowrap}
+#tip.on{opacity:1}
+
+#card{position:fixed;right:24px;bottom:24px;width:min(400px,calc(100vw - 32px));max-height:calc(100% - 110px);overflow:auto;background:#fff;color:#000;padding:24px 26px 28px;border-top:14px solid var(--pc,#000)}
+#card[hidden]{display:none}
+#card h2{font:900 38px/1.05 Chiki,sans-serif;margin:0 70px 14px 0;overflow-wrap:break-word}
+#card p,#list p{margin:0 0 16px}
+#card a,#list article a{display:inline-block;background:#000;color:#fff;text-decoration:none;font:700 18px/1 Chiki,sans-serif;padding:12px 16px}
+#card a:hover,#list article a:hover{background:#1746ff}
+.close{position:absolute;right:14px;top:14px}
+#card .close,#list .close{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000;padding:9px 11px;font-size:15px}
+#card .close:hover,#list .close:hover{background:#000;color:#fff}
+
+#list{position:fixed;inset:0;overflow:auto;background:#fff;color:#000;visibility:hidden}
+#list.open{visibility:visible}
+#list .close{position:fixed;right:24px;top:24px}
+#list .in{max-width:1080px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:36px 44px}
+#list h1{font:900 clamp(48px,9vw,110px)/1 Chiki,sans-serif;margin:0;grid-column:1/-1}
+#list .lead{grid-column:1/-1;font-size:22px;margin:-20px 0 0;max-width:40ch}
+#list h2{font:900 28px/1.1 Chiki,sans-serif;margin:0 0 8px;padding-top:12px;border-top:10px solid var(--pc,#000)}
+
+/* if 3D can't run, the list of projects is the page */
+.no3d #list{visibility:visible;position:static}.no3d,.no3d body{height:auto;overflow:auto;background:#fff}.no3d :is(#stage,#name,#tabs,#all,#foot,#tip,#list>.close){display:none}
+
+@media (max-height:760px) and (min-width:701px){#tabs{gap:3px;transform:translateY(-38%)}#tabs a{padding-top:6px;padding-bottom:6px;font-size:15px}#name a{font-size:calc(44px*var(--fs))}}
+@media (max-width:700px){
+  #name{left:14px;top:12px}#name p{font-size:14px}
+  #all{right:12px;top:12px;padding:10px 12px;font-size:15px}#name a{font-size:calc(min(38px,9.4vw)*var(--fs))}
+  #tabs{top:auto;bottom:0;left:0;right:0;transform:none;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding-bottom:env(safe-area-inset-bottom)}
+  #tabs::-webkit-scrollbar{display:none}
+  #tabs a,#tabs a:hover,#tabs a[aria-current]{min-width:0;flex:none;white-space:nowrap;padding:15px 14px;margin:0 0 0 -2px}#tabs a b{width:auto;margin-right:6px}
+  #foot{left:14px;right:14px;bottom:calc(64px + env(safe-area-inset-bottom))}#hint{font-size:16px}
+  #card{right:16px;bottom:calc(62px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body:has(#card:not([hidden])) #foot{visibility:hidden}
+#name a,#name p{background:var(--bg);width:fit-content}
