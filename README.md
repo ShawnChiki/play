@@ -29,7 +29,7 @@ All of them stay playable. The site has a Versions button too.
 | 1 | [The first ten](https://shawnchiki.github.io/play/versions/1/) | 2026-12-30 | Pile, Clay, Bowl, Climb, Slide, Knobs, Grow, Balloons, Pipes and Slice. |
 <!-- /versions -->
 
-`python3 release.py "Title" "What changed"` keeps the current site as an old version and starts the next one. Each version is also a tag in this repo.
+`python3 release.py "Title" "What changed"` keeps the current site as an old version and starts the next one.
 
 ## Editing it
 
