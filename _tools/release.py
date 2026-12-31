@@ -12,7 +12,7 @@ def live():
         subprocess.run([sys.executable, t + '/_tools/build.py'], check=True, capture_output=True); return pathlib.Path(t, '_site/index.html').read_text()
 def keep(n, html):
     d = R / f'05_versions/{n}'; d.mkdir(parents=True, exist_ok=True)
-    html = html.replace('<html lang="en">', f'<html lang="en" data-old="{n}">', 1).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1).replace('</body>', BAR.replace('%d', str(n)) + '\n</body>', 1)
+    html = html.replace('<html lang="en"', f'<html lang="en" data-old="{n}"', 1).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1).replace('</body>', BAR.replace('%d', str(n)) + '\n</body>', 1)
     assert 'oldbar' in html and 'data-old' in html
     (d / 'index.html').write_text(html)
 def readme(V):
