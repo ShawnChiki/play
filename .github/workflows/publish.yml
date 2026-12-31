@@ -1,4 +1,4 @@
-# Publishes the site on every push to main.
+# Builds the site and publishes it on every push to main, so an edit made on github.com goes live by itself.
 name: Publish site
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
       url: ${{ steps.go.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp index.html sculpts.bin _site/ && cp -r versions _site/ && cp -r img cv _site/
+      - run: python3 _tools/build.py
       - uses: actions/upload-pages-artifact@v3
       - id: go
         uses: actions/deploy-pages@v4

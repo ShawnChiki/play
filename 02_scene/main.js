@@ -1,4 +1,4 @@
-OPT.forEach((o,i)=>o.n=String((i+1)%10));/* tabs are numbered by their order in options/ */
+OPT.forEach((o,i)=>o.n=String((i+1)%10));/* tabs are numbered by their order in scenes/ */
 /* MAIN: tabs, pointer, cards and the frame loop. Each option in options/ is one object:
    {id,name,bg,ink,font,hint, init(), step(dt,t), draw(), down/drag/up/tap/move/wheel, pick(ray), tools} */
 const $=s=>document.querySelector(s);

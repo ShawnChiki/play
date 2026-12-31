@@ -40,7 +40,7 @@ OPT.push((()=>{
     /* past the lip it is a trick: kickflip, shove-it, heelflip */const flip=[1,0,1,-1,0][tk]*tr*TAU,spin=[0,1,.5,0,1][tk]*tr*TAU,n=[q.n[0],q.n[1],0],z=[0,0,1],K=1.42,o0=add([q.p[0],q.p[1]+.2,0],n,.14*K),pop=air01*(flip?.34:.2);
     const M=basis(cross(n,z),n,z,add(o0,n,pop*.5));for(const a of deck)put(a[0],mmul(M,mmul(xf([0,0,0],qmul(qaxis(0,1,0,spin),qaxis(1,0,0,flip)),K),a[1])),a[2],a[3]);}
 
-  /* ---------- the inflatable: see src/inflatable.js ---------- */
+  /* ---------- the inflatable: see inflatable.js ---------- */
   let air1;const drawBlob=()=>air1.draw([0,7,12][V.climb]);
 
   /* ---------- modeling tools: a computer that keeps switching between his own tools ---------- */
@@ -111,7 +111,7 @@ OPT.push((()=>{
   /* ---------- teaching: each portfolio is a place he has taught ---------- */
   let fol;const folY=i=>(SCHOOLS.length-1-i)*.31+.15;function drawFolios(t){if(!fol)folios(fol=[]);drawAll(fol);SCHOOLS.forEach(([n,c],i)=>{const q=yawOf([.06,-.09,.04,-.05,.1][SCHOOLS.length-1-i]);print(n,add([0,folY(i),0],qrot(q,[0,0,1.062])),q,2.3,.24,inkOn(C[c]))})}
 
-  /* ---------- the pegboard wall: his own pictures, in clusters (src/pinup.js) ---------- */
+  /* ---------- the pegboard wall: his own pictures, in clusters (pinup.js) ---------- */
   let pins=null;
   function drawWall(){const near=focus()===by.prints;pic(best('img/wall.webp',near),xf([0,0,0]),.006,pins.mesh);for(const[f,x,y,w,h,a]of R1.big){const q=qaxis(0,0,1,a),at=(u,v,d)=>add([x,y,WZ],qrot(q,[u,v,d])),t=best('img/print-'+f+'.webp',near);put(S.cube,xf([x,y,WZ+.09],q,[w,h,.02]),hex('#fbfaf6'));pic(t,xf([x,y,WZ+.103],q,[w-.12,h-.12,1]),.006);for(const e of[-1,1])put(S.cube,xf(at(e*(w/2-.12),h/2-.1,.11),qmul(q,qaxis(0,0,1,-e*.75)),[.8,.24,.012]),C[f==='vault'?'pink':f==='climbables'?'yellow':'sky'])}if(!G||!G.now||G.now.p[2]<WZ+34)pegClimbers(pins.ways,WZ)}
   const wallHit=r=>{const p=onPlane(r,[0,0,WZ+.06],[0,0,1]);if(!p)return null;const on=(x,y,a)=>{const u=p[0]-x,v=p[1]-y;return[abs(u*cos(a)+v*sin(a)),abs(v*cos(a)-u*sin(a))]};for(const[f,x,y,w,h,a]of R1.big){const[u,v]=on(x,y,a);if(u<w/2&&v<h/2)return{title:{vault:'Procedural parkour boxes',climbables:'Hallucinated Climbables'}[f]||'Bodies in Play, Designing for Bodies to Play'}}const h=pins.hit.find(([x,y,w,k,n,a])=>{const[u,v]=on(x,y,a);return u<w&&v<k});return h?{title:PINNED.n[h[4]]}:null},itemOf=t=>ITEMS.find(i=>i.title===t);

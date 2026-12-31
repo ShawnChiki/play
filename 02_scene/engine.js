@@ -80,7 +80,7 @@ let P1,P2,P3,P4,P5,P6,shTex,shFbo,atlasTex;const SH=2048;
 
 /* ---------- shapes ---------- */
 const meshes=[],twins=[];
-class Mesh{constructor(p,n,c,i,dyn){this.n=i.length;this.data=[];this.count=0;meshes.push(this);this.vao=gl.createVertexArray();gl.bindVertexArray(this.vao);
+class Mesh{constructor(p,n,c,i,dyn){this.n=i.length;this.data=[];this.count=0;meshes.push(this);/* no 3D here: the page shows the plain list instead */if(!gl)return;this.vao=gl.createVertexArray();gl.bindVertexArray(this.vao);
     const buf=(a,loc)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);return b};
     this.pb=buf(p,0);this.nb=buf(n,1);if(c)this.cb=buf(c,2);
     const e=this.eb=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(i),gl.STATIC_DRAW);
