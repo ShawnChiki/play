@@ -2,7 +2,7 @@ OPT.forEach((o,i)=>o.n=String((i+1)%10));/* tabs are numbered by their order in 
 /* MAIN: tabs, pointer, cards and the frame loop. Each option in options/ is one object:
    {id,name,bg,ink,font,hint, init(), step(dt,t), draw(), down/drag/up/tap/move/wheel, pick(ray), tools} */
 const $=s=>document.querySelector(s);
-const PCOL={parkour:'red',skateparks:'sky',games:'violet',tools:'blue',playgrounds:'green',movies:'black',installations:'orange',prints:'violet',research:'sky',inflatables:'pink',sculptures:'yellow',about:'white',teaching:'lime'};
+const PCOL={parkour:'red',skateparks:'sky',games:'violet',tools:'blue',playgrounds:'green',movies:'black',installations:'orange',prints:'violet',projections:'blue',multispecies:'green',research:'sky',inflatables:'pink',sculptures:'yellow',about:'white',teaching:'lime'};
 const PROJ=[...document.querySelectorAll('#list article')].map((e,i)=>({id:e.id,word:e.dataset.word,title:e.querySelector('h2').textContent,el:e,c:C[PCOL[e.id]],i}));
 const css=c=>`rgb(${c.map(v=>round(v*255))})`;
 /* black or white words, whichever reads better on that colour */
@@ -12,18 +12,18 @@ PROJ.forEach(p=>{p.ink=inkOn(p.c);p.el.style.setProperty('--pc',css(p.c.every(v=
 const colorOn=(p,bg)=>p.c.every((v,i)=>abs(v-bg[i])<.12)?(inkOn(bg)===C.black?C.black:C.white):p.c;
 /* every single project, with its qualities */
 const QUAL=['built','object','virtual','sound','climb','ai','glitch','together'];
-const ITEMS=PROJ.flatMap(p=>[...p.el.querySelectorAll('li')].map(li=>{const n=li.firstElementChild,q=li.dataset.q.split(' ');const t=n.textContent;let a='',b='';if(t.length>15)for(const x of t.split(' '))(a.length+x.length/2<t.length/2&&!b?a+=(a?' ':'')+x:b+=(b?' ':'')+x);return{lab:b?a+'|'+b:t,tags:li.dataset.t.split('; ').filter(Boolean),img:li.dataset.img,title:t,meta:li.querySelector('span')?.textContent||'',href:n.getAttribute('href'),cat:p,c:p.c,q:QUAL.map(k=>+q.includes(k))}}));
+const ITEMS=PROJ.flatMap(p=>[...p.el.querySelectorAll('li')].map(li=>{const n=li.firstElementChild,q=li.dataset.q.split(' ');const t=n.textContent;let a='',b='';if(t.length>15)for(const x of t.split(' '))(a.length+x.length/2<t.length/2&&!b?a+=(a?' ':'')+x:b+=(b?' ':'')+x);return{lab:b?a+'|'+b:t,tags:li.dataset.t.split('; ').filter(Boolean),img:li.dataset.img,more:(li.dataset.more||'').split(' ').filter(Boolean),title:t,meta:li.querySelector('span')?.textContent||'',href:n.getAttribute('href'),cat:p,c:p.c,q:QUAL.map(k=>+q.includes(k))}}));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let cur=null,time=0;
 
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
-function open(p){const c=$('#card'),k=p.cat||p;$('#ctitle').textContent=p.title;
-  if(p.cat){const b=el('button',k.title,'btn');b.onclick=()=>open(k);const a=p.href&&el('a','Open it','go');if(a)a.href=p.href;$('#cbody').replaceChildren(...[p.img&&Object.assign(el('img'),{src:fileURL(p.img),alt:p.title}),p.meta&&el('p',p.meta),a,el('p','Part of','part'),b,p.tags.length&&el('p','Tags','part'),...p.tags.map(t=>{const e=el('button',t,'tag');e.onclick=()=>tagged(t);return e})].filter(Boolean))}
+function open(p){if(p.item)p=p.item;$('#card').classList.remove('wide');const c=$('#card'),k=p.cat||p;$('#ctitle').textContent=p.title;
+  if(p.cat){const b=el('button',k.title,'btn');b.onclick=()=>open(k);const a=p.href&&el('a','Open it','go');if(a)a.href=p.href;$('#cbody').replaceChildren(...[...(p.more.length?p.more.map(n=>'img/more/'+n+'.webp'):p.img?[p.img]:[]).map(s=>Object.assign(el('img'),{src:fileURL(s),alt:p.title,loading:'lazy'})),p.meta&&el('p',p.meta),a,el('p','Part of','part'),b,p.tags.length&&el('p','Tags','part'),...p.tags.map(t=>{const e=el('button',t,'tag');e.onclick=()=>tagged(t);return e})].filter(Boolean))}
   else $('#cbody').replaceChildren(...[...p.el.children].slice(1).map(n=>n.cloneNode(true)));
   c.style.setProperty('--pc',k.el.style.getPropertyValue('--pc'));c.hidden=false;c.scrollTop=0;tip(null)}
 /* every project that shares a tag */
 function tagged(t){const b=ITEMS.filter(i=>i.tags.includes(t)).map(i=>{const e=el('button',i.title,'btn');e.onclick=()=>open(i);return e});$('#ctitle').textContent=t;$('#cbody').replaceChildren(el('p',`${b.length} projects`),...b);$('#card').scrollTop=0}
-const shut=()=>{$('#card').hidden=true;$('#vers').hidden=true;$('#list').classList.remove('open')};
+const shut=()=>{$('#card').hidden=true;$('#card').classList.remove('wide');$('#vers').hidden=true;$('#list').classList.remove('open')};
 function tip(p,x,y){const t=$('#tip');if(!p){t.classList.remove('on');return}t.textContent=p.title;t.classList.add('on');const w=t.offsetWidth;t.style.transform=`translate(${clamp(x-w/2,8,innerWidth-w-8)}px,${max(8,y-58)}px)`}
 
 function tools(){const o=cur,b=$('#tools');b.replaceChildren(...(o.tools||[]).map(t=>{const e=el('button','','btn');const set=()=>{e.textContent=typeof t.label==='function'?t.label():t.label;e.hidden=!e.textContent;if(t.on)e.setAttribute('aria-pressed',!!t.on())};e.onclick=()=>{t.do();e.blur();relabel()};e.set=set;set();return e}))}
