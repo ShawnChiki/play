@@ -3,6 +3,11 @@ name: Publish site
 on:
   push:
     branches: [main]
+  # GitHub's own "deploy from a branch" publishing may also run and would put up an empty site. This one goes again after it.
+  # Setting Pages > Source to "GitHub Actions" turns that off, and then these two lines can go.
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
