@@ -5,7 +5,7 @@ import datetime, gzip, html, json, pathlib, shutil
 R = pathlib.Path(__file__).resolve().parent.parent; OUT = R / '_site'
 r = lambda p: (R / p).read_text()
 # the order matters: each file uses the ones before it
-SCENE = 'engine things kit inflatable ply wall stuff pinup outside hills pens arcade'.split()
+SCENE = 'engine things kit inflatable ply wall stuff pinup terrain outside hills pens arcade makers'.split()
 js = '(()=>{\n' + ''.join(r(f'02_scene/{n}.js') for n in SCENE) + 'const OPT=[];\n' + ''.join(p.read_text() for p in sorted((R / '02_scene/scenes').glob('*.js'))) + r('02_scene/main.js') + '\nstart();\n})();'
 V = json.loads(r('05_versions/versions.json'))
 esc = lambda t: html.escape(t, quote=True)

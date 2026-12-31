@@ -13,7 +13,8 @@ const colorOn=(p,bg)=>p.c.every((v,i)=>abs(v-bg[i])<.12)?(inkOn(bg)===C.black?C.
 /* every single project, with its qualities */
 const QUAL=['built','object','virtual','sound','climb','ai','glitch','together'];
 const ITEMS=PROJ.flatMap(p=>[...p.el.querySelectorAll('li')].map(li=>{const n=li.firstElementChild,q=li.dataset.q.split(' ');const t=n.textContent;let a='',b='';if(t.length>15)for(const x of t.split(' '))(a.length+x.length/2<t.length/2&&!b?a+=(a?' ':'')+x:b+=(b?' ':'')+x);return{lab:b?a+'|'+b:t,tags:li.dataset.t.split('; ').filter(Boolean),img:li.dataset.img,more:(li.dataset.more||'').split(' ').filter(Boolean),title:t,meta:li.querySelector('span')?.textContent||'',href:n.getAttribute('href'),cat:p,c:p.c,q:QUAL.map(k=>+q.includes(k))}}));
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* still: the phone or computer asks for less motion. Then the camera stops swaying and swooping, but the little world carries on */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,calm=false;
 let cur=null,time=0;
 
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
@@ -28,7 +29,7 @@ function tip(p,x,y){const t=$('#tip');if(!p){t.classList.remove('on');return}t.t
 
 function tools(){const o=cur,b=$('#tools');b.replaceChildren(...(o.tools||[]).map(t=>{const e=el('button','','btn');const set=()=>{e.textContent=typeof t.label==='function'?t.label():t.label;e.hidden=!e.textContent;if(t.on)e.setAttribute('aria-pressed',!!t.on())};e.onclick=()=>{t.do();e.blur();relabel()};e.set=set;set();return e}))}
 const say=()=>{$('#hint').textContent=cur.say||(matchMedia('(pointer:coarse)').matches&&cur.touchHint)||cur.hint};
-const relabel=()=>{[...$('#tools').children].forEach(x=>x.set());say()};
+const relabel=()=>{document.body.classList.toggle('inside',!!(theRig&&theRig.inn));[...$('#tools').children].forEach(x=>x.set());say()};
 function go(id){const o=OPT.find(o=>o.id===id)||OPT[0];if(o===cur)return;cur&&cur.leave&&cur.leave();cur=o;shut();tip(null);
   const r=document.documentElement.style;o.bgc=hex(o.bg);r.setProperty('--bg',o.bg);r.setProperty('--ink',o.ink||'#000');r.setProperty('--name',o.font);r.setProperty('--edge',o.edge||'transparent');r.setProperty('--fs',o.fs||1);$('meta[name=theme-color]').content=o.bg;
   Object.assign(cam,{yaw:0,pitch:.5,dist:16,fov:.6,tgt:[0,0,0],need:12},o.cam);cam.home={yaw:cam.yaw,pitch:cam.pitch};

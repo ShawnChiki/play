@@ -6,23 +6,23 @@ Shawn Chiki is an artist, sculptor and architect who designs one-of-a-kind plays
 
 ## This repo
 
-One full-screen 3D world, drawn from Shawn's sketch: his studio desk, the pegboard wall behind it and the hills outside the window. Scroll to travel through it, click a thing to go in and see its projects, or press Roam and wander. Outside, a stepping-stone path leads from hill to hill, and you only ever see the next one. The last hill has a duck-shed, and going in brings you back to the desk.
+One full-screen 3D world, drawn from Shawn's sketch: his studio desk, the pegboard wall behind it and the hills outside the window. Scroll to travel through it, click a thing to go in and see its projects, or press Roam and wander. Pick up a pen and draw on anything, throw the pens, or bounce the balls around. Outside, a stepping-stone path leads from hill to hill, and you only ever see the next one. The last hill has a duck-shed, and going in brings you back to the desk.
 
 | In the room | Leads to |
 |---|---|
 | His CV, the real pages, on a big cutting mat | About |
 | A climbable inflatable monster in a paddling pool | Inflatables |
 | Plywood obstacles that rebuild into a new course | Parkour |
-| A concrete half pipe with a fingerboard | Skateparks |
+| A concrete half pipe, where someone in a VR headset keeps drawing new ramps for the board to ride | Skateparks |
 | A computer switching between his own apps | Modeling Tools |
-| Pictures pinned up in clusters, with climbing routes between them | Each picture opens its project |
+| Pictures on the pegboard, which change with whatever you are looking at | Each picture opens its project |
 | A bookshelf in the nook | Research and Press |
-| A projector lighting up the far wall | Live Projections |
-| A 3D printer with sculptures around it | Climbable Sculptures |
+| A projector lighting up the far wall, with a remote to change channels | Live Projections |
+| A 3D printer and a row of sculptures by the window | Climbable Sculptures |
 | A stack of portfolios, one for each school | Teaching |
-| A handheld game and a VR headset | Games |
-| Buttons, knobs and an Arduino with flashing lights | Installations |
-| Two old TVs, one for music videos, one for puppet shows | Movies |
+| A handheld game, with two people in headsets drawing structures and climbing them | Games |
+| Buttons, knobs and an Arduino with flashing lights | Light and Sound |
+| Three old TVs: puppet shows, glitch art and music videos | Movies |
 | A rack of glitch-printed clothes | 2.0_Organics, glitch fashion |
 
 | Out the window | Leads to |
@@ -61,6 +61,8 @@ All of them stay playable. The site has a Versions button too.
 - **Pictures and the CV:** `04_files/`. Big pictures have a tiny twin ending in `-s` that loads first.
 - **The little 3D models:** `02_scene/things.js`.
 - **Toys, scroll camera, TV, furniture:** `02_scene/kit.js`.
+- **The land outside:** `02_scene/terrain.js`. **The people drawing in VR:** `02_scene/makers.js`. **Pens and balls:** `02_scene/pens.js`.
+- **What the projector shows:** the `SHOWS` list in `02_scene/scenes/1-desk.js`, with pictures in `04_files/img/show/`.
 - **One scene:** its own file in `02_scene/scenes/`. Older scenes are in `02_scene/parked/`.
 - **Buttons, tabs and cards:** `03_look/style.css`.
 - **Old versions:** `05_versions/`.

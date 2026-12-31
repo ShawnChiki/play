@@ -171,3 +171,7 @@ html:not([data-ui]) :is(#tools .btn,#top .btn,#near),[data-ui=""] :is(#tools .bt
 @media (max-width:700px){#name a{font-size:min(35px,8.9vw)}#name p{font-size:13px}html #tools .btn{padding:10px 14px 11px!important;font-size:15px}html #top .btn{padding:8px 12px 9px!important;font-size:13px}#hint{font-size:14px;border-radius:20px}}
 @media (max-width:700px){[data-title=balloon] #name a{font-size:min(29px,7.2vw)}:is([data-title=gel],[data-title=chrome]) #name a{font-size:min(33px,8.4vw)}[data-title] #name p{font-size:13px;padding:2px 10px}}
 #card.wide{width:min(860px,calc(100vw - 32px))}#card.wide img{border:1px solid #0002;margin-bottom:10px}
+
+/* gone into something: Back is the big one, and on a phone the hint makes room */
+.inside #tools .btn:first-child{padding:15px 28px 16px!important;font-size:21px!important;--a:#1a5cff;--b:#0a36c8}
+@media (max-width:700px){.inside #hint{display:none}.inside #tools{justify-content:flex-start;width:100%}.inside #tools .btn:first-child{flex:1 0 100%;max-width:62%;font-size:23px!important;padding:16px 0 18px!important}}
