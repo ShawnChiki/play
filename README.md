@@ -6,7 +6,7 @@ Shawn Chiki is an artist, sculptor and architect who designs one-of-a-kind plays
 
 ## This repo
 
-One full-screen 3D world, drawn from Shawn's sketch: his studio desk, the pegboard wall behind it and the hills outside the window. Scroll to travel through it, click a thing to go in and see its projects, or press Roam and wander. The tour loops: the last hill has a duck-shed, and going in brings you back to the desk.
+One full-screen 3D world, drawn from Shawn's sketch: his studio desk, the pegboard wall behind it and the hills outside the window. Scroll to travel through it, click a thing to go in and see its projects, or press Roam and wander. Outside, a stepping-stone path leads from hill to hill, and you only ever see the next one. The last hill has a duck-shed, and going in brings you back to the desk.
 
 | In the room | Leads to |
 |---|---|
@@ -42,7 +42,7 @@ All of them stay playable. The site has a Versions button too.
 <!-- versions -->
 | | Version | Date | What it was |
 |---|---|---|---|
-| 6 | [Shawn's studio](https://shawnchiki.github.io/play/) | 2026-12-31 | His desk, pegboard wall and nook, with his real CV, pictures and clothes. Out the window, a chain of playground hills loops back to the desk through a duck-shed. |
+| 6 | [Shawn's studio](https://shawnchiki.github.io/play/) | 2026-12-31 | His desk, pegboard wall and nook, with his real CV, pictures and clothes. Out the window, a path leads from one playground hill to the next, up to a duck-shed that opens back onto the desk. |
 | 5 | [Little on the desk](https://shawnchiki.github.io/play/versions/5/) | 2026-12-31 | One world, from Shawn's sketch: you're tiny on his desk. The parkour blocks, logs, inflatable and green print keep rebuilding themselves. |
 | 4 | [Five toy worlds](https://shawnchiki.github.io/play/versions/4/) | 2026-12-31 | Studio, Toy Box, Shelf, Marble and Loop: whole scenes you scroll through, with toys you can go inside. |
 | 3 | [TV and tag web](https://shawnchiki.github.io/play/versions/3/) | 2026-12-31 | Pile, Sandbox, Climb, a glitchy TV with knobs, a web of every tag, and a Slice you can fly inside. |
@@ -50,18 +50,20 @@ All of them stay playable. The site has a Versions button too.
 | 1 | [The first ten](https://shawnchiki.github.io/play/versions/1/) | 2026-12-30 | Pile, Clay, Bowl, Climb, Slide, Knobs, Grow, Balloons, Pipes and Slice. |
 <!-- /versions -->
 
-`python3 release.py "Title" "What changed"` keeps the current site as an old version and starts the next one.
+`python3 _tools/release.py "Title" "What changed"` keeps the current site as an old version and starts the next one.
 
 ## Editing it
 
-- **Words and projects:** `src/page.html`. Each project is an `<article>`. The 3D scenes read their words from there.
+- **Words and projects:** `01_words/page.html`. Each project is an `<article>`. The 3D scenes read their words from there.
 - **A project's qualities:** the `data-q` list on each project line. The knobs under the TV use them.
 - **A project's tags:** the `data-t` list. They show on each card.
-- **A project's picture:** add `data-img="img/name.jpg"` to its line. It shows on the TV and on the project's card.
-- **The little 3D models:** `src/things.js`.
-- **Toys, scroll camera, TV, furniture:** `src/kit.js`.
-- **One scene:** its own file in `src/options/`. Older scenes are in `src/parked/`.
-- **Buttons, tabs and cards:** `src/style.css`.
-- Then run `python3 build.py`, which joins everything into `index.html`.
+- **A project's picture:** add `data-img="img/p/name.webp"` to its line. It shows on the TV and on the project's card.
+- **Pictures and the CV:** `04_files/`. Big pictures have a tiny twin ending in `-s` that loads first.
+- **The little 3D models:** `02_scene/things.js`.
+- **Toys, scroll camera, TV, furniture:** `02_scene/kit.js`.
+- **One scene:** its own file in `02_scene/scenes/`. Older scenes are in `02_scene/parked/`.
+- **Buttons, tabs and cards:** `03_look/style.css`.
+- **Old versions:** `05_versions/`.
+- To look before publishing, run `python3 _tools/build.py`, then `python3 -m http.server -d _site`, and open http://localhost:8000.
 
-Every push to `main` publishes the site through `.github/workflows/publish.yml`.
+Every push to `main` builds and publishes the site through `.github/workflows/publish.yml`.

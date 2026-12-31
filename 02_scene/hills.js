@@ -1,4 +1,4 @@
-/* HILLS: a ring of hills round a pond, each a different playground, ending at a duck-shed you can walk into. outside.js has the logs, the
+/* HILLS: a trail of hills, each a different playground, ending at a duck-shed you can walk into. outside.js has the logs, the
    homes for other species and The Living Wall; this file has the other four and the people who climb on them. */
 /* people on the move. walks: [from, to, speed]; climbs: [foot of the wall, how high, which way they face] */
 function crew(walks,climbs,U,seed=0){const t=calm?1:time,SH=['#2f7fe0','#f4f1ea','#e8551a','#17a37a','#e0269a','#f0c81a','#7a2bff'].map(hex),SK=['#c98a5b','#8a5633','#f0b98d','#5d3a22'].map(hex),w=i=>({skin:SK[(i+seed)%4],pants:i%2?hex('#3b5b8c'):hex('#1d1d22'),cap:[hex('#3a2412'),hex('#17171b'),hex('#1c1310')][(i+seed)%3]});
