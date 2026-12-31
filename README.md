@@ -66,6 +66,7 @@ All of them stay playable. The site has a Versions button too.
 - **What the projector shows:** the `SHOWS` list in `02_scene/scenes/1-desk.js`, with pictures in `04_files/img/show/`.
 - **One scene:** its own file in `02_scene/scenes/`. Older scenes are in `02_scene/parked/`.
 - **Buttons, tabs and cards:** `03_look/style.css`.
+- **Trying options:** add `?dev` to the address (https://shawnchiki.github.io/play/?dev) for the dev window. It switches colours, wood, sizes, the outside and more, jumps to any stop, and copies your picks. The list is in `02_scene/dev.js`; the ones the site uses are at the top of `02_scene/scenes/1-desk.js`.
 - **Old versions:** `05_versions/`.
 - To look before publishing, run `python3 _tools/build.py`, then `python3 -m http.server -d _site`, and open http://localhost:8000.
 

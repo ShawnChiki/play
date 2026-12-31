@@ -59,7 +59,7 @@ function bindPointer(){
   addEventListener('keydown',e=>{if(e.key==='Escape')return shut();if(e.metaKey||e.ctrlKey||e.altKey||$('#list').classList.contains('open'))return;const t=OPT.find(o=>o.n===e.key);if(t)location.hash=t.id;if(cur.keys&&/^(Arrow|Space|Key[WASDE]$)/.test(e.code)){e.preventDefault();if(!e.repeat){keys.add(e.code);if(e.code==='KeyE'){if(nearP)open(nearP)}else{shut();cur.key&&cur.key(e.code)}}return}const k={ArrowUp:-120,ArrowDown:120}[e.key];if(k&&cur.wheel)cur.wheel(k,rayAt(innerWidth/2,innerHeight/2));const y={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(y&&cur.orbit!==false)cam.yaw+=y})}
 
 let last=0,slow=0,frames=0;
-function frame(now){requestAnimationFrame(frame);if(document.hidden||!$('#vers').hidden||$('#list').classList.contains('open')){last=now;return}
+function frame(now){frames1++;requestAnimationFrame(frame);if(document.hidden||!$('#vers').hidden||$('#list').classList.contains('open')){last=now;return}
   const raw=(now-last)/1000;last=now;const dt=clamp(raw,.001,.034);time+=dt;
   /* if a machine struggles, draw fewer pixels rather than fewer frames */
   if(++frames>20){slow=mix(slow,raw,.05);if(slow>.026&&quality>.62){quality=max(.62,quality-.12);slow=.016;frames=0}}
@@ -76,4 +76,4 @@ function start(){
   if(!ok){document.documentElement.classList.add('no3d');return}
   $('#tabs').innerHTML=OPT.map(o=>`<a href="#${o.id}" style="--c:${o.bg};--t:${o.ink||'#000'}"><b>${o.n}</b>${o.name}</a>`).join('');
   $('#tabs').hidden=OPT.length<2;bindPointer();addEventListener('hashchange',()=>go(location.hash.slice(1)));
-  document.fonts.load('900 78px Chiki','Shawn').finally(()=>{words1();go(location.hash.slice(1));requestAnimationFrame(frame)})}
+  document.fonts.load('900 78px Chiki','Shawn').finally(()=>{words1();go(location.hash.slice(1));devWindow();requestAnimationFrame(frame)})}

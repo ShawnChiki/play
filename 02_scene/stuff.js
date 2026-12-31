@@ -76,7 +76,7 @@ function headset(o){const w=hex('#f4f4f2'),bk=hex('#17171b'),gd=hex('#e0a52a'),P
   /* two gold controllers, like the ones in ChikiKit, a different colour on every button */for(const e of[-1,1]){const q=qmul(yawOf(e*.35),qaxis(1,0,0,-.12)),at=(x,y,z)=>add([e*.62-.1,.2,1.55],qrot(q,[x,y,z]));P(S.ball,at(0,0,.25),[.34,.3,1.0],gd,.5,q);P(S.drum,at(0,.1,-.22),[.56,.16,.56],gd,.5,q);P(S.drum,at(-.1*e,.24,-.28),[.2,.14,.2],bk,.3,q);P(S.drum,at(.12*e,.2,-.16),[.13,.06,.13],e<0?C.red:C.sky,.5,q);P(S.drum,at(.13*e,.2,-.32),[.13,.06,.13],e<0?C.lime:C.pink,.5,q)}}
 
 /* the places he has taught */
-const SCHOOLS=[['INDA, Chulalongkorn','pink',2.9,'INDA'],['University at Buffalo','blue',3.1,'UB'],['Buffalo Center for Arts','orange',2.8,'BCAT'],['Assembly House 150','green',2.95,'AH150'],['Colgate University','red',2.7,'']];
+const SCHOOLS=[['INDA|Chulalongkorn','pink',2.9,'INDA'],['University|at Buffalo','blue',3.1,'UB'],['Buffalo Center|for Arts','orange',2.8,'BCAT'],['Assembly|House 150','green',2.95,'AH150'],['Colgate|University','red',2.7,'']];
 
 /* ---------- a strip of little lights along the back of the desk. They answer whoever is playing the buttons ---------- */
 function ledStrip(kit,x0,x1,z,on){const n=54;for(let i=0;i<n;i++){const u=i/(n-1),p=[mix(x0,x1,u),.07,z],w=kit.wave*38-abs(u-.18)*n,k=max(on*(.12+.3*max(0,sin(time*2+i*.5))**6),w>0?exp(-w*.16):0),c=kit.LED[(floor(i/3)+floor(time*.7))%6];if(k<.01)continue;put(S.dot,xf(p,Q0,.13),mix3([.2,.2,.24],lerp3(c,C.white,.3),min(1,k*1.4)),k>.08?.99:.3);if(k>.04)glow(S.ball,xf(add(p,[0,.12,.1]),Q0,.9),c,.5*k)}}
