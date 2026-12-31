@@ -82,9 +82,9 @@ const SCHOOLS=[['INDA|Chulalongkorn','pink',2.9,'INDA'],['University|at Buffalo'
 function ledStrip(kit,x0,x1,z,on){const n=54;for(let i=0;i<n;i++){const u=i/(n-1),p=[mix(x0,x1,u),.07,z],w=kit.wave*38-abs(u-.18)*n,k=max(on*(.12+.3*max(0,sin(time*2+i*.5))**6),w>0?exp(-w*.16):0),c=kit.LED[(floor(i/3)+floor(time*.7))%6];if(k<.01)continue;put(S.dot,xf(p,Q0,.13),mix3([.2,.2,.24],lerp3(c,C.white,.3),min(1,k*1.4)),k>.08?.99:.3);if(k>.04)glow(S.ball,xf(add(p,[0,.12,.1]),Q0,.9),c,.5*k)}}
 
 /* ---------- the remote control for the projector. It is held in front of you: M puts it there. Its buttons, in its own space ---------- */
-const REMOTE=[['up',0,.02],['down',0,-.34],['prev',-.15,-.16],['next',.15,-.16],['ok',0,-.16]];
+const REMOTE=[['prev',-.17,-.02],['ok',0,-.02],['next',.17,-.02],['menu',0,-.27]];
 function remote(M,title,chan,pressed){const bk=hex('#1a1a20'),at=(m,x,y,z,s,c,g=.99,q=Q0)=>put(m,mmul(M,xf([x,y,z],q,s)),c,g);at(box(.56,1.2,.1,.05),0,0,0,1,bk,.99);at(box(.5,.3,.03,.012),0,.4,.05,1,hex('#bfe8d2'));const W=WM;WM=M;print('~'+chan,[0,.47,.071],Q0,.44,.085,hex('#0b3d2a'));print('~'+title,[0,.375,.071],Q0,.46,.075,hex('#0b3d2a'));WM=W;
-  for(const[id,x,y]of REMOTE){const k=pressed&&pressed.id===id?exp(-(time-pressed.t)*7):0,o=id==='ok';at(S.drum,x,y,.06-.02*k,[o?.15:.135,.06,o?.15:.135],o?C.red:mix3(hex('#4a4a56'),C.white,k),.99,qaxis(1,0,0,PI/2));if(!o)at(S.tri2||(S.tri2=extrude([[-.5,-.4],[.5,-.4],[0,.5]],1,.02)),x,y,.094,[.055,.055,.01],C.white,.99,qaxis(0,0,1,{up:0,down:PI,prev:PI/2,next:-PI/2}[id]));else at(S.tri2,x+.004,y,.1,[.05,.05,.01],C.white,.99,qaxis(0,0,1,-PI/2))}
+  for(const[id,x,y]of REMOTE){const k=pressed&&pressed.id===id?exp(-(time-pressed.t)*7):0,o=id==='ok';if(id==='menu'){at(box(.4,.13,.05,.02),x,y,.06-.02*k,1,mix3(C.yellow,C.white,k));const W=WM;WM=M;print('~MENU',[x,y,.092],Q0,.34,.085,C.black);WM=W;continue}at(S.drum,x,y,.06-.02*k,[o?.15:.135,.06,o?.15:.135],o?C.red:mix3(hex('#4a4a56'),C.white,k),.99,qaxis(1,0,0,PI/2));if(!o)at(S.tri2||(S.tri2=extrude([[-.5,-.4],[.5,-.4],[0,.5]],1,.02)),x,y,.094,[.055,.055,.01],C.white,.99,qaxis(0,0,1,{prev:PI/2,next:-PI/2}[id]));else at(S.tri2,x+.004,y,.1,[.05,.05,.01],C.white,.99,qaxis(0,0,1,-PI/2))}
   at(S.dot,0,.575,.03,.05,pressed&&time-pressed.t<.25?hex('#ff3020'):hex('#5a1512'))}
 
 /* ---------- a projector ---------- */

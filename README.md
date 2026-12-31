@@ -17,7 +17,7 @@ One full-screen 3D world, drawn from Shawn's sketch: his studio desk, the pegboa
 | A computer switching between his own apps | Modeling Tools |
 | Pictures on the pegboard, which change with whatever you are looking at | Each picture opens its project |
 | A bookcase of publications | Research and Press |
-| A projector lighting up the far wall, with a remote to change channels | Live Projections |
+| A projector lighting up the far wall, with a remote: arrows for the next picture, MENU for the channels | Live Projections |
 | A 3D printer and a row of sculptures by the window | Climbable Sculptures |
 | A second bookcase, with a portfolio for each school and what students made | Teaching |
 | A handheld game, with two people in headsets drawing structures and climbing them | Games |

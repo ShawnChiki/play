@@ -1,13 +1,24 @@
-/* TERRAIN: the land outside. One plain green meadow with long, slow rises in it, and a level place for each playground. */
+/* TERRAIN: the land outside. Every hill is its own piece, standing on a plain meadow. The dev window switches how they are cut. */
 const N2=(()=>{const h=(x,y)=>{const s=sin(x*127.1+y*311.7)*43758.5453;return s-floor(s)};return(x,y)=>{const i=floor(x),j=floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v);return mix(mix(h(i,j),h(i+1,j),a),mix(h(i,j+1),h(i+1,j+1),a),b)*2-1}})();
 const fbm=(x,y,o=4)=>{let s=0,a=.5,f=1;for(let i=0;i<o;i++){s+=a*N2(x*f+i*17.3,y*f-i*9.1);f*=2.03;a*=.5}return s};
-/* TR: where the playgrounds are (see trail in the scene). house: [x0,x1,z0,z1,floor] stays clear of the land */
-function makeLand(TR,house,grass){const P=TR.map(h=>h.c),n=P.length,G=hex(grass);
+/* kind: 0 hills in cut layers, like a site model. 1 hills in flat faces. 2 one smooth meadow, no separate hills.
+   TR: where the playgrounds are (see trail in the scene). house: [x0,x1,z0,z1,floor] stays clear of the land */
+function makeLand(TR,house,grass,kind){const P=TR.map(h=>h.c),n=P.length,G=hex(grass),[hx0,hx1,hz0,hz1,hy]=house,parts=[];
   /* how high the trail is beside a point, and how far off it the point is */
   const near=(x,z)=>{let d=1e9,y=0;for(let i=-1;i<n;i++){const a=i<0?[P[0][0]+60,P[0][1]-3,P[0][2]]:P[i],b=i<n-1?P[i+1]:add(P[n-1],TR[n-1].go,80),v=[b[0]-a[0],b[2]-a[2]],t=clamp(((x-a[0])*v[0]+(z-a[2])*v[1])/(v[0]*v[0]+v[1]*v[1])),q=hypot(x-a[0]-v[0]*t,z-a[2]-v[1]*t);if(q<d){d=q;y=mix(a[1],b[1],t)}}return[d,y]};
-  const H=(x,z)=>{const[d,ty]=near(x,z);let y=ty-3.2+2.6*N2(x*.019+5,z*.019)+smooth(26,100,d)*(7+7*N2(x*.012-4,z*.012+9));
-    for(let i=0;i<n;i++){const p=P[i],q=hypot(x-p[0],z-p[2]);if(q<44)y=mix(y,p[1]-.08,1-smooth(13,44,q))}
-    /* clear of the house */const[a,b,c,e,f]=house,m=max(a-x,x-b,c-z,z-e);if(m<22)y=mix(min(y,f-.7),y,smooth(1,22,m));return y};
-  const x0=P[n-1][0]-110,x1=house[1]+90,z0=min(...P.map(p=>p[2]))-105,z1=max(...P.map(p=>p[2]))+105,U=Math.ceil((x1-x0)/4),V=Math.ceil((z1-z0)/4);
-  const mesh=gridMesh((u,v)=>{const x=mix(x0,x1,u),z=mix(z1,z0,v);return[x,H(x,z),z]},U,V,(u,v)=>mul(G,.98+.05*N2(mix(x0,x1,u)*.03,mix(z1,z0,v)*.03)));mesh.still=true;
-  return{H,mesh,norm:(x,z)=>norm([H(x-.8,z)-H(x+.8,z),1.6,H(x,z-.8)-H(x,z+.8)])}}
+  const clear=(x,z,y)=>{const m=max(hx0-x,x-hx1,hz0-z,z-hz1);return m<22?mix(min(y,hy-.7),y,smooth(1,22,m)):y};
+  /* the separate hills: middle, height of the top, how much it stands up, how wide the top is and the foot, a shade of green */
+  const hills=[];if(kind<2){const r=seeded(77),one=(x,z,y,up,a,b,c)=>{const N=11,E=[];for(let i=0;i<N;i++){const t=(i+.5*(r()-.5))/N*TAU,co=cos(t);E.push([t,a*(.96+.14*r()),b*(.82+.34*r())].map((v,k)=>k===2&&co>.05&&hx0-x>0?max(E.length?a*1.1:a*1.1,min(v,(hx0-3-x)/co)):v))}hills.push({x,z,y,up,E,c:mul(G,c),N})};
+    P.forEach((p,i)=>one(p[0],p[2],p[1]-.05,6.4,14.6,25,[1,.93,1.05][i%3]));/* and a few with nothing on them, so there is something to walk between */TR.forEach((h,i)=>{const m=TR[i+1];if(!m)return;for(const[k,s,up,a,b,c]of[[.5,46,8,8,21,.88],[.44,-44,6,9,20,.97],[.72,70,13,10,30,.8]]){const p=add(lerp3(h.c,m.c,k),h.side,s);if(p[0]>hx0-32)continue;one(p[0],p[2],near(p[0],p[2])[1]-6.4+up,up,a,b,c)}})}
+  /* where a point falls on a hill: 0 on the top, 1 at the foot. Straight edges between the corners for flat faces, a curve through them for layers */
+  const at=(E,N,t,k)=>{t=((t-E[0][0])%TAU+TAU)%TAU+E[0][0];let i=0;while(i<N-1&&E[i+1][0]<=t)i++;const A=E[i],B=E[(i+1)%N],t1=i===N-1?B[0]+TAU:B[0],u=(t-A[0])/(t1-A[0]);if(kind===1){const a=A[k],b=B[k],w=t1-A[0];return a*b*sin(w)/(a*sin(u*w)+b*sin((1-u)*w))}const Z=E[(i+N-1)%N][k],C=E[(i+2)%N][k];return crom([Z],[A[k]],[B[k]],[C],u)[0]};
+  const STEPS=6,on=(h,x,z)=>{const dx=x-h.x,dz=z-h.z,q=hypot(dx,dz);if(q>40)return-99;const t=atan2(dz,dx),a=at(h.E,h.N,t,1),b=at(h.E,h.N,t,2),k=(q-a)/(b-a);if(k>=1)return-99;return kind===0?h.y-(k<=0?0:Math.ceil(k*STEPS)*h.up/STEPS):h.y-max(0,k)*h.up};
+  const low=(x,z)=>{const[d,ty]=near(x,z);if(kind<2)return clear(x,z,ty-6.6+smooth(40,110,d)*3);let y=ty-3.2+2.6*N2(x*.019+5,z*.019)+smooth(26,100,d)*(7+7*N2(x*.012-4,z*.012+9));for(let i=0;i<n;i++){const p=P[i],q=hypot(x-p[0],z-p[2]);if(q<44)y=mix(y,p[1]-.08,1-smooth(13,44,q))}return clear(x,z,y)};
+  const H=(x,z)=>{let y=low(x,z);for(const h of hills)y=max(y,on(h,x,z));return y};
+  {const x0=P[n-1][0]-110,x1=hx1+90,z0=min(...P.map(p=>p[2]))-105,z1=max(...P.map(p=>p[2]))+105,U=Math.ceil((x1-x0)/4),V=Math.ceil((z1-z0)/4),m=gridMesh((u,v)=>{const x=mix(x0,x1,u),z=mix(z1,z0,v);return[x,low(x,z),z]},U,V,kind<2?()=>mul(G,1.1):(u,v)=>mul(G,.98+.05*N2(mix(x0,x1,u)*.03,mix(z1,z0,v)*.03)));m.still=true;parts.push([m,C.white])}
+  for(const h of hills){const p=[],nn=[],c=[],ix=[],tri=(a,b,e,q)=>{let m=norm(cross(sub(b,a),sub(e,a)));if(m[1]<-.01||abs(m[1])<=.01&&m[0]*(a[0]-h.x)+m[2]*(a[2]-h.z)<0){[b,e]=[e,b];m=mul(m,-1)}for(const v of[a,b,e]){ix.push(p.length/3);p.push(...v);nn.push(...m);c.push(...q)}},M=kind===0?66:h.N*4,pt=(t,k,y)=>{const a=at(h.E,h.N,t,1),b=at(h.E,h.N,t,2),q=mix(a,b,k);return[h.x+q*cos(t),y,h.z+q*sin(t)]},o=[h.x,h.y,h.z],T=i=>kind===0?i/M*TAU+h.E[0][0]:(()=>{const j=floor(i/4)%h.N,A=h.E[j][0],B=j===h.N-1?h.E[0][0]+TAU:h.E[j+1][0];return mix(A,B,(i%4)/4)})();
+    for(let i=0;i<M;i++){const a=T(i),b=i===M-1?h.E[0][0]+TAU:T(i+1),pa=(k,y)=>pt(a,k,y),pb=(k,y)=>pt(b,k,y);tri(o,pa(0,h.y),pb(0,h.y),h.c);
+      if(kind===1){const f=mul(h.c,.94+.1*((floor(i/4)*7)%5)/4);for(let j=0;j<3;j++){const k0=j/3,k1=(j+1)/3*(j===2?1.12:1),y0=h.y-k0*h.up,y1=h.y-k1*h.up;tri(pa(k0,y0),pb(k0,y0),pb(k1,y1),f);tri(pa(k0,y0),pb(k1,y1),pa(k1,y1),f)}}
+      else for(let j=0;j<=STEPS;j++){const s=h.up/STEPS,y=h.y-j*s,k=j/STEPS,f=mul(h.c,1-.028*j),d=j===STEPS?2.5:s;/* the edge of a layer, then the top of the next one down */tri(pa(k,y),pb(k,y),pb(k,y-d),mul(f,.86));tri(pa(k,y),pb(k,y-d),pa(k,y-d),mul(f,.86));if(j<STEPS){const g=mul(h.c,1-.028*(j+1)),k1=(j+1)/STEPS;tri(pa(k,y-s),pb(k,y-s),pb(k1,y-s),g);tri(pa(k,y-s),pb(k1,y-s),pa(k1,y-s),g)}}}
+    const m=new Mesh(p,nn,c,ix);m.still=true;parts.push([m,C.white])}
+  return{H,hills,flat:kind===0,free(){for(const[m]of parts)m.free()},parts}}
