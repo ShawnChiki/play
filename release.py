@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Starts a new version of the site and keeps the old one playable. Run it before pushing a big change:
     python3 release.py "Five toy worlds" "What changed, in one or two sentences"
-The version that is live now (the last commit) is copied to versions/<number>/, then the site is built as the next number.
+The version that is live now (origin/main on GitHub) is copied to versions/<number>/, then the site is built as the next number.
 To go back for good: copy versions/<number>/index.html over index.html, or ask Claude to."""
 import datetime, json, pathlib, re, subprocess, sys
 R = pathlib.Path(__file__).parent; J = R / 'versions/versions.json'
@@ -17,6 +17,6 @@ def readme(V):
     f.write_text(re.sub(r'(<!-- versions -->\n).*?(<!-- /versions -->)', lambda m: m[1] + '| | Version | Date | What it was |\n|---|---|---|---|\n' + rows + '\n' + m[2], s, flags=re.S))
 if __name__ == '__main__':
     title, notes = sys.argv[1:3]; V = json.loads(J.read_text())
-    keep(V[0]['n'], subprocess.run(['git', 'show', 'HEAD:index.html'], cwd=R, capture_output=True, text=True, check=True).stdout)
+    keep(V[0]['n'], subprocess.run(['git', 'show', 'origin/main:index.html'], cwd=R, capture_output=True, text=True, check=True).stdout)
     V.insert(0, {'n': V[0]['n'] + 1, 'title': title, 'date': datetime.date.today().isoformat(), 'notes': notes}); J.write_text(json.dumps(V, indent=1, ensure_ascii=False) + '\n')
     readme(V); subprocess.run([sys.executable, str(R / 'build.py')], check=True); print(f"now version {V[0]['n']}. Add its picture as versions/{V[0]['n']}.jpg")
