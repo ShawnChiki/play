@@ -42,7 +42,7 @@ All of them stay playable. The site has a Versions button too.
 <!-- versions -->
 | | Version | Date | What it was |
 |---|---|---|---|
-| 7 | [Draw on everything](https://shawnchiki.github.io/play/) | 2026-12-31 | Pick up a pen and draw on anything in the studio. People in headsets draw ramps and climbing structures and then use them, a projector with a remote shows his live work, and the hills outside are real land. |
+| 7 | [Draw on everything](https://shawnchiki.github.io/play/) | 2026-12-31 | Pick up a pen and draw on anything in the studio. People in headsets draw ramps and climbing structures and then use them, a projector with a remote shows his live work, and a log playground stands in the meadow outside the window. |
 | 6 | [Shawn's studio](https://shawnchiki.github.io/play/versions/6/) | 2026-12-31 | His desk, pegboard wall and nook, with his real CV, pictures and clothes. Out the window, a path leads from one playground hill to the next, up to a duck-shed that opens back onto the desk. |
 | 5 | [Little on the desk](https://shawnchiki.github.io/play/versions/5/) | 2026-12-31 | One world, from Shawn's sketch: you're tiny on his desk. The parkour blocks, logs, inflatable and green print keep rebuilding themselves. |
 | 4 | [Five toy worlds](https://shawnchiki.github.io/play/versions/4/) | 2026-12-31 | Studio, Toy Box, Shelf, Marble and Loop: whole scenes you scroll through, with toys you can go inside. |

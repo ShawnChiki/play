@@ -4,11 +4,9 @@
 function crew(walks,climbs,U,seed=0){const t=calm?1:time,SH=['#2f7fe0','#f4f1ea','#e8551a','#17a37a','#e0269a','#f0c81a','#7a2bff'].map(hex),SK=['#c98a5b','#8a5633','#f0b98d','#5d3a22'].map(hex),w=i=>({skin:SK[(i+seed)%4],pants:i%2?hex('#3b5b8c'):hex('#1d1d22'),cap:[hex('#3a2412'),hex('#17171b'),hex('#1c1310')][(i+seed)%3]});
   walks.forEach(([a,b,s=1],i)=>{const l=len(sub(b,a)),x=((t*s*2.0*U/l+i*.37)%2+2)%2,k=x<1?x:2-x,d=mul(sub(b,a),x<1?1:-1);acrobat(lerp3(a,b,k),atan2(d[2],d[0]),'run','run',0,t*4.6*s+i,U,SH[(i+seed)%7],w(i))});
   climbs.forEach(([p,h,yaw],i)=>{const x=((t*.16+i*.43)%1+1)%1,up=min(1,x*1.5),y=up*(h-2.95*U),e=.5+.5*sin(t*5+i),top=smooth(.72,.86,x)*(1-smooth(.94,1,x));acrobat([p[0],p[1]+y+top*2.6*U,p[2]],yaw,'hang','mantle',max(e*.7,top),t,U,SH[(i+seed+3)%7],w(i+1))})}
-/* plants, so every hill has its own weather */
+/* one kind of tree */
 const TREE={
-  round(o,x,z,h,c){o.push(X1(S.cyl,[x,h*.3-1,z],[.4,h*.6+2,.4],hex('#7a4b28')),X1(S.ball,[x,h*.75,z],[h*.62,h*.6,h*.62],hex(c)),X1(S.ball,[x+h*.2,h*.55,z+.2],[h*.4,h*.36,h*.4],hex(c)))},
-  palm(o,x,z,h){let a=[x,-1,z];for(let i=1;i<=6;i++){const b=[x+.12*i*i*.35,-1+(h+1)*i/6,z];o.push([S.cyl,seg(a,b,.24-.015*i),hex(i%2?'#a9805a':'#94704e'),0]);a=b}for(let i=0;i<9;i++){const q=i/9*TAU;let p=a;for(let j=1;j<=4;j++){const r=j*.72,b=[a[0]+cos(q)*r,a[1]+.55*sin(j*.9)-.12*j*j*.55,a[2]+sin(q)*r];o.push(X1(S.cube,lerp3(p,b,.5),[.42*(1.15-j*.2),.06,len(sub(b,p))+.05],hex(i%2?'#2f9a35':'#43b83c'),qto([0,0,1],norm(sub(b,p)))));p=b}}for(let i=0;i<3;i++)o.push(X1(S.ball,[a[0]+cos(i*2)*.3,a[1]-.25,a[2]+sin(i*2)*.3],.42,hex('#8a5a2a')))},
-  bare(o,x,z,h,c){o.push([S.cyl,seg([x,-1,z],[x+.2,h*.6,z],.16),hex('#8a7360'),0]);for(let i=0;i<7;i++){const q=i*2.4,y=h*(.3+i*.05),e=[x+cos(q)*h*.24,y+h*.34,z+sin(q)*h*.24];o.push([S.cyl,seg([x+.1,y,z],e,.06),hex('#8a7360'),0],X1(S.dot,e,[h*.2,h*.17,h*.2],hex(c)))}}};
+  round(o,x,z,h,c){o.push(X1(S.cyl,[x,h*.3-1,z],[.4,h*.6+2,.4],hex('#7a4b28')),X1(S.ball,[x,h*.75,z],[h*.62,h*.6,h*.62],hex(c)),X1(S.ball,[x+h*.2,h*.55,z+.2],[h*.4,h*.36,h*.4],hex(c)))}};
 
 /* ---------- procedural playscape: after the Procedural Playscapes studies, but in colour. It regrows itself every so often ---------- */
 function boxPark(){const COL=['#f4f2ec','#f4f2ec','#e8191c','#2f2bff','#ffd21a','#17171b','#17c21a','#ff4fa8','#ff7a1a','#19b7ff'].map(hex);let N,A,T=9;
@@ -18,8 +16,8 @@ function boxPark(){const COL=['#f4f2ec','#f4f2ec','#e8191c','#2f2bff','#ffd21a',
   return{mix(){if(T<4)return;A=N;N=make();T=0},step(dt){T+=dt},draw(near){if(!N)A=N=make();const ed=hex('#17171b');for(const[J,on]of T<1.1?[[A,0],[N,1]]:[[N,1]])J.B.forEach((b,i)=>{const e=on?smooth(.7+i*.04,1.3+i*.04,T):1-smooth(i*.012,i*.012+.5,T);if(e<.01)return;const h=b.h*e,y=b.y*e;put(S.cube,xf([b.x,y+h/2,b.z],Q0,[b.w,h,b.d]),b.c,.04);/* inked top edges, like the drawings */for(const s of[-1,1]){put(S.cube,xf([b.x,y+h+.005,b.z+s*(b.d/2-.02)],Q0,[b.w,.03,.045]),ed);put(S.cube,xf([b.x+s*(b.w/2-.02),y+h+.005,b.z],Q0,[.045,.03,b.d]),ed)}});
       if(near&&T>2.8){const W=[],K=[];N.P.forEach((p,i)=>{const l=p.w>p.d,m=(l?p.w:p.d)/2-.3,s=(l?p.d:p.w)/2-.25,g=i%2?s:-s;W.push(l?[[p.x-m,p.h,p.z+g],[p.x+m,p.h,p.z+g]]:[[p.x+g,p.h,p.z-m],[p.x+g,p.h,p.z+m]])});for(let i=4;i<19&&K.length<4;i+=3){const b=N.B[i];if(b&&b.h>1.7)K.push([[b.x,0,b.z+b.d/2+.32],b.h,-PI/2])}crew(W,K,.4,2)}}}}
 
-/* ---------- the air park: a monster the size of a house, bouncy domes and striped arches ---------- */
-function airPark(o){const c=['pink','yellow','sky','orange','lime','violet'].map(k=>C[k]);[[-7.4,2.2,1.5],[-5.6,-2.6,2.0],[6.6,2.6,1.7],[7.6,-1.6,1.3],[4.8,-3.4,1.1],[-8.6,-.6,1.0]].forEach(([x,z,r],i)=>o.push(X1(S.ball,[x,r*.35,z],[r*2.1,r*1.9,r*2.1],c[i],Q0,.5),[memo.belt||(memo.belt=gridMesh((u,v)=>{const a=u*TAU,b=v*TAU;return[(1+.07*cos(b))*cos(a),.07*sin(b),-(1+.07*cos(b))*sin(a)]},40,8,()=>[1,1,1],true,true)),xf([x,r*.35,z],Q0,r*1.06),C.white,.4]));
+/* ---------- the air park: a monster the size of a house and two striped arches ---------- */
+function airPark(o){const c=['pink','yellow','sky'].map(k=>C[k]);
   for(const[x,z,w,h,k]of[[-6.4,3.9,2.2,3.4,0],[6.2,-.4,2.6,4.4,2]]){for(let i=0;i<14;i++){const a=i/14*PI,b=(i+1)/14*PI,p=[x+cos(a)*w,sin(a)*h,z],q=[x+cos(b)*w,sin(b)*h,z];o.push([S.cyl,seg(p,q,.42),i%2?C.white:c[k],.5],X1(S.ball,p,.86,i%2?C.white:c[k],Q0,.5))}}}
 
 /* ---------- Free Kids Academy, Florida: modular parkour pieces, clad in level boards with black trim and dark decking on top, in a loop you can run ---------- */
