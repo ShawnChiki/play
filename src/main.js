@@ -2,7 +2,7 @@ OPT.forEach((o,i)=>o.n=String((i+1)%10));/* tabs are numbered by their order in 
 /* MAIN: tabs, pointer, cards and the frame loop. Each option in options/ is one object:
    {id,name,bg,ink,font,hint, init(), step(dt,t), draw(), down/drag/up/tap/move/wheel, pick(ray), tools} */
 const $=s=>document.querySelector(s);
-const PCOL={parkour:'red',skateparks:'sky',games:'violet',tools:'blue',playgrounds:'green',movies:'black',installations:'orange',inflatables:'pink',sculptures:'yellow',about:'white',teaching:'lime'};
+const PCOL={parkour:'red',skateparks:'sky',games:'violet',tools:'blue',playgrounds:'green',movies:'black',installations:'orange',prints:'violet',inflatables:'pink',sculptures:'yellow',about:'white',teaching:'lime'};
 const PROJ=[...document.querySelectorAll('#list article')].map((e,i)=>({id:e.id,word:e.dataset.word,title:e.querySelector('h2').textContent,el:e,c:C[PCOL[e.id]],i}));
 const css=c=>`rgb(${c.map(v=>round(v*255))})`;
 /* black or white words, whichever reads better on that colour */

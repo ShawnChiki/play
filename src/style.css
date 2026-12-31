@@ -95,3 +95,38 @@ a.go{margin:0 8px 8px 0}
 #vers a:hover img{outline-width:8px;outline-offset:-8px}#vers h3{font:900 26px/1.1 Chiki,sans-serif;margin:12px 0 4px}#vers .in p{margin:0 0 4px;line-height:1.4}#vers small{font-size:15px;color:#444}
 #tabs[hidden]{display:none}body:has(#tabs[hidden]) #foot{left:24px}
 @media (max-width:700px){body:has(#tabs[hidden]) #foot{left:14px;bottom:calc(16px + env(safe-area-inset-bottom))}body:has(#tabs[hidden]) #card{bottom:calc(14px + env(safe-area-inset-bottom))}}
+
+#name i{font-style:normal;display:inline-block;position:relative}
+/* ---------- BUBBLY: 2000s looks for the title, the line under it and the buttons. html[data-ui] picks one ---------- */
+:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) #name a{background:none;font-size:calc(clamp(46px,6vw,88px)*var(--fs))}
+:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) #name :is(a,p){background:none;box-shadow:none}
+:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) :is(.btn,#hint,#name p,#card a.go){border-radius:99px;outline:0;transition:transform .15s}
+:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) .btn:hover{transform:scale(1.07)}:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) .btn:active{transform:scale(.95,.9)}
+:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) #card{border-radius:30px;border:6px solid #8fe000}
+/* gel: wet jelly letters and domed buttons in a lime rim */
+[data-ui=gel] #name i{--h:calc(var(--i)*34);color:hsl(var(--h) 100% 46%);-webkit-text-stroke:.15em #fff;paint-order:stroke fill;filter:drop-shadow(0 .035em 0 #0b63c9) drop-shadow(0 .05em .05em #0006);margin-right:.03em;transform:rotate(calc((mod(var(--i),3) - 1)*4deg)) translateY(calc((mod(var(--i),2) - .5)*.05em))}
+[data-ui=gel] #name i::after{content:attr(data-c);position:absolute;left:0;top:0;-webkit-text-stroke:0;color:transparent;background:linear-gradient(#fff0 14%,#fffa 20%,#fff4 42%,#fff0 46%,#0000 66%,#0002 90%);-webkit-background-clip:text;background-clip:text}
+[data-ui=gel] :is(.btn,#card a.go){--a:#00aeff;--b:#0047d6;color:#fff;text-shadow:0 1px 3px #0009;background:radial-gradient(ellipse 80% 55% at 50% 108%,#fffb,#fff0 70%),linear-gradient(var(--b),var(--a));border:3px solid #a6f01c;box-shadow:0 0 0 2px #4b8a00,0 5px 9px #0006,inset 0 -3px 8px #0005;padding:12px 20px 13px;position:relative;isolation:isolate}
+[data-ui=gel] #card a.go{position:relative}
+[data-ui=gel] :is(.btn,#card a.go)::before{content:"";position:absolute;z-index:-1;left:8%;right:8%;top:5%;height:46%;border-radius:99px 99px 60px 60px;background:linear-gradient(#fffe,#fff2)}
+[data-ui=gel] :is(#tools .btn:nth-child(3n+2),#old){--a:#ff7bbd;--b:#e0006b}[data-ui=gel] #tools .btn:nth-child(3n){--a:#ffc400;--b:#f06400}[data-ui=gel] #all{--a:#7be000;--b:#1f8f00}
+[data-ui=gel] .btn:hover{color:#fff;filter:brightness(1.12)}
+[data-ui=gel] :is(#hint,#name p){color:#003a8c;background:linear-gradient(#fff,#cfeeff 48%,#a5dcff 52%,#e6f8ff);border:2px solid #fff;box-shadow:0 0 0 2px #1f8fe0,0 3px 6px #0004;padding:4px 16px;width:fit-content;font-weight:600}
+[data-ui=gel] #name p{margin:8px 0 0 2px}
+/* chrome: liquid metal, blue rims, a lime screen */
+[data-ui=chrome] #name i{color:#cfd8e6;-webkit-text-stroke:.14em #1237c9;paint-order:stroke fill;filter:drop-shadow(0 .05em 0 #061a66) drop-shadow(0 .06em .06em #0007);margin-right:.05em}
+[data-ui=chrome] #name i::after{content:attr(data-c);position:absolute;left:0;top:0;-webkit-text-stroke:0;color:transparent;background:linear-gradient(#fff 14%,#b9c9e6 34%,#5a73a8 49%,#1c2b55 51%,#9fb6dd 60%,#fff 78%,#c9d6ee);-webkit-background-clip:text;background-clip:text}
+[data-ui=chrome] :is(.btn,#card a.go){color:#0a1c5c;background:linear-gradient(#fff,#d4deee 30%,#8fa3c7 49%,#6b80a8 51%,#c3d0e6 80%,#fff);border:2px solid #1237c9;box-shadow:0 0 0 3px #dfe7f5,0 0 0 5px #1237c9,0 6px 9px #0006;padding:12px 20px;text-shadow:0 1px 0 #fff}
+[data-ui=chrome] .btn:hover{color:#0a1c5c;filter:brightness(1.1)}
+[data-ui=chrome] #tools{gap:16px}[data-ui=chrome] #top{gap:16px}
+[data-ui=chrome] :is(#hint,#name p){color:#123d00;background:linear-gradient(#b9f53d,#8fe000);border:2px solid #1237c9;box-shadow:inset 0 3px 6px #3a7a00aa,0 2px 0 #fff8;padding:4px 16px;width:fit-content;font-weight:600}[data-ui=chrome] #name p{margin:10px 0 0 2px}
+/* balloon: fat blown-up letters and buttons in solid primaries */
+[data-ui=balloon] #name i{--k:#ff2a1a;--d:#a30d00;color:var(--k);-webkit-text-stroke:.13em var(--k);paint-order:stroke fill;text-shadow:0 .03em 0 var(--d),0 .06em 0 var(--d),0 .09em 0 var(--d);filter:drop-shadow(0 .07em .06em #0007);margin-right:.13em;letter-spacing:0;animation:bob 3s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
+[data-ui=balloon] #name a{letter-spacing:.02em;padding-left:.08em;font-size:calc(clamp(38px,5vw,74px)*var(--fs))}
+[data-ui=balloon] #name i:nth-child(5n+2){--k:#1746ff;--d:#0a1f80}[data-ui=balloon] #name i:nth-child(5n+3){--k:#ffd000;--d:#b07a00}[data-ui=balloon] #name i:nth-child(5n+4){--k:#00b050;--d:#005c2a}[data-ui=balloon] #name i:nth-child(5n){--k:#ff7a00;--d:#a34700}
+[data-ui=balloon] #name i::after{content:"";position:absolute;left:12%;top:20%;width:.2em;height:.1em;border-radius:50%;background:#fffd;transform:rotate(-24deg)}
+@keyframes bob{50%{transform:translateY(-.05em) rotate(2deg)}}@media (prefers-reduced-motion:reduce){[data-ui=balloon] #name i{animation:none}}
+[data-ui=balloon] :is(.btn,#card a.go){--a:#ff2a1a;--d:#a30d00;color:#fff;background:radial-gradient(ellipse 22% 26% at 20% 24%,#fffd 40%,#fff0 75%),radial-gradient(ellipse 100% 130% at 45% 10%,color-mix(in srgb,var(--a),#fff 22%),var(--a) 55%,var(--d));border:0;box-shadow:0 5px 0 var(--d),0 9px 10px #0005;padding:14px 24px;font-size:18px}
+[data-ui=balloon] :is(#tools .btn:nth-child(3n+2),#old){--a:#1746ff;--d:#0a1f80}[data-ui=balloon] #tools .btn:nth-child(3n){--a:#00b050;--d:#005c2a}[data-ui=balloon] .btn:hover{color:#fff}
+[data-ui=balloon] :is(#hint,#name p){color:#000;background:#fff;padding:5px 16px;width:fit-content;box-shadow:0 4px 0 #bbb,0 6px 8px #0004;font-weight:600}[data-ui=balloon] #name p{margin:14px 0 0 4px}
+@media (max-width:700px){:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) #name a{font-size:calc(min(40px,9.8vw)*var(--fs))}[data-ui=balloon] #name a{font-size:calc(min(32px,7.8vw)*var(--fs))}:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) #name p{font-size:13px;padding:3px 11px}:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) .btn{padding:11px 15px;font-size:15px}}

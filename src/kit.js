@@ -36,7 +36,7 @@ function rig(o){/* o: stops() [{p,t,f,w,name}], toys, box [min,max] to roam in, 
   const aim=()=>G.inn?inside(G.inn):G.roam||path(G.u);
   const cut=(T=1.25)=>{G.from=G.now&&{p:G.now.p.slice(),t:G.now.t.slice(),f:G.now.f};G.k=calm?1:0;G.T=T};
   G.jump=pose=>{G.from=pose;G.now=pose};
-  G.enter=t=>{if(!t||t===G.inn)return;shut();cut(G.inn?1.5:1.3);G.inn=t;G.oy=0;G.op=.06;G.ly=G.lp=0;o.onEnter&&o.onEnter(t);relabel()};
+  G.enter=t=>{if(!t||t===G.inn)return;shut();cut(G.inn?1.5:1.3);G.inn=t;G.oy=0;G.op=t.op||.06;G.ly=G.lp=0;o.onEnter&&o.onEnter(t);relabel()};
   G.leave=()=>{if(!G.inn)return;shut();cut(1.1);G.inn=null;G.ly=G.lp=0;relabel()};
   G.free=on=>{shut();if(on){const n=G.now,d=norm(sub(n.t,n.p));G.inn=null;G.roam={p:n.p.slice(),t:add(n.p,d),f:.9};vel=[0,0,0];G.k=1}else{cut(1.2);G.roam=null}relabel()};
   const go1=d=>{if(o.loop)G.to+=d;else G.to=clamp(G.to+d,0,o.stops().length-1);G.idle=0};
@@ -64,7 +64,7 @@ function rig(o){/* o: stops() [{p,t,f,w,name}], toys, box [min,max] to roam in, 
   return G}
 /* joins a scene and its camera into one option for the tabs */
 function scene(o,G){o.tools=[{label:()=>G.inn?'Back':G.roam?'Back to the tour':G.o.steps?'Next: '+(G.o.order||G.o.toys)[0].p.title:G.nextName(),do(){G.inn?G.leave():G.roam?G.free(false):G.o.steps?G.enter((G.o.order||G.o.toys)[0]):G.next()}},{label:()=>{if(!G.inn)return'';const L=G.o.order||G.o.toys;return'Next: '+L[(L.indexOf(G.inn)+1)%L.length].p.title},do(){G.next()}},{label:()=>G.inn||G.roam?'':'Roam',do(){G.free(true)}},...(o.more||[])];
-  Object.defineProperties(o,{keys:{get:()=>!!G.roam},say:{get:()=>{const t=matchMedia('(pointer:coarse)').matches,c=t?'Tap':'Click';return G.inn?c+' a block to open that project. Drag to look around it.':G.roam?(t?'Drag to look, pinch to move. ':'W A S D to move, drag to look. ')+c+' a toy to go in.':o.intro?o.intro(t,c):(t?'Swipe up to move along, sideways to look. ':'Scroll to move along, drag to look around. ')+c+' a toy to go in.'}}});
+  Object.defineProperties(o,{keys:{get:()=>!!G.roam},say:{get:()=>{const t=matchMedia('(pointer:coarse)').matches,c=t?'Tap':'Click';return G.inn?(rowsOf(G.inn.p).length?c+' a block to open that project. Drag to look around it.':c+' it to read more.'):G.roam?(t?'Drag to look, pinch to move. ':'W A S D to move, drag to look. ')+c+' a toy to go in.':o.intro?o.intro(t,c):(t?'Swipe up to move along, sideways to look. ':'Scroll to move along, drag to look around. ')+c+' a toy to go in.'}}});
   for(const k of['wheel','pinch','down','drag','tap','pick'])o[k]=o[k]||G[k];const s=o.step;o.orbit=false;o.step=function(dt,t){G.step(dt);const n=G.now;this.eye={p:n.p,t:n.t,u:[0,1,0]};cam.fov=n.f;cam.tgt=n.t;s&&s.call(this,dt,t)};
   const e=o.enter;o.enter=function(){G.inn=G.roam=null;G.k=1;G.u=G.to=0;G.ly=G.lp=0;for(const t of G.o.toys)t.up=0;e&&e.call(this)};return o}
 
