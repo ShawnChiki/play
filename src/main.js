@@ -18,7 +18,7 @@ let cur=null,time=0;
 
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 function open(p){const c=$('#card'),k=p.cat||p;$('#ctitle').textContent=p.title;
-  if(p.cat){const b=el('button',k.title,'btn');b.onclick=()=>open(k);const a=p.href&&el('a','Open it','go');if(a)a.href=p.href;$('#cbody').replaceChildren(...[p.img&&Object.assign(el('img'),{src:p.img,alt:p.title}),p.meta&&el('p',p.meta),a,el('p','Part of','part'),b,p.tags.length&&el('p','Tags','part'),...p.tags.map(t=>{const e=el('button',t,'tag');e.onclick=()=>tagged(t);return e})].filter(Boolean))}
+  if(p.cat){const b=el('button',k.title,'btn');b.onclick=()=>open(k);const a=p.href&&el('a','Open it','go');if(a)a.href=p.href;$('#cbody').replaceChildren(...[p.img&&Object.assign(el('img'),{src:fileURL(p.img),alt:p.title}),p.meta&&el('p',p.meta),a,el('p','Part of','part'),b,p.tags.length&&el('p','Tags','part'),...p.tags.map(t=>{const e=el('button',t,'tag');e.onclick=()=>tagged(t);return e})].filter(Boolean))}
   else $('#cbody').replaceChildren(...[...p.el.children].slice(1).map(n=>n.cloneNode(true)));
   c.style.setProperty('--pc',k.el.style.getPropertyValue('--pc'));c.hidden=false;c.scrollTop=0;tip(null)}
 /* every project that shares a tag */

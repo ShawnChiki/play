@@ -47,7 +47,7 @@ void main(){bool free=abs(vC.a-.77)<.004;/* .77 marks things the cut never touch
 if(vC.a<-.5){int me=int(-vC.a-.5);/* a room or tunnel wall: gone wherever another one opens into it */
 for(int i=0;i<uNP;i++){if(i==me)continue;vec4 A=uPA[i],B=uPB[i];vec3 p=vW-A.xyz;if(B.w<.5){vec3 q=abs(p)/A.w;q.y/=B.x;if(pow(q.x,4.4)+pow(q.y,4.4)+pow(q.z,4.4)<.985)discard;}else{vec3 b=B.xyz-A.xyz;float t=dot(p,b)/dot(b,b);if(t>0.&&t<1.&&length(p-b*t)<A.w*.985)discard;}}}
 if(!gl_FrontFacing&&uCap.a>0.&&vC.a<.005){o=vec4(uCap.rgb,1.);return;}
-vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 b=vC.rgb;float ga=vC.a;if(uPic>0){b=texture(uPt,vC.rg).rgb;if(ga<.01)b*=b*.94;}/* a picture: its colours carry where to look */
+vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 b=vC.rgb;float ga=vC.a;if(uPic>0){b=texture(uPt,vC.rg).rgb;if(ga<.01)b*=b*.94;if(vC.b>.002){/* painted ply: blue holds which of 216 colours */float k=floor(vC.b*216.),l=dot(b,vec3(.33));vec3 q=vec3(floor(k/36.),mod(floor(k/6.),6.),mod(k,6.))/5.;b=q*(.62+.5*l);}}/* a picture: its colours carry where to look */
 if(abs(ga-.66)<.004){/* pegboard: rows of holes, worked out from where on the wall this is */ga=0.;vec2 p=vec2(dot(vW,abs(dot(n,uWa.xyz))>.7?uWb.xyz:uWa.xyz),vW.y)/.62,q=fract(p)-.5;float w=max(max(fwidth(p.x),fwidth(p.y)),.001),h=1.-smoothstep(.12-w,.12+w,length(q)),e=smoothstep(.12-w,.12+w,length(q-vec2(.0,.035)));b*=mix(1.-.78*h+.5*h*e,.95,smoothstep(.3,.7,w));vec2 z=abs(fract(p/vec2(16.,12.))-.5)*vec2(16.,12.);b*=1.-.3*smoothstep(w+.03,.01,min(8.-z.x,6.-z.y));}
 if(vC.a>1.5){vec2 k=floor(vW.xz*26.);b*=.90+.2*hash(k)-.12*step(.93,hash(k+7.));b*=mix(vec3(.66,.60,.58),vec3(1.),smoothstep(-1.1,-.15,vW.y));}
 vec3 c;if(uLamp.w>0.&&dot(vW,uWa.xyz)>uWa.w&&dot(vW,uWb.xyz)>uWb.w){/* in the room: the lamp, light from the window, and a little of everything */
@@ -143,7 +143,7 @@ const sph=(u,v)=>[sin(v*PI)*cos(u*TAU),-cos(v*PI),-sin(v*PI)*sin(u*TAU)];
 const arc=(cx,cy,r,a,b,n)=>Array.from({length:n+1},(_,i)=>{const t=mix(a,b,i/n);return[cx+r*cos(t),cy+r*sin(t)]});
 let S={};
 function makeShapes(){
-  S={ball:param((u,v)=>mul(sph(u,v),.5),28,16),dot:param((u,v)=>mul(sph(u,v),.5),12,8),
+  S={tri:new Mesh([0,0,0,1,0,0,0,1,0],[0,0,1,0,0,1,0,0,1],null,[0,1,2]),ball:param((u,v)=>mul(sph(u,v),.5),28,16),dot:param((u,v)=>mul(sph(u,v),.5),12,8),
     cyl:lathe([[0,-.5],[.5,-.5],[.5,.5],[0,.5]],18),
     drum:lathe([[0,-.5],[.45,-.5],[.5,-.45],[.5,.45],[.45,.5],[0,.5]],36),
     cone:lathe([[0,-.5],[.5,-.5],[.5,-.44],[.06,.5],[0,.5]],32),

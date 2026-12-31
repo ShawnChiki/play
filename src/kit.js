@@ -9,14 +9,14 @@ const drawAll=L=>{for(const a of L)put(...a)};
 const cat=id=>PROJ.find(p=>p.id===id), yawOf=a=>qaxis(0,1,0,a);
 
 /* ---------- a toy: a category's model on a block with its name. Go in and its projects push up underneath it ---------- */
-const RH=.36,TH=.36,SW=2.6,PAL=['yellow','blue','white','red','sky','black','orange','green','pink','lime','violet'];
-function rowsOf(p){if(p.rows)return p.rows;const out=[];let row=[],x=0;ITEMS.filter(t=>t.cat===p).forEach(t=>{const o=word(t.lab,40),w=max(.5,(t.lab.includes('|')?.29:.19)*o.a+.1);if(x+w>SW&&row.length){out.push(row);row=[];x=0}row.push({t,w});x+=w});if(row.length)out.push(row);
-  let n=p.i*3;out.forEach((r,j)=>{const W=r.reduce((s,b)=>s+b.w,0),k=min(SW/W,1.45);let X=-W*k/2;for(const b of r){b.w*=k;b.x=X+b.w/2;X+=b.w;b.c=C[PAL[n%11]];n+=4;b.z=((n*7)%5-2)*.018}n+=2});return p.rows=out}
-const highOf=p=>rowsOf(p).length*RH+TH+1.25, tall=t=>t.h?rowsOf(t.p).length*RH*t.s0+t.h:0;
+const RH=1.3,TH=.36,SW=2.6,PAL=['yellow','blue','white','red','sky','black','orange','green','pink','lime','violet'];
+/* its projects as square pictures in rows, bottom row first */
+function rowsOf(p){const tall=innerWidth<innerHeight,L=ITEMS.filter(t=>t.cat===p),n=L.length,N=tall?(n<3?n:n===4?2:3):n<4?n:n===4?4:n<9?4:n<13?5:6;if(p.rows&&p.rk===N)return p.rows;p.rk=N;const out=[];for(let i=0;i<n;i+=N)out.push(L.slice(i,i+N).map((t,k,a)=>({t,w:1.08,x:(k-(a.length-1)/2)*1.12,c:C[PAL[(p.i*3+(i+k)*4)%11]],z:0})));return p.rows=out.reverse()}
+const highOf=p=>rowsOf(p).length*RH+TH+1.25, tall=t=>{const y=rowsOf(t.p).length*RH*t.s0;return!t.h?0:t.rows?max(y,t.h):y+t.h};
 const toy=(id,pos,yaw=0,s=1,o)=>({p:cat(id),pos,yaw,q:yawOf(yaw),s0:s,up:0,hop:0,hv:0,...o});
 const sizeOf=t=>(t.fit?mix(t.s0,min(t.s0,t.fit/highOf(t.p)),t.up):t.s0)*(1-.99*(t.shy||0));
 const liftUp=t=>{let y=0;const R=rowsOf(t.p);R.forEach((_,j)=>y+=RH*smooth(0,1,t.up*(R.length+.6)-j));return y};
-function drawRows(t){const s=sizeOf(t),R=rowsOf(t.p);let y=0;R.forEach((r,j)=>{const f=smooth(0,1,t.up*(R.length+.6)-j);if(f<.01)return;for(const b of r){const w=b===t.hot?.1:0,at=v=>add(t.pos,qrot(t.q,mul(v,s)));put(S.cube,xf(at([b.x,y+RH*f/2,b.z+w]),t.q,[(b.w-.015)*s,RH*f*s,.7*s]),b.c);if(f>.7)print(b.t.lab,at([b.x,y+RH*f/2,b.z+w+.353]),t.q,(b.w-.07)*s,(b.t.lab.includes('|')?.3:.2)*s,inkOn(b.c),1,40)}y+=RH*f});return y}
+function drawRows(t){const s=sizeOf(t),R=rowsOf(t.p);let y=0;R.forEach((r,j)=>{const f=smooth(0,1,t.up*(R.length+.6)-(R.length-1-j));if(f>.01)for(const b of r){const h=b===t.hot,k=f*(h?1.07:1),Z=h?.16:0,at=(x,v,z)=>add(t.pos,qrot(t.q,mul([b.x+x*k,y+RH/2+v*k,z+Z],s))),l=b.t.lab,two=l.includes('|');put(S.cube,xf(at(0,0,0),t.q,[1.06*k*s,1.25*k*s,.04*s]),h?C.yellow:C.white,.3);put(S.cube,xf(at(0,.1,.021),t.q,[k*s,k*s,.004*s]),b.c,.99);if(b.t.img)pic(image(b.t.img),xf(at(0,.1,.026),t.q,[k*s,k*s,1]),.99);else if(f>.7)print(l,at(0,.1,.03),t.q,.86*s,(two?.36:.22)*s,inkOn(b.c),1,40);if(f>.7&&b.t.img)print(l,at(0,-.51,.026),t.q,1.0*s,(two?.2:.13)*s,C.black,1,40)}y+=RH});return y}
 function drawTop(t,p,q,s){put(S.cube,xf(add(p,qrot(q,[0,TH/2*s,0])),q,[1.7*s,TH*s,.86*s]),t.p.c);for(const f of['front','back'])printOn(t.p.word.replace('|',' '),p,q,f,[0,TH/2*s,(f==='front'?.433:-.433)*s],1.56*s,.27*s,inkOn(t.p.c));
   const k=clamp(t.hop,-.3,.6);putThing2(t.p.id,add(p,qrot(q,[0,(TH+max(0,k)*.5)*s,0])),q,[1.15*s*(1-k*.18),1.15*s*(1+k*.3),1.15*s*(1-k*.18)])}
 const drawToy=t=>{const y=drawRows(t);drawTop(t,add(t.pos,[0,y*sizeOf(t),0]),t.q,sizeOf(t))};
@@ -32,7 +32,7 @@ function rig(o){/* o: stops() [{p,t,f,w,name}], toys, box [min,max] to roam in, 
   const wide=()=>innerWidth/innerHeight, fit=s=>{const f=s.f||.8,d=sub(s.p,s.t),l=len(d);return{p:add(s.t,mul(d,1/l),max(l,(s.w||0)/2/(Math.tan(f/2)*wide()),(s.v||0)/2/Math.tan(f/2))),t:s.t,f}};
   const P=j=>{const n=o.stops().length;if(o.loop){const L=floor(j/n);return o.loop(fit(o.stops()[j-L*n]),L)}return fit(o.stops()[clamp(j,0,n-1)])};
   const path=u=>{const i=floor(u),x=u-i,e=mix(x,x*x*(3-2*x),.75),a=P(i-1),b=P(i),c=P(i+1),d=P(i+2);return{p:crom(a.p,b.p,c.p,d.p,e),t:crom(a.t,b.t,c.t,d.t,e),f:mix(b.f,c.f,e)}};
-  const inside=t=>{const f=t.f||.8,s=t.fit?min(t.s0,t.fit/highOf(t.p)):t.s0,H=tall(t)||highOf(t.p)*s,h=Math.tan(f/2),d=max(H/2/h*1.38,max(SW*s,t.w||0)/2/(h*wide())*1.16)+.4*s,c=add(t.pos,[0,H*.47+(t.rows?min(0,t.rows[1])*.8:0),0]);return{p:add(c,turned(qrot(t.face||t.q,[0,0,1]),G.oy,G.op),d),t:c,f}};
+  const inside=t=>{const f=t.f||.8,s=t.fit?min(t.s0,t.fit/highOf(t.p)):t.s0,H=tall(t)||highOf(t.p)*s,h=Math.tan(f/2),cols=max(1,...rowsOf(t.p).map(r=>r.length)),d=max(H/2/h*(t.rowUp?1.3:1.38),max(cols*1.14*s,t.rowUp?(t.w||0)*.8:max(SW*s,t.w||0))/2/(h*wide())*1.1)+.4*s,c=add(t.pos,[0,H*.47+(t.rows?min(0,t.rows[1])*.8:0)+(t.rowUp?H*.05:0),0]);return{p:add(c,turned(qrot(t.face||t.q,[0,0,1]),G.oy,G.op),d),t:c,f}};
   const aim=()=>G.inn?inside(G.inn):G.roam||path(G.u);
   const cut=(T=1.25)=>{G.from=G.now&&{p:G.now.p.slice(),t:G.now.t.slice(),f:G.now.f};G.k=calm?1:0;G.T=T};
   G.jump=pose=>{G.from=pose;G.now=pose};
@@ -64,7 +64,7 @@ function rig(o){/* o: stops() [{p,t,f,w,name}], toys, box [min,max] to roam in, 
   return G}
 /* joins a scene and its camera into one option for the tabs */
 function scene(o,G){o.tools=[{label:()=>G.inn?'Back':G.roam?'Back to the tour':G.o.steps?'Next: '+(G.o.order||G.o.toys)[0].p.title:G.nextName(),do(){G.inn?G.leave():G.roam?G.free(false):G.o.steps?G.enter((G.o.order||G.o.toys)[0]):G.next()}},{label:()=>{if(!G.inn)return'';const L=G.o.order||G.o.toys;return'Next: '+L[(L.indexOf(G.inn)+1)%L.length].p.title},do(){G.next()}},{label:()=>G.inn||G.roam?'':'Roam',do(){G.free(true)}},...(o.more||[])];
-  Object.defineProperties(o,{keys:{get:()=>!!G.roam},say:{get:()=>{const t=matchMedia('(pointer:coarse)').matches,c=t?'Tap':'Click';return G.inn?(rowsOf(G.inn.p).length?c+' a block to open that project. Drag to look around it.':c+' it to read more.'):G.roam?(t?'Drag to look, pinch to move. ':'W A S D to move, drag to look. ')+c+' a toy to go in.':o.intro?o.intro(t,c):(t?'Swipe up to move along, sideways to look. ':'Scroll to move along, drag to look around. ')+c+' a toy to go in.'}}});
+  Object.defineProperties(o,{keys:{get:()=>!!G.roam},say:{get:()=>{const t=matchMedia('(pointer:coarse)').matches,c=t?'Tap':'Click';return G.inn?(rowsOf(G.inn.p).length?c+' a picture to open that project. Drag to look around it.':c+' it to read more.'):G.roam?(t?'Drag to look, pinch to move. ':'W A S D to move, drag to look. ')+c+' a toy to go in.':o.intro?o.intro(t,c):(t?'Swipe up to move along, sideways to look. ':'Scroll to move along, drag to look around. ')+c+' a toy to go in.'}}});
   for(const k of['wheel','pinch','down','drag','tap','pick'])o[k]=o[k]||G[k];const s=o.step;o.orbit=false;o.step=function(dt,t){G.step(dt);const n=G.now;this.eye={p:n.p,t:n.t,u:[0,1,0]};cam.fov=n.f;cam.tgt=n.t;s&&s.call(this,dt,t)};
   const e=o.enter;o.enter=function(){G.inn=G.roam=null;G.k=1;G.u=G.to=0;G.ly=G.lp=0;for(const t of G.o.toys)t.up=0;e&&e.call(this)};return o}
 
