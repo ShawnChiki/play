@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 #card{position:fixed;right:24px;bottom:24px;width:min(400px,calc(100vw - 32px));max-height:calc(100% - 110px);overflow:auto;background:#fff;color:#000;padding:24px 26px 28px;border-top:14px solid var(--pc,#000)}
 #card[hidden]{display:none}
-#card h2{font:900 38px/1.05 Chiki,sans-serif;margin:0 70px 14px 0;overflow-wrap:break-word}
+#card h2{font:900 min(38px,8.6vw)/1.05 Chiki,sans-serif;margin:0 70px 14px 0;overflow-wrap:break-word}
 #card p,#list p{margin:0 0 16px}
 #card a.go,#list article a.go{display:inline-block;background:#000;color:#fff;text-decoration:none;font:700 18px/1 Chiki,sans-serif;padding:12px 16px}
 #card a.go:hover,#list article a.go:hover{background:#1746ff}

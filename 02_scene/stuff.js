@@ -75,9 +75,8 @@ function headset(o){const w=hex('#f4f4f2'),bk=hex('#17171b'),gd=hex('#e0a52a'),P
   /* a flat strap lying behind it */const band=(pts,h,c)=>gridMesh((u,v)=>{const n=pts.length-1,x=u*n,i=min(floor(x),n-1),e=k=>pts[clamp(k,0,n)],p=crom(e(i-1),e(i),e(i+1),e(i+2),x-i);return add(p,[0,(v-.5)*h,0])},48,2,()=>c);o.push([band([[-.95,.58,.2],[-1.02,.5,-.5],[-.7,.36,-1.35],[0,.3,-1.75],[.7,.36,-1.35],[1.02,.5,-.5],[.95,.58,.2]],.32,[.93,.93,.91]),xf([0,0,0]),C.white,.1]);
   /* two gold controllers, like the ones in ChikiKit, a different colour on every button */for(const e of[-1,1]){const q=qmul(yawOf(e*.35),qaxis(1,0,0,-.12)),at=(x,y,z)=>add([e*.62-.1,.2,1.55],qrot(q,[x,y,z]));P(S.ball,at(0,0,.25),[.34,.3,1.0],gd,.5,q);P(S.drum,at(0,.1,-.22),[.56,.16,.56],gd,.5,q);P(S.drum,at(-.1*e,.24,-.28),[.2,.14,.2],bk,.3,q);P(S.drum,at(.12*e,.2,-.16),[.13,.06,.13],e<0?C.red:C.sky,.5,q);P(S.drum,at(.13*e,.2,-.32),[.13,.06,.13],e<0?C.lime:C.pink,.5,q)}}
 
-/* ---------- teaching: a stack of portfolios, one for each place he has taught ---------- */
+/* the places he has taught */
 const SCHOOLS=[['INDA, Chulalongkorn','pink',2.9,'INDA'],['University at Buffalo','blue',3.1,'UB'],['Buffalo Center for Arts','orange',2.8,'BCAT'],['Assembly House 150','green',2.95,'AH150'],['Colgate University','red',2.7,'']];
-function folios(o){let y=0;SCHOOLS.slice().reverse().forEach(([n,c,w],i)=>{const h=.3,q=yawOf([.06,-.09,.04,-.05,.1][i]);o.push(X1(box(w,h,2.1,.03),[0,y+h/2,0],1,C[c],q,.25),[S.cube,xf(add([0,y+h/2,0],qrot(q,[.03,0,-.04])),q,[w,h*.6,2.1]),C.white,0]);y+=h+.01});return y}
 
 /* ---------- a strip of little lights along the back of the desk. They answer whoever is playing the buttons ---------- */
 function ledStrip(kit,x0,x1,z,on){const n=54;for(let i=0;i<n;i++){const u=i/(n-1),p=[mix(x0,x1,u),.07,z],w=kit.wave*38-abs(u-.18)*n,k=max(on*(.12+.3*max(0,sin(time*2+i*.5))**6),w>0?exp(-w*.16):0),c=kit.LED[(floor(i/3)+floor(time*.7))%6];if(k<.01)continue;put(S.dot,xf(p,Q0,.13),mix3([.2,.2,.24],lerp3(c,C.white,.3),min(1,k*1.4)),k>.08?.99:.3);if(k>.04)glow(S.ball,xf(add(p,[0,.12,.1]),Q0,.9),c,.5*k)}}
