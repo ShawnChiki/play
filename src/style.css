@@ -97,42 +97,22 @@ a.go{margin:0 8px 8px 0}
 @media (max-width:700px){body:has(#tabs[hidden]) #foot{left:14px;bottom:calc(16px + env(safe-area-inset-bottom))}body:has(#tabs[hidden]) #card{bottom:calc(14px + env(safe-area-inset-bottom))}}
 
 #name i{font-style:normal;display:inline-block;position:relative}
-/* ---------- BUBBLY: 2000s looks for the title, the line under it and the buttons. html[data-ui] picks one ---------- */
-:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) #name a{background:none;font-size:calc(clamp(46px,6vw,88px)*var(--fs))}
-:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) #name :is(a,p){background:none;box-shadow:none}
-:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) :is(.btn,#hint,#name p,#card a.go){border-radius:99px;outline:0;transition:transform .15s}
-:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) .btn:hover{transform:scale(1.07)}:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) .btn:active{transform:scale(.95,.9)}
-:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon]) #card{border-radius:30px;border:6px solid #8fe000}
-/* gel: wet jelly letters and domed buttons in a lime rim */
-[data-ui=gel] #name i{--h:calc(var(--i)*34);color:hsl(var(--h) 100% 46%);-webkit-text-stroke:.15em #fff;paint-order:stroke fill;filter:drop-shadow(0 .035em 0 #0b63c9) drop-shadow(0 .05em .05em #0006);margin-right:.03em;transform:rotate(calc((mod(var(--i),3) - 1)*4deg)) translateY(calc((mod(var(--i),2) - .5)*.05em))}
-[data-ui=gel] #name i::after{content:attr(data-c);position:absolute;left:0;top:0;-webkit-text-stroke:0;color:transparent;background:linear-gradient(#fff0 14%,#fffa 20%,#fff4 42%,#fff0 46%,#0000 66%,#0002 90%);-webkit-background-clip:text;background-clip:text}
-[data-ui=gel] :is(.btn,#card a.go){--a:#00aeff;--b:#0047d6;color:#fff;text-shadow:0 1px 3px #0009;background:radial-gradient(ellipse 80% 55% at 50% 108%,#fffb,#fff0 70%),linear-gradient(var(--b),var(--a));border:3px solid #a6f01c;box-shadow:0 0 0 2px #4b8a00,0 5px 9px #0006,inset 0 -3px 8px #0005;padding:12px 20px 13px;position:relative;isolation:isolate}
-[data-ui=gel] #card a.go{position:relative}
-[data-ui=gel] :is(.btn,#card a.go)::before{content:"";position:absolute;z-index:-1;left:8%;right:8%;top:5%;height:46%;border-radius:99px 99px 60px 60px;background:linear-gradient(#fffe,#fff2)}
-[data-ui=gel] :is(#tools .btn:nth-child(3n+2),#old){--a:#ff7bbd;--b:#e0006b}[data-ui=gel] #tools .btn:nth-child(3n){--a:#ffc400;--b:#f06400}[data-ui=gel] #all{--a:#7be000;--b:#1f8f00}
-[data-ui=gel] .btn:hover{color:#fff;filter:brightness(1.12)}
-[data-ui=gel] :is(#hint,#name p){color:#003a8c;background:linear-gradient(#fff,#cfeeff 48%,#a5dcff 52%,#e6f8ff);border:2px solid #fff;box-shadow:0 0 0 2px #1f8fe0,0 3px 6px #0004;padding:4px 16px;width:fit-content;font-weight:600}
-[data-ui=gel] #name p{margin:8px 0 0 2px}
-/* chrome: liquid metal, blue rims, a lime screen */
-[data-ui=chrome] #name i{color:#cfd8e6;-webkit-text-stroke:.14em #1237c9;paint-order:stroke fill;filter:drop-shadow(0 .05em 0 #061a66) drop-shadow(0 .06em .06em #0007);margin-right:.05em}
-[data-ui=chrome] #name i::after{content:attr(data-c);position:absolute;left:0;top:0;-webkit-text-stroke:0;color:transparent;background:linear-gradient(#fff 14%,#b9c9e6 34%,#5a73a8 49%,#1c2b55 51%,#9fb6dd 60%,#fff 78%,#c9d6ee);-webkit-background-clip:text;background-clip:text}
-[data-ui=chrome] :is(.btn,#card a.go){color:#0a1c5c;background:linear-gradient(#fff,#d4deee 30%,#8fa3c7 49%,#6b80a8 51%,#c3d0e6 80%,#fff);border:2px solid #1237c9;box-shadow:0 0 0 3px #dfe7f5,0 0 0 5px #1237c9,0 6px 9px #0006;padding:12px 20px;text-shadow:0 1px 0 #fff}
-[data-ui=chrome] .btn:hover{color:#0a1c5c;filter:brightness(1.1)}
-[data-ui=chrome] #tools{gap:16px}[data-ui=chrome] #top{gap:16px}
-[data-ui=chrome] :is(#hint,#name p){color:#123d00;background:linear-gradient(#b9f53d,#8fe000);border:2px solid #1237c9;box-shadow:inset 0 3px 6px #3a7a00aa,0 2px 0 #fff8;padding:4px 16px;width:fit-content;font-weight:600}[data-ui=chrome] #name p{margin:10px 0 0 2px}
-/* balloon: fat blown-up letters and buttons in solid primaries */
-[data-ui=balloon] #name i{--k:#ff2a1a;--d:#a30d00;color:var(--k);-webkit-text-stroke:.13em var(--k);paint-order:stroke fill;text-shadow:0 .03em 0 var(--d),0 .06em 0 var(--d),0 .09em 0 var(--d);filter:drop-shadow(0 .07em .06em #0007);margin-right:.13em;letter-spacing:0;animation:bob 3s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
-[data-ui=balloon] #name a{letter-spacing:.02em;padding-left:.08em;font-size:calc(clamp(38px,5vw,74px)*var(--fs))}
-[data-ui=balloon] #name i:nth-child(5n+2){--k:#1746ff;--d:#0a1f80}[data-ui=balloon] #name i:nth-child(5n+3){--k:#ffd000;--d:#b07a00}[data-ui=balloon] #name i:nth-child(5n+4){--k:#00b050;--d:#005c2a}[data-ui=balloon] #name i:nth-child(5n){--k:#ff7a00;--d:#a34700}
-[data-ui=balloon] #name i::after{content:"";position:absolute;left:12%;top:20%;width:.2em;height:.1em;border-radius:50%;background:#fffd;transform:rotate(-24deg)}
-@keyframes bob{50%{transform:translateY(-.05em) rotate(2deg)}}@media (prefers-reduced-motion:reduce){[data-ui=balloon] #name i{animation:none}}
-[data-ui=balloon] :is(.btn,#card a.go){--a:#ff2a1a;--d:#a30d00;color:#fff;background:radial-gradient(ellipse 22% 26% at 20% 24%,#fffd 40%,#fff0 75%),radial-gradient(ellipse 100% 130% at 45% 10%,color-mix(in srgb,var(--a),#fff 22%),var(--a) 55%,var(--d));border:0;box-shadow:0 5px 0 var(--d),0 9px 10px #0005;padding:14px 24px;font-size:18px}
-[data-ui=balloon] :is(#tools .btn:nth-child(3n+2),#old){--a:#1746ff;--d:#0a1f80}[data-ui=balloon] #tools .btn:nth-child(3n){--a:#00b050;--d:#005c2a}[data-ui=balloon] .btn:hover{color:#fff}
-[data-ui=balloon] :is(#hint,#name p){color:#000;background:#fff;padding:5px 16px;width:fit-content;box-shadow:0 4px 0 #bbb,0 6px 8px #0004;font-weight:600}[data-ui=balloon] #name p{margin:14px 0 0 4px}
-/* jelly: the same wet 2000s domes, in black glass, with Shawn's lettering left plain */
-[data-ui=jelly] #name a{background:none;color:#fff;font-size:calc(clamp(44px,5.6vw,84px)*var(--fs));text-shadow:0 2px 0 #000,0 0 14px #000b}[data-ui=jelly] #name :is(a,p){background:none;box-shadow:none}[data-ui=jelly] #name p{color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000}
-[data-ui=jelly] :is(.btn,#card a.go){border:0;outline:0;border-radius:99px;color:#fff;position:relative;isolation:isolate;padding:13px 21px 14px;background:radial-gradient(ellipse 70% 60% at 50% 112%,#fff5,#fff0 72%),linear-gradient(#34343c,#050507 55%,#1a1a20);box-shadow:inset 0 0 0 1.5px #fff3,0 5px 12px #0008;transition:transform .15s}
-[data-ui=jelly] :is(.btn,#card a.go)::before{content:"";position:absolute;z-index:-1;left:7%;right:7%;top:6%;height:44%;border-radius:99px 99px 50px 50px;background:linear-gradient(#fffb,#fff1)}
-[data-ui=jelly] .btn:hover{color:#fff;transform:scale(1.06)}[data-ui=jelly] #hint{color:#fff;background:#000a;border-radius:99px;padding:5px 16px;font-size:16px}[data-ui=jelly] #card{border-radius:26px;border-top-width:10px}
-@media (max-width:700px){:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon],[data-ui=jelly]) #name a{font-size:min(35px,8.7vw)}[data-ui=balloon] #name a{font-size:min(27px,6.7vw)}:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon],[data-ui=jelly]) #name p{font-size:13px;padding:3px 11px}
-  html:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon],[data-ui=jelly]) .btn{padding:10px 14px 11px;font-size:15px}html:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon],[data-ui=jelly]) #top .btn{padding:8px 12px 9px;font-size:13px}html:is([data-ui=gel],[data-ui=chrome],[data-ui=balloon],[data-ui=jelly]) #hint{font-size:14px;border-radius:20px}}
+/* ---------- the name: one clear colour per letter with a white edge, so it reads over anything ---------- */
+#name a{background:none;font-size:calc(clamp(46px,5.8vw,88px)*var(--fs))}
+#name i{--k:#1746ff;color:var(--k);-webkit-text-stroke:.13em #fff;paint-order:stroke fill;filter:drop-shadow(0 .035em .03em #0005);margin-right:.035em}
+#name i:nth-child(5n+2){--k:#ff2a1a}#name i:nth-child(5n+3){--k:#00a046}#name i:nth-child(5n+4){--k:#8a2bff}#name i:nth-child(5n){--k:#ff6a00}
+#name p{background:none;color:#0c0c10;font-weight:650;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff,0 0 10px #fff}
+.btn,#card a.go,#list article a.go,#hint{border-radius:99px}#hint{font-size:16px;padding:5px 16px;color:#fff;background:#000b}#card{border-radius:26px;border-top-width:10px}
+.btn{--a:#1a5cff;--b:#0a36c8;transition:transform .15s}:is(#tools .btn:nth-child(4n+2),#old){--a:#ff2f8e;--b:#c00058}:is(#tools .btn:nth-child(4n+3),#all){--a:#12b04a;--b:#06752c}#tools .btn:nth-child(4n){--a:#9a48ff;--b:#6416d6}
+@media (hover:hover){#tools .btn:hover,#top .btn:hover{transform:scale(1.06)}}
+/* ---------- colour jelly: see-through sweets with a wet top. html[data-ui=jelly] ---------- */
+[data-ui=jelly] :is(#tools .btn,#top .btn,#near,#card a.go){border:0;outline:0;box-shadow:inset 0 0 0 1.5px #ffffff73,inset 0 -7px 12px -4px #fff9,inset 0 6px 10px #0003,0 5px 11px color-mix(in srgb,var(--b),#0000 45%);color:#fff;text-shadow:0 1px 2px var(--b),0 0 5px var(--b);position:relative;isolation:isolate;padding:13px 21px 14px;background:linear-gradient(var(--b),color-mix(in srgb,var(--a),var(--b) 35%) 55%,var(--a))}
+[data-ui=jelly] :is(#tools .btn,#top .btn,#near,#card a.go)::before{content:"";position:absolute;z-index:-1;left:7%;right:7%;top:7%;height:36%;border-radius:99px 99px 60px 60px;background:linear-gradient(#fffd,#fff2)}
+[data-ui=jelly] #card a.go{--a:#1a5cff;--b:#0a36c8;display:inline-block}
+[data-ui=jelly] #name i{color:transparent;-webkit-text-stroke:0;filter:none}[data-ui=jelly] #name i::before{content:attr(data-c);position:absolute;left:0;top:0;z-index:-1;color:#fff;-webkit-text-stroke:.15em #fff;filter:drop-shadow(0 .04em .04em #0006)}[data-ui=jelly] #name a{isolation:isolate}
+[data-ui=jelly] #name i::after{content:attr(data-c);position:absolute;left:0;top:0;color:transparent;background:radial-gradient(ellipse 60% 13% at 48% 30%,#fff9,#fff0),linear-gradient(color-mix(in srgb,var(--k),#000 14%) 20%,var(--k) 55%,color-mix(in srgb,var(--k),#fff 26%) 90%);-webkit-background-clip:text;background-clip:text}
+/* ---------- balloon: fat blown-up buttons. html[data-ui=balloon] ---------- */
+[data-ui=balloon] :is(#tools .btn,#top .btn,#near,#card a.go){color:#fff;background:radial-gradient(ellipse 22% 26% at 20% 24%,#fffd 40%,#fff0 75%),radial-gradient(ellipse 100% 130% at 45% 10%,color-mix(in srgb,var(--a),#fff 14%),var(--a) 45%,var(--b));border:0;outline:0;box-shadow:0 5px 0 color-mix(in srgb,var(--b),#000 25%),0 9px 10px #0005;padding:14px 24px;font-size:18px;text-shadow:0 1px 2px var(--b)}[data-ui=balloon] #card a.go{--a:#1a5cff;--b:#0a36c8}
+/* ---------- plain: flat colour. no data-ui ---------- */
+html:not([data-ui]) :is(#tools .btn,#top .btn,#near),[data-ui=""] :is(#tools .btn,#top .btn,#near){background:color-mix(in srgb,var(--a),var(--b) 60%);color:#fff;border:0;outline:0;box-shadow:none;padding:12px 19px}
+@media (max-width:700px){#name a{font-size:min(35px,8.9vw)}#name p{font-size:13px}html #tools .btn{padding:10px 14px 11px!important;font-size:15px}html #top .btn{padding:8px 12px 9px!important;font-size:13px}#hint{font-size:14px;border-radius:20px}}

@@ -3,7 +3,7 @@
 import pathlib, gzip, json, html, datetime
 R = pathlib.Path(__file__).parent; S = R / 'src'
 r = lambda p: (S / p).read_text()
-js = '(()=>{\n' + r('engine.js') + r('things.js') + r('kit.js') + 'const OPT=[];\n' + ''.join(p.read_text() for p in sorted((S / 'options').glob('*.js'))) + r('main.js') + '\nstart();\n})();'
+js = '(()=>{\n' + r('engine.js') + r('things.js') + r('kit.js') + r('inflatable.js') + r('ply.js') + r('arcade.js') + 'const OPT=[];\n' + ''.join(p.read_text() for p in sorted((S / 'options').glob('*.js'))) + r('main.js') + '\nstart();\n})();'
 V = json.loads((R / 'versions/versions.json').read_text())
 esc = lambda t: html.escape(t, quote=True)
 def card(v, i):

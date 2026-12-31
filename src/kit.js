@@ -32,7 +32,7 @@ function rig(o){/* o: stops() [{p,t,f,w,name}], toys, box [min,max] to roam in, 
   const wide=()=>innerWidth/innerHeight, fit=s=>{const f=s.f||.8,d=sub(s.p,s.t),l=len(d);return{p:add(s.t,mul(d,1/l),max(l,(s.w||0)/2/(Math.tan(f/2)*wide()),(s.v||0)/2/Math.tan(f/2))),t:s.t,f}};
   const P=j=>{const n=o.stops().length;if(o.loop){const L=floor(j/n);return o.loop(fit(o.stops()[j-L*n]),L)}return fit(o.stops()[clamp(j,0,n-1)])};
   const path=u=>{const i=floor(u),x=u-i,e=mix(x,x*x*(3-2*x),.75),a=P(i-1),b=P(i),c=P(i+1),d=P(i+2);return{p:crom(a.p,b.p,c.p,d.p,e),t:crom(a.t,b.t,c.t,d.t,e),f:mix(b.f,c.f,e)}};
-  const inside=t=>{const f=t.f||.8,s=t.fit?min(t.s0,t.fit/highOf(t.p)):t.s0,H=tall(t)||highOf(t.p)*s,h=Math.tan(f/2),d=max(H/2/h*1.38,max(SW*s,t.w||0)/2/(h*wide())*1.16)+.4*s,c=add(t.pos,[0,H*.47,0]);return{p:add(c,turned(qrot(t.face||t.q,[0,0,1]),G.oy,G.op),d),t:c,f}};
+  const inside=t=>{const f=t.f||.8,s=t.fit?min(t.s0,t.fit/highOf(t.p)):t.s0,H=tall(t)||highOf(t.p)*s,h=Math.tan(f/2),d=max(H/2/h*1.38,max(SW*s,t.w||0)/2/(h*wide())*1.16)+.4*s,c=add(t.pos,[0,H*.47+(t.rows?min(0,t.rows[1])*.8:0),0]);return{p:add(c,turned(qrot(t.face||t.q,[0,0,1]),G.oy,G.op),d),t:c,f}};
   const aim=()=>G.inn?inside(G.inn):G.roam||path(G.u);
   const cut=(T=1.25)=>{G.from=G.now&&{p:G.now.p.slice(),t:G.now.t.slice(),f:G.now.f};G.k=calm?1:0;G.T=T};
   G.jump=pose=>{G.from=pose;G.now=pose};
@@ -68,24 +68,6 @@ function scene(o,G){o.tools=[{label:()=>G.inn?'Back':G.roam?'Back to the tour':G
   for(const k of['wheel','pinch','down','drag','tap','pick'])o[k]=o[k]||G[k];const s=o.step;o.orbit=false;o.step=function(dt,t){G.step(dt);const n=G.now;this.eye={p:n.p,t:n.t,u:[0,1,0]};cam.fov=n.f;cam.tgt=n.t;s&&s.call(this,dt,t)};
   const e=o.enter;o.enter=function(){G.inn=G.roam=null;G.k=1;G.u=G.to=0;G.ly=G.lp=0;for(const t of G.o.toys)t.up=0;e&&e.call(this)};return o}
 
-/* ---------- a glitchy television: four projects at a time ---------- */
-function telly(){const PW=200,PH=150,ANG=8,cv=document.createElement('canvas');cv.width=640;cv.height=480;const cx=cv.getContext('2d'),shots={},pics={},show=[null,null,null,null],stat=[1,1,1,1];let key=null,list=[],off=0,tm=0,tick=0,noise=1,M=null;
-  const scr=param((u,v)=>{const x=u*2-1,y=v*2-1,m=max(abs(x),abs(y))||1,f=m/pow(pow(abs(x),7)+pow(abs(y),7),1/7)||1;return[x*f*.5,y*f*.5,.05*(1-x*x)*(1-y*y)]},24,18),T={canvas:cv,mesh:scr,mat:null,stat,glitch:.2,time:0};
-  const load=()=>{for(let i=0;i<4;i++){const n=list[off+i]||null;if(n!==show[i]){show[i]=n;stat[i]=1}}};
-  const shotOf=p=>shots[p.id]||(shots[p.id]=(()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH*ANG;return{c,x:c.getContext('2d'),n:0}})());
-  function paint(){for(let i=0;i<4;i++){const t=show[i],x=i%2*320,y=(i>>1)*240;if(!t){cx.fillStyle='#223';cx.fillRect(x,y,320,240);continue}const p=t.img&&(pics[t.img]||(pics[t.img]=Object.assign(new Image,{src:t.img})));cx.imageSmoothingEnabled=false;
-      if(p&&p.complete&&p.naturalWidth){const s=max(320/p.naturalWidth,240/p.naturalHeight),w=320/s,h=240/s;cx.drawImage(p,(p.naturalWidth-w)/2,(p.naturalHeight-h)/2,w,h,x,y,320,240)}
-      else{const s=shotOf(t.cat);if(s.n)cx.drawImage(s.c,0,(floor(time*3+i*2.7)%s.n)*PH,PW,PH,x,y,320,240);else{cx.fillStyle=css(t.c);cx.fillRect(x,y,320,240)}}
-      const l=t.lab.split('|');cx.font='900 27px Chiki';cx.textAlign='left';l.forEach((s,j)=>{const w=cx.measureText(s).width,Y=y+(i>1?208:228)-(l.length-1-j)*34,X=x+(i%2?14:26);cx.fillStyle='#000';cx.fillRect(X,Y-27,min(284,w+16),34);cx.fillStyle='#fff';cx.fillText(s,X+8,Y,268)})}cx.fillStyle='#000';cx.fillRect(317,0,6,480);cx.fillRect(0,237,640,6)}
-  return{T,show,set(k,l){if(k===key)return;key=k;list=l;off=0;tm=0;noise=1;load()},
-    step(dt,t){if((tm+=dt)>5&&list.length>4){off=off+4>=list.length?0:off+4;tm=0;noise=.8;load()}noise=max(0,noise-dt*1.4);T.glitch=mix(T.glitch,calm?.05:.09+noise*.5+(sin(t*.9)*sin(t*2.3)>.88?.3:0),.25);T.time=t;for(let i=0;i<4;i++)stat[i]=show[i]?max(0,stat[i]-dt*2.4):.6;if((tick-=dt)<0){tick=.09;paint();T.fresh=true}},
-    /* films the little models one frame at a time; call it first in draw() */
-    film(o){const t=show.find(t=>t&&!t.img&&shotOf(t.cat).n<ANG);if(!t)return;const s=shotOf(t.cat);snap(t.cat.id,s.n/ANG*TAU,inkOn(t.c)===C.black?C.blue:C.yellow,s.x,0,s.n*PH,PW,PH);s.n++;camera(o)},
-    /* stands on pos, one unit = one unit of screen height x s */
-    draw(pos,q,s,c=C.wood){const at=(x,y,z)=>add(pos,qrot(q,mul([x,y,z],s))),B=(w,h,d,x,y,z,c,g=0)=>put(box(w,h,d,.05),xf(at(x,y,z),q,s),c,g);T.mat=xf(M=at(0,.72,.06),q,[1.33*s,s,1.2*s]);B(2.05,1.3,.7,.25,.72,-.37,c);B(1.46,1.12,.08,0,.72,0,C.black,.3);B(.4,1.06,.06,.98,.72,.04,C.sand);
-      const f=qmul(q,qaxis(1,0,0,PI/2));put(S.drum,xf(at(.98,1.02,.1),f,[.26*s,.08*s,.26*s]),C.black,.4);put(S.drum,xf(at(.98,.7,.1),f,[.16*s,.08*s,.16*s]),C.red,.4);for(let i=0;i<4;i++)B(.28,.03,.03,.98,.34+i*.07,.08,C.bark);for(const x of[-.55,1.05])put(S.cyl,seg(at(x,.1,-.3),at(x+(x<0?-.08:.08),0,-.3),.04*s),C.bark);
-      const w=calm?0:sin(time*17)*T.glitch*.03;for(const e of[-1,1]){const b=at(.25+e*(.5+w),1.95,-.3);put(S.cyl,seg(at(.25,1.36,-.3),b,.014*s),C.steel,.6);put(S.ball,xf(b,q,.07*s),C.red,.5)}this.q=q;this.s=s},
-    hit(r){if(!M)return null;const n=qrot(this.q,[0,0,1]),p=onPlane(r,M,n);if(!p)return null;const d=qrot(qinv(this.q),sub(p,M)),u=d[0]/(1.33*this.s),v=d[1]/this.s;return abs(u)<.5&&abs(v)<.5?{t:len(sub(p,r.o)),item:show[(u<0?0:1)+(v>0?0:2)]}:null}}}
 /* the loose bits every desk has */
 const mug=(x,y,z,s=1)=>[[memo.mug||(memo.mug=lathe([[0,0],[.3,0],[.32,.7],[.27,.7],[.25,.08],[0,.08]],24)),xf([x,y,z],Q0,s),C.red,.4],...[['yellow',.1,.2],['sky',-.12,.1],['lime',.02,-.16],['black',-.05,.05]].flatMap(([c,a,b])=>{const p=[x+a*s*.6,y+.1*s,z+b*s*.6],q=[x+a*s*2.2,y+1.35*s,z+b*s*2];return[rod(p,q,.045*s,C[c],.2),[S.cone,xf(q,qto([0,1,0],norm(sub(q,p))),[.1*s,.16*s,.1*s]),C.wood]]})];
 const lamp=(x,y,z,s,c)=>[[S.drum,xf([x,y+.06*s,z],Q0,[.9*s,.12*s,.9*s]),c,.3],rod([x,y,z],[x-.3*s,y+1.5*s,z],.05*s,C.black),rod([x-.3*s,y+1.5*s,z],[x+.7*s,y+2.5*s,z+.1*s],.05*s,C.black),orb([x-.3*s,y+1.5*s,z],.09*s,C.yellow),[memo.shade||(memo.shade=lathe([[.16,.3],[.5,-.3],[.46,-.3],[.12,.3]],24)),xf([x+.85*s,y+2.4*s,z+.1*s],qaxis(0,0,1,.5),s),c,.3],orb([x+.95*s,y+2.2*s,z+.1*s],.16*s,C.white,.9)];
