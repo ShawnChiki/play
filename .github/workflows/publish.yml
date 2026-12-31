@@ -19,7 +19,7 @@ jobs:
       url: ${{ steps.go.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp index.html _site/ && if [ -d img ]; then cp -r img _site/; fi
+      - run: mkdir _site && cp index.html _site/ && cp -r versions _site/ && if [ -d img ]; then cp -r img _site/; fi
       - uses: actions/upload-pages-artifact@v3
       - id: go
         uses: actions/deploy-pages@v4

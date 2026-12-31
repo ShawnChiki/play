@@ -19,7 +19,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn{border:0;outline:2px solid var(--edge);background:#000;color:#fff;font:700 17px/1 Chiki,sans-serif;padding:12px 16px}
 .btn:hover{background:#fff;color:#000}
 .btn[aria-pressed=true]{background:#fff;color:#000;box-shadow:inset 0 0 0 3px #000}
-#all{position:fixed;right:24px;top:24px}
+#top{position:fixed;right:24px;top:24px;display:flex;gap:8px}
+#old{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}#old:hover{background:#000;color:#fff}
 #foot{position:fixed;left:150px;right:24px;bottom:22px;display:grid;gap:12px;justify-items:center;text-align:center;pointer-events:none;color:var(--ink)}
 #hint{margin:0;font-size:18px;background:var(--bg);padding:3px 10px}
 #tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
@@ -45,12 +46,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 #list h2{font:900 28px/1.1 Chiki,sans-serif;margin:0 0 8px;padding-top:12px;border-top:10px solid var(--pc,#000)}
 
 /* if 3D can't run, the list of projects is the page */
-.no3d #list{visibility:visible;position:static}.no3d,.no3d body{height:auto;overflow:auto;background:#fff}.no3d :is(#stage,#name,#tabs,#all,#foot,#tip,#list>.close){display:none}
+.no3d #list{visibility:visible;position:static}.no3d,.no3d body{height:auto;overflow:auto;background:#fff}.no3d :is(#stage,#name,#tabs,#top,#foot,#tip,#list>.close){display:none}
 
 @media (max-height:760px) and (min-width:701px){#tabs{gap:3px;transform:translateY(-38%)}#tabs a{padding-top:6px;padding-bottom:6px;font-size:15px}#name a{font-size:calc(44px*var(--fs))}}
 @media (max-width:700px){
   #name{left:14px;top:12px}#name p{font-size:14px}
-  #all{right:12px;top:12px;padding:10px 12px;font-size:15px}#name a{font-size:calc(min(38px,9.4vw)*var(--fs))}
+  #top{right:12px;top:12px;flex-direction:column-reverse;align-items:flex-end;gap:6px}#top .btn{padding:10px 12px;font-size:15px}#name a{font-size:calc(min(38px,9.4vw)*var(--fs))}
   #tabs{top:auto;bottom:0;left:0;right:0;transform:none;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding-bottom:env(safe-area-inset-bottom)}
   #tabs::-webkit-scrollbar{display:none}
   #tabs a,#tabs a:hover,#tabs a[aria-current]{min-width:0;flex:none;white-space:nowrap;padding:15px 14px;margin:0 0 0 -2px}#tabs a b{width:auto;margin-right:6px}
@@ -85,3 +86,10 @@ a.go{margin:0 8px 8px 0}
 #panel input{width:100%;margin:0;accent-color:var(--h);height:20px}
 .withpanel #foot{right:340px}.withpanel #card{right:340px}
 @media (max-width:700px){#panel{left:0;right:0;width:auto;top:auto;height:44%;bottom:calc(48px + env(safe-area-inset-bottom))}.withpanel #foot{right:14px;bottom:calc(44% + 60px)}.withpanel #hint{display:none}.withpanel #card{right:16px;z-index:2}}
+
+#vers{position:fixed;inset:0;overflow:auto;background:#fff;color:#000;padding:36px 24px 80px;z-index:3}#vers[hidden]{display:none}
+#vers>*{max-width:1080px;margin-left:auto;margin-right:auto}#vers h2{font:900 clamp(38px,8vw,92px)/1 Chiki,sans-serif;margin-top:0;margin-bottom:8px}#vers>p{font-size:20px;margin-bottom:32px}
+#vers .close{position:fixed;right:24px;top:24px;z-index:1}
+#vers .in{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:36px 28px}
+#vers a{color:#000;text-decoration:none;display:block}#vers img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;background:#ffd000;outline:3px solid #000;outline-offset:-3px}
+#vers a:hover img{outline-width:8px;outline-offset:-8px}#vers h3{font:900 26px/1.1 Chiki,sans-serif;margin:12px 0 4px}#vers .in p{margin:0 0 4px;line-height:1.4}#vers small{font-size:15px;color:#444}

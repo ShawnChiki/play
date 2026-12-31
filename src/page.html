@@ -15,12 +15,12 @@
 <body>
 <canvas id="stage" aria-label="Interactive 3D playground. Every project is also listed under All projects."></canvas>
 
-<header id="name"><a href="#pile">Shawn Chiki</a><p>designing for play, using play</p></header>
+<header id="name"><a href="#studio">Shawn Chiki</a><p>designing for play, using play</p></header>
 <nav id="tabs" aria-label="Interface options"></nav>
-<button id="all" class="btn">All projects</button>
+<div id="top"><button id="old" class="btn">Versions</button><button id="all" class="btn">All projects</button></div>
 <div id="foot"><button id="near" class="btn" hidden></button><p id="hint"></p><div id="tools"></div></div>
 <div id="tip" aria-hidden="true"></div>
-<aside id="panel" hidden></aside>
+<section id="vers" hidden data-nosnippet aria-label="Every version of this site"><button class="btn close">Close</button><h2>Versions</h2><p>Every version of this site, still playable.</p><div class="in"><!--VERSIONS--></div></section>
 
 <!-- PROJECTS. This is the real text of the site: the 3D scenes read their words from here,
      and search engines and AI read it directly. Edit it like a normal page.
@@ -139,6 +139,9 @@
     <article id="inflatables" data-word="Inflatables">
       <h2>Inflatables</h2>
       <p>Big colourful shapes held up by air. Puffery is a VR tool for sculpting them, drawing their seams and testing how they blow up.</p>
+      <ul>
+        <li data-q="virtual" data-t="VR / XR Sculpting; Playscape; Virtual Worlds; 2026"><a href="https://shawnchiki.github.io/xr/puffery/">Puffery</a> <span>2026</span></li>
+      </ul>
       <a class="go" href="https://shawnchiki.github.io/xr/puffery/">Open Puffery</a>
     </article>
     <article id="sculptures" data-word="Climbable|Sculptures">

@@ -86,7 +86,8 @@ class Mesh{constructor(p,n,c,i,dyn){this.n=i.length;this.data=[];this.count=0;me
   upload(){this.count=this.data.length/20;if(!this.count)return;gl.bindBuffer(gl.ARRAY_BUFFER,this.ib);const a=new Float32Array(this.data);if(a.length>this.cap){this.cap=a.length*1.5|0;gl.bufferData(gl.ARRAY_BUFFER,this.cap*4,gl.DYNAMIC_DRAW)}gl.bufferSubData(gl.ARRAY_BUFFER,0,a);this.data.length=0}
   draw(){if(!this.count)return;gl.bindVertexArray(this.vao);gl.vertexAttrib3f(2,1,1,1);gl.drawElementsInstanced(gl.TRIANGLES,this.n,gl.UNSIGNED_INT,0,this.count)}}
 /* draw one: mesh, matrix, colour, gloss 0-0.9 (add 2 to take its colour from the height bands) */
-const put=(m,mat,c,g=0)=>{m.data.push(...mat,c[0],c[1],c[2],g)};
+/* WM: when set, everything put or printed is moved by it first, for scenes inside scenes */
+let WM=null;const put=(m,mat,c,g=0)=>{if(WM)mat=mmul(WM,mat);m.data.push(...mat,c[0],c[1],c[2],g)};
 
 function builder(){const p=[],n=[],i=[];return{p,n,i,
   quad(a,b,c,d,na,nb=na,nc=na,nd=na){const k=p.length/3;p.push(...a,...b,...c,...d);n.push(...na,...nb,...nc,...nd);i.push(k,k+1,k+2,k,k+2,k+3)},
@@ -139,7 +140,7 @@ const words={},ATW=2048;let shX=0,shY=0,shH=0,wctx,decals=[],dvao,dbuf,dcap=0;
 function word(t,px=78){const o=words[t+px];if(o)return o;const L=t.split('|'),lh=px*1.02;wctx.font=`900 ${px}px Chiki`;const w=min(ATW,Math.ceil(max(...L.map(l=>wctx.measureText(l).width))+px*.24)),h=Math.ceil(lh*L.length+px*.24);
   if(shX+w>ATW){shX=0;shY+=shH+2;shH=0}wctx.textAlign='center';L.forEach((l,i)=>wctx.fillText(l,shX+w/2,shY+px*.92+i*lh));const r=words[t+px]={u0:shX/ATW,v0:shY/ATW,u1:(shX+w)/ATW,v1:(shY+h)/ATW,a:w/h};shX+=w+2;shH=max(shH,h);words.dirty=true;return r}
 /* print t on a surface: centre, orientation (faces its +z), widest and tallest it may be */
-function print(t,p,q,w,h,c=C.black,a=1,px){const o=word(t,px),k=min(w/o.a,h);decals.push(...xf(p,q,[k*o.a,k,1]),c[0],c[1],c[2],a,o.u0,o.v0,o.u1,o.v1)}
+function print(t,p,q,w,h,c=C.black,a=1,px){const o=word(t,px),k=min(w/o.a,h);let M=xf(p,q,[k*o.a,k,1]);if(WM)M=mmul(WM,M);decals.push(...M,c[0],c[1],c[2],a,o.u0,o.v0,o.u1,o.v1)}
 const FACES={front:Q0,back:qaxis(0,1,0,PI),left:qaxis(0,1,0,-PI/2),right:qaxis(0,1,0,PI/2),top:qaxis(1,0,0,-PI/2)};
 /* print on a face of a turned object: off = middle of that face in the object's own space */
 const printOn=(t,p,q,face,off,w,h,c,a)=>print(t,add(p,qrot(q,off)),qmul(q,FACES[face]),w,h,c,a);
@@ -155,7 +156,7 @@ function initGL(){if(!gl)return false;P1=program(VS,FS);P2=program(VSS,FSS);P3=p
 
 /* ---------- camera ---------- */
 const cam={yaw:0,pitch:.5,dist:16,fov:.6,tgt:[0,0,0],need:12,eye:[0,0,0],VP:null,view:null};
-function camera(o){const a=W/H;cam.VP=null;const f=1/Math.tan(cam.fov/2),n=o.eye?.12:.6,F=260;
+function camera(o){const a=W/H;cam.VP=null;const f=1/Math.tan(cam.fov/2),n=o.near||(o.eye?.12:.6),F=o.far||260;
   const halfW=Math.tan(cam.fov/2)*a, d=o.eye?0:max(cam.dist,cam.need/2/halfW*(innerWidth>700?1.08:1));
   if(o.eye){cam.eye=o.eye.p;cam.view=look(o.eye.p,o.eye.t,o.eye.u)}
   else{const cp=cos(cam.pitch);cam.eye=add(cam.tgt,[sin(cam.yaw)*cp*d,sin(cam.pitch)*d,cos(cam.yaw)*cp*d]);cam.view=look(cam.eye,cam.tgt,[0,1,0])}
@@ -174,7 +175,7 @@ function render(o){
   const live=meshes.filter(m=>m.data.length);live.forEach(m=>m.upload());
   const R=o.shadow||12,c=o.shadowAt||cam.tgt,sun=o.sun||SUN,LV=look(add(c,sun,60),c,[0,0,-1]),LP=[1/R,0,0,0,0,1/R,0,0,0,0,-1/60,0,0,0,-1,1],LVP=mmul(LP,LV),clip=o.clip||NOCLIP;
   gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,shFbo);gl.viewport(0,0,SH,SH);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P2.p);gl.uniformMatrix4fv(P2.u.uLVP,false,LVP);gl.uniform4fv(P2.u.uClip,o.shadowClip||clip);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);live.forEach(m=>m!==S.ground&&m.draw());gl.disable(gl.POLYGON_OFFSET_FILL);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,shFbo);gl.viewport(0,0,SH,SH);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P2.p);gl.uniformMatrix4fv(P2.u.uLVP,false,LVP);gl.uniform4fv(P2.u.uClip,o.shadowClip||clip);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);live.forEach(m=>m!==S.ground&&!m.still&&m.draw());gl.disable(gl.POLYGON_OFFSET_FILL);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.clearColor(...o.bgc,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const u=P1.u;gl.useProgram(P1.p);gl.uniformMatrix4fv(u.uVP,false,cam.VP);gl.uniformMatrix4fv(u.uLVP,false,LVP);gl.uniform3fv(u.uBg,o.bgc);gl.uniform3fv(u.uTint,o.tint||[.50,.44,.62]);gl.uniform3fv(u.uSun,sun);gl.uniform3fv(u.uEye,cam.eye);gl.uniform4fv(u.uClip,clip);gl.uniform4fv(u.uCap,o.cap||[0,0,0,0]);gl.uniform3fv(u.uFog,o.fog||[0,0,0]);
   const pr=o.prims;gl.uniform1i(u.uNP,pr?pr.n:0);if(pr){gl.uniform4fv(u.uPA,pr.A);gl.uniform4fv(u.uPB,pr.B)}gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shTex);gl.uniform1i(u.uSh,0);live.forEach(m=>m.draw());

@@ -18,10 +18,12 @@ let cur=null,time=0;
 
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 function open(p){const c=$('#card'),k=p.cat||p;$('#ctitle').textContent=p.title;
-  if(p.cat){const b=el('button',k.title,'btn');b.onclick=()=>open(k);const a=p.href&&el('a','Open it','go');if(a)a.href=p.href;$('#cbody').replaceChildren(...[p.img&&Object.assign(el('img'),{src:p.img,alt:p.title}),p.meta&&el('p',p.meta),a,el('p','Part of','part'),b,p.tags.length&&el('p','Tags','part'),...p.tags.map(t=>{const e=el('button',t,'tag');e.onclick=()=>{const w=OPT.find(o=>o.id==='web');location.hash='web';go('web');w.only(t)};return e})].filter(Boolean))}
+  if(p.cat){const b=el('button',k.title,'btn');b.onclick=()=>open(k);const a=p.href&&el('a','Open it','go');if(a)a.href=p.href;$('#cbody').replaceChildren(...[p.img&&Object.assign(el('img'),{src:p.img,alt:p.title}),p.meta&&el('p',p.meta),a,el('p','Part of','part'),b,p.tags.length&&el('p','Tags','part'),...p.tags.map(t=>{const e=el('button',t,'tag');e.onclick=()=>tagged(t);return e})].filter(Boolean))}
   else $('#cbody').replaceChildren(...[...p.el.children].slice(1).map(n=>n.cloneNode(true)));
   c.style.setProperty('--pc',k.el.style.getPropertyValue('--pc'));c.hidden=false;c.scrollTop=0;tip(null)}
-const shut=()=>{$('#card').hidden=true;$('#list').classList.remove('open')};
+/* every project that shares a tag */
+function tagged(t){const b=ITEMS.filter(i=>i.tags.includes(t)).map(i=>{const e=el('button',i.title,'btn');e.onclick=()=>open(i);return e});$('#ctitle').textContent=t;$('#cbody').replaceChildren(el('p',`${b.length} projects`),...b);$('#card').scrollTop=0}
+const shut=()=>{$('#card').hidden=true;$('#vers').hidden=true;$('#list').classList.remove('open')};
 function tip(p,x,y){const t=$('#tip');if(!p){t.classList.remove('on');return}t.textContent=p.title;t.classList.add('on');const w=t.offsetWidth;t.style.transform=`translate(${clamp(x-w/2,8,innerWidth-w-8)}px,${max(8,y-58)}px)`}
 
 function tools(){const o=cur,b=$('#tools');b.replaceChildren(...(o.tools||[]).map(t=>{const e=el('button','','btn');const set=()=>{e.textContent=typeof t.label==='function'?t.label():t.label;e.hidden=!e.textContent;if(t.on)e.setAttribute('aria-pressed',!!t.on())};e.onclick=()=>{t.do();e.blur();relabel()};e.set=set;set();return e}))}
@@ -31,8 +33,9 @@ function go(id){const o=OPT.find(o=>o.id===id)||OPT[0];if(o===cur)return;cur&&cu
   const r=document.documentElement.style;o.bgc=hex(o.bg);r.setProperty('--bg',o.bg);r.setProperty('--ink',o.ink||'#000');r.setProperty('--name',o.font);r.setProperty('--edge',o.edge||'transparent');r.setProperty('--fs',o.fs||1);$('meta[name=theme-color]').content=o.bg;
   Object.assign(cam,{yaw:0,pitch:.5,dist:16,fov:.6,tgt:[0,0,0],need:12},o.cam);cam.home={yaw:cam.yaw,pitch:cam.pitch};
   if(!o.ready){o.init();o.ready=1}
-  cam.zoom=1;$('#panel').hidden=true;o.enter&&o.enter();
+  cam.zoom=1;o.enter&&o.enter();
   say();near(null);tools();
+  if(/versions/.test(location.search)&&!last)$('#vers').hidden=false;
   document.querySelectorAll('#tabs a').forEach(a=>{if(a.hash==='#'+o.id){a.setAttribute('aria-current','page');if(innerWidth<=700)a.scrollIntoView({inline:'center',block:'nearest'})}else a.removeAttribute('aria-current')})}
 
 /* keys held down, and the little sign for what you are next to */
@@ -44,7 +47,7 @@ function bindPointer(){
   /* two fingers pinch to zoom */
   const fing=new Map;let gap=0;const spread=()=>{const[a,b]=[...fing.values()];return hypot(a[0]-b[0],a[1]-b[1])};
   canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){fing.set(e.pointerId,[e.clientX,e.clientY]);if(fing.size===2){gap=spread();if(took&&cur.up)cur.up(rayAt(ptr.x,ptr.y));took=false;moved=true}}if(active!==null)return;active=e.pointerId;try{canvas.setPointerCapture(e.pointerId)}catch(_){}ptr.x=sx=e.clientX;ptr.y=sy=e.clientY;st=performance.now();moved=false;ptr.down=true;ptr.over=true;ptr.touch=e.pointerType==='touch';vyaw=0;$('#card').hidden=true;took=e.button!==2&&!!(cur.down&&cur.down(rayAt(ptr.x,ptr.y)))});
-  addEventListener('pointermove',e=>{if(fing.has(e.pointerId)){fing.set(e.pointerId,[e.clientX,e.clientY]);if(fing.size>1){const g=spread(),[a,b]=[...fing.values()];zoomBy((1-g/gap)*620,(a[0]+b[0])/2,(a[1]+b[1])/2);gap=g;return}}if(active!==null&&e.pointerId!==active)return;const dx=e.clientX-ptr.x,dy=e.clientY-ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;ptr.over=e.target===canvas;ptr.fresh=true;
+  addEventListener('pointermove',e=>{if(fing.has(e.pointerId)){fing.set(e.pointerId,[e.clientX,e.clientY]);if(fing.size>1){const g=spread(),[a,b]=[...fing.values()];(cur.pinch?d=>cur.pinch(d):zoomBy)((1-g/gap)*620,(a[0]+b[0])/2,(a[1]+b[1])/2);gap=g;return}}if(active!==null&&e.pointerId!==active)return;const dx=e.clientX-ptr.x,dy=e.clientY-ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;ptr.over=e.target===canvas;ptr.fresh=true;
     if(ptr.down){if(hypot(ptr.x-sx,ptr.y-sy)>7)moved=true;if(took)cur.drag&&cur.drag(rayAt(ptr.x,ptr.y),dx,dy);else if(moved&&cur.orbit!==false){cam.yaw-=dx*.006;vyaw=-dx*.006;cam.pitch=clamp(cam.pitch+dy*.004,cur.pmin??.12,cur.pmax??1.3)}}
     else if(ptr.over&&cur.move)cur.move(rayAt(ptr.x,ptr.y),dx,dy)});
   const up=e=>{fing.delete(e.pointerId);if(e.pointerId!==active)return;active=null;if(!ptr.down)return;ptr.down=false;const r=rayAt(ptr.x,ptr.y);if(took&&cur.up)cur.up(r);if(!moved&&performance.now()-st<450&&e.type==='pointerup'){const p=cur.pick&&cur.pick(r);if(cur.tap&&cur.tap(r,p))return;if(p)open(p)}took=false;if(ptr.touch){ptr.over=false;tip(null)}};
@@ -55,7 +58,7 @@ function bindPointer(){
   addEventListener('keydown',e=>{if(e.key==='Escape')return shut();if(e.metaKey||e.ctrlKey||e.altKey||$('#list').classList.contains('open'))return;const t=OPT.find(o=>o.n===e.key);if(t)location.hash=t.id;if(cur.keys&&/^(Arrow|Space|Key[WASDE]$)/.test(e.code)){e.preventDefault();if(!e.repeat){keys.add(e.code);if(e.code==='KeyE'){if(nearP)open(nearP)}else{shut();cur.key&&cur.key(e.code)}}return}const k={ArrowUp:-120,ArrowDown:120}[e.key];if(k&&cur.wheel)cur.wheel(k,rayAt(innerWidth/2,innerHeight/2));const y={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(y&&cur.orbit!==false)cam.yaw+=y})}
 
 let last=0,slow=0,frames=0;
-function frame(now){requestAnimationFrame(frame);if(document.hidden||$('#list').classList.contains('open')){last=now;return}
+function frame(now){requestAnimationFrame(frame);if(document.hidden||!$('#vers').hidden||$('#list').classList.contains('open')){last=now;return}
   const raw=(now-last)/1000;last=now;const dt=clamp(raw,.001,.034);time+=dt;
   /* if a machine struggles, draw fewer pixels rather than fewer frames */
   if(++frames>20){slow=mix(slow,raw,.05);if(slow>.026&&quality>.5){quality=max(.5,quality-.12);slow=.016;frames=0}}
@@ -64,8 +67,9 @@ function frame(now){requestAnimationFrame(frame);if(document.hidden||$('#list').
   if(ptr.over&&!ptr.down&&!ptr.touch&&$('#card').hidden){const r=rayAt(ptr.x,ptr.y),p=o.pick&&o.pick(r);tip(p,ptr.x,ptr.y);canvas.style.cursor=p?'pointer':o.cursor||'grab'}else{tip(null);if(ptr.down)canvas.style.cursor=o.cursor||'grabbing'}}
 
 /* letter the words before the first frame so nothing pops in */
-const words1=()=>PROJ.forEach(p=>word(p.word));
+const words1=()=>PROJ.forEach(p=>word(p.word.replace('|',' ')));
 function start(){
+  $('#old').onclick=()=>{const o=document.documentElement.dataset.old;if(o)return location.href='../../?versions';shut();const v=$('#vers');v.hidden=false;v.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});v.querySelector('.close').focus()};if(/versions/.test(location.search))$('#old').click();
   $('#near').onclick=()=>nearP&&open(nearP);$('#all').onclick=()=>{$('#card').hidden=true;$('#list').classList.add('open');$('#list').focus()};document.querySelectorAll('.close').forEach(b=>b.onclick=shut);
   let ok=false;try{ok=initGL()}catch(e){console.error(e)}
   if(!ok){document.documentElement.classList.add('no3d');return}
