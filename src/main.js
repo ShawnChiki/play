@@ -74,5 +74,5 @@ function start(){
   let ok=false;try{ok=initGL()}catch(e){console.error(e)}
   if(!ok){document.documentElement.classList.add('no3d');return}
   $('#tabs').innerHTML=OPT.map(o=>`<a href="#${o.id}" style="--c:${o.bg};--t:${o.ink||'#000'}"><b>${o.n}</b>${o.name}</a>`).join('');
-  bindPointer();addEventListener('hashchange',()=>go(location.hash.slice(1)));
+  $('#tabs').hidden=OPT.length<2;bindPointer();addEventListener('hashchange',()=>go(location.hash.slice(1)));
   document.fonts.load('900 78px Chiki','Shawn').finally(()=>{words1();go(location.hash.slice(1));requestAnimationFrame(frame)})}

@@ -12,7 +12,7 @@ const cat=id=>PROJ.find(p=>p.id===id), yawOf=a=>qaxis(0,1,0,a);
 const RH=.36,TH=.36,SW=2.6,PAL=['yellow','blue','white','red','sky','black','orange','green','pink','lime','violet'];
 function rowsOf(p){if(p.rows)return p.rows;const out=[];let row=[],x=0;ITEMS.filter(t=>t.cat===p).forEach(t=>{const o=word(t.lab,40),w=max(.5,(t.lab.includes('|')?.29:.19)*o.a+.1);if(x+w>SW&&row.length){out.push(row);row=[];x=0}row.push({t,w});x+=w});if(row.length)out.push(row);
   let n=p.i*3;out.forEach((r,j)=>{const W=r.reduce((s,b)=>s+b.w,0),k=min(SW/W,1.45);let X=-W*k/2;for(const b of r){b.w*=k;b.x=X+b.w/2;X+=b.w;b.c=C[PAL[n%11]];n+=4;b.z=((n*7)%5-2)*.018}n+=2});return p.rows=out}
-const highOf=p=>rowsOf(p).length*RH+TH+1.25;
+const highOf=p=>rowsOf(p).length*RH+TH+1.25, tall=t=>t.h?rowsOf(t.p).length*RH*t.s0+t.h:0;
 const toy=(id,pos,yaw=0,s=1,o)=>({p:cat(id),pos,yaw,q:yawOf(yaw),s0:s,up:0,hop:0,hv:0,...o});
 const sizeOf=t=>(t.fit?mix(t.s0,min(t.s0,t.fit/highOf(t.p)),t.up):t.s0)*(1-.99*(t.shy||0));
 const liftUp=t=>{let y=0;const R=rowsOf(t.p);R.forEach((_,j)=>y+=RH*smooth(0,1,t.up*(R.length+.6)-j));return y};
@@ -29,10 +29,10 @@ const turned=(d,y,p)=>{const Y=atan2(d[0],d[2])+y,q=clamp(Math.asin(clamp(d[1],-
 const crom=(a,b,c,d,t)=>a.map((_,i)=>.5*(2*b[i]+(c[i]-a[i])*t+(2*a[i]-5*b[i]+4*c[i]-d[i])*t*t+(3*b[i]-a[i]-3*c[i]+d[i])*t*t*t));
 function rig(o){/* o: stops() [{p,t,f,w,name}], toys, box [min,max] to roam in, loop (a pose moved L worlds in), order */
   const G={u:0,to:0,inn:null,roam:null,ly:0,lp:0,oy:0,op:.06,idle:9,k:1,T:1,from:null,hot:null,o};let vel=[0,0,0],axis=0,acc=0,stopN=-1;
-  const wide=()=>innerWidth/innerHeight, fit=s=>{const f=s.f||.8,d=sub(s.p,s.t),l=len(d);return{p:add(s.t,mul(d,1/l),max(l,(s.w||0)/2/(Math.tan(f/2)*wide()))),t:s.t,f}};
+  const wide=()=>innerWidth/innerHeight, fit=s=>{const f=s.f||.8,d=sub(s.p,s.t),l=len(d);return{p:add(s.t,mul(d,1/l),max(l,(s.w||0)/2/(Math.tan(f/2)*wide()),(s.v||0)/2/Math.tan(f/2))),t:s.t,f}};
   const P=j=>{const n=o.stops().length;if(o.loop){const L=floor(j/n);return o.loop(fit(o.stops()[j-L*n]),L)}return fit(o.stops()[clamp(j,0,n-1)])};
   const path=u=>{const i=floor(u),x=u-i,e=mix(x,x*x*(3-2*x),.75),a=P(i-1),b=P(i),c=P(i+1),d=P(i+2);return{p:crom(a.p,b.p,c.p,d.p,e),t:crom(a.t,b.t,c.t,d.t,e),f:mix(b.f,c.f,e)}};
-  const inside=t=>{const f=.8,s=t.fit?min(t.s0,t.fit/highOf(t.p)):t.s0,H=highOf(t.p)*s,h=Math.tan(f/2),d=max(H/2/h*1.38,SW*s/2/(h*wide())*1.16)+.4*s,c=add(t.pos,[0,H*.47,0]);return{p:add(c,turned(qrot(t.q,[0,0,1]),G.oy,G.op),d),t:c,f}};
+  const inside=t=>{const f=t.f||.8,s=t.fit?min(t.s0,t.fit/highOf(t.p)):t.s0,H=tall(t)||highOf(t.p)*s,h=Math.tan(f/2),d=max(H/2/h*1.38,max(SW*s,t.w||0)/2/(h*wide())*1.16)+.4*s,c=add(t.pos,[0,H*.47,0]);return{p:add(c,turned(qrot(t.face||t.q,[0,0,1]),G.oy,G.op),d),t:c,f}};
   const aim=()=>G.inn?inside(G.inn):G.roam||path(G.u);
   const cut=(T=1.25)=>{G.from=G.now&&{p:G.now.p.slice(),t:G.now.t.slice(),f:G.now.f};G.k=calm?1:0;G.T=T};
   G.jump=pose=>{G.from=pose;G.now=pose};

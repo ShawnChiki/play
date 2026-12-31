@@ -93,3 +93,5 @@ a.go{margin:0 8px 8px 0}
 #vers .in{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:36px 28px}
 #vers a{color:#000;text-decoration:none;display:block}#vers img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;background:#ffd000;outline:3px solid #000;outline-offset:-3px}
 #vers a:hover img{outline-width:8px;outline-offset:-8px}#vers h3{font:900 26px/1.1 Chiki,sans-serif;margin:12px 0 4px}#vers .in p{margin:0 0 4px;line-height:1.4}#vers small{font-size:15px;color:#444}
+#tabs[hidden]{display:none}body:has(#tabs[hidden]) #foot{left:24px}
+@media (max-width:700px){body:has(#tabs[hidden]) #foot{left:14px;bottom:calc(16px + env(safe-area-inset-bottom))}body:has(#tabs[hidden]) #card{bottom:calc(14px + env(safe-area-inset-bottom))}}

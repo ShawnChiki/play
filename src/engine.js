@@ -30,7 +30,7 @@ const C=Object.fromEntries(Object.entries({red:'#ff2a1a',blue:'#1746ff',yellow:'
 const canvas=document.getElementById('stage');
 const gl=canvas.getContext('webgl2',{antialias:true,powerPreference:'high-performance'});
 let W=1,H=1,DPR=min(window.devicePixelRatio||1,2),quality=1;
-const railOf=()=>innerWidth>700?.06:0, liftOf=()=>innerWidth>700?.075:.12;
+const railOf=()=>0, liftOf=()=>innerWidth>700?.05:.1;
 
 function program(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
   gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name;u[k.replace('[0]','')]=gl.getUniformLocation(p,k)}return{p,u}}
@@ -138,7 +138,7 @@ function makeShapes(){
 const words={},ATW=2048;let shX=0,shY=0,shH=0,wctx,decals=[],dvao,dbuf,dcap=0;
 /* px = lettering size: big for categories, small for the many project names. A | starts a second line */
 function word(t,px=78){const o=words[t+px];if(o)return o;const L=t.split('|'),lh=px*1.02;wctx.font=`900 ${px}px Chiki`;const w=min(ATW,Math.ceil(max(...L.map(l=>wctx.measureText(l).width))+px*.24)),h=Math.ceil(lh*L.length+px*.24);
-  if(shX+w>ATW){shX=0;shY+=shH+2;shH=0}wctx.textAlign='center';L.forEach((l,i)=>wctx.fillText(l,shX+w/2,shY+px*.92+i*lh));const r=words[t+px]={u0:shX/ATW,v0:shY/ATW,u1:(shX+w)/ATW,v1:(shY+h)/ATW,a:w/h};shX+=w+2;shH=max(shH,h);words.dirty=true;return r}
+  if(shX+w>ATW){shX=0;shY+=shH+2;shH=0}if(shY+h>ATW){/* the sheet is full: wipe it and letter again only what is being looked at */for(const k in words)delete words[k];wctx.clearRect(0,0,ATW,ATW);shX=shY=shH=0;decals.length=0}wctx.textAlign='center';L.forEach((l,i)=>wctx.fillText(l,shX+w/2,shY+px*.92+i*lh));const r=words[t+px]={u0:shX/ATW,v0:shY/ATW,u1:(shX+w)/ATW,v1:(shY+h)/ATW,a:w/h};shX+=w+2;shH=max(shH,h);words.dirty=true;return r}
 /* print t on a surface: centre, orientation (faces its +z), widest and tallest it may be */
 function print(t,p,q,w,h,c=C.black,a=1,px){const o=word(t,px),k=min(w/o.a,h);let M=xf(p,q,[k*o.a,k,1]);if(WM)M=mmul(WM,M);decals.push(...M,c[0],c[1],c[2],a,o.u0,o.v0,o.u1,o.v1)}
 const FACES={front:Q0,back:qaxis(0,1,0,PI),left:qaxis(0,1,0,-PI/2),right:qaxis(0,1,0,PI/2),top:qaxis(1,0,0,-PI/2)};
