@@ -2,7 +2,7 @@ OPT.forEach((o,i)=>o.n=String((i+1)%10));/* tabs are numbered by their order in 
 /* MAIN: tabs, pointer, cards and the frame loop. Each option in options/ is one object:
    {id,name,bg,ink,font,hint, init(), step(dt,t), draw(), down/drag/up/tap/move/wheel, pick(ray), tools} */
 const $=s=>document.querySelector(s);
-const PCOL={parkour:'red',skateparks:'sky',games:'violet',tools:'blue',playgrounds:'green',movies:'black',installations:'orange',prints:'violet',inflatables:'pink',sculptures:'yellow',about:'white',teaching:'lime'};
+const PCOL={parkour:'red',skateparks:'sky',games:'violet',tools:'blue',playgrounds:'green',movies:'black',installations:'orange',prints:'violet',research:'sky',inflatables:'pink',sculptures:'yellow',about:'white',teaching:'lime'};
 const PROJ=[...document.querySelectorAll('#list article')].map((e,i)=>({id:e.id,word:e.dataset.word,title:e.querySelector('h2').textContent,el:e,c:C[PCOL[e.id]],i}));
 const css=c=>`rgb(${c.map(v=>round(v*255))})`;
 /* black or white words, whichever reads better on that colour */
@@ -61,7 +61,7 @@ let last=0,slow=0,frames=0;
 function frame(now){requestAnimationFrame(frame);if(document.hidden||!$('#vers').hidden||$('#list').classList.contains('open')){last=now;return}
   const raw=(now-last)/1000;last=now;const dt=clamp(raw,.001,.034);time+=dt;
   /* if a machine struggles, draw fewer pixels rather than fewer frames */
-  if(++frames>20){slow=mix(slow,raw,.05);if(slow>.026&&quality>.5){quality=max(.5,quality-.12);slow=.016;frames=0}}
+  if(++frames>20){slow=mix(slow,raw,.05);if(slow>.026&&quality>.62){quality=max(.62,quality-.12);slow=.016;frames=0}}
   if(!ptr.down){cam.yaw+=vyaw;vyaw*=.93}
   const o=cur,d0=cam.dist,n0=cam.need;o.step&&o.step(dt,time);cam.dist*=cam.zoom||1;cam.need*=cam.zoom||1;camera(o);cam.dist=d0;cam.need=n0;o.draw();render(o);
   if(ptr.over&&!ptr.down&&!ptr.touch&&$('#card').hidden){const r=rayAt(ptr.x,ptr.y),p=o.pick&&o.pick(r);tip(p,ptr.x,ptr.y);canvas.style.cursor=p?'pointer':o.cursor||'grab'}else{tip(null);if(ptr.down)canvas.style.cursor=o.cursor||'grabbing'}}

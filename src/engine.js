@@ -86,11 +86,13 @@ class Mesh{constructor(p,n,c,i,dyn){this.n=i.length;this.data=[];this.count=0;me
   /* send only vertices a to b of a surface that moves */
   part(p,n,a,b){for(const[k,d]of[[this.pb,p],[this.nb,n]]){gl.bindBuffer(gl.ARRAY_BUFFER,k);gl.bufferSubData(gl.ARRAY_BUFFER,a*12,d.subarray(a*3,b*3))}}
   update(p,n){gl.bindBuffer(gl.ARRAY_BUFFER,this.pb);gl.bufferSubData(gl.ARRAY_BUFFER,0,p);gl.bindBuffer(gl.ARRAY_BUFFER,this.nb);gl.bufferSubData(gl.ARRAY_BUFFER,0,n)}
-  upload(){this.count=this.data.length/20;if(!this.count)return;gl.bindBuffer(gl.ARRAY_BUFFER,this.ib);const a=new Float32Array(this.data);if(a.length>this.cap){this.cap=a.length*1.5|0;gl.bufferData(gl.ARRAY_BUFFER,this.cap*4,gl.DYNAMIC_DRAW)}gl.bufferSubData(gl.ARRAY_BUFFER,0,a);this.data.length=0}
+  /* fix = copies that stay put, kept at the front of the buffer and sent only when they change */
+  upload(){const F=this.fix?this.fix.length:0,n=F+this.data.length;this.count=n/20;if(!n)return;gl.bindBuffer(gl.ARRAY_BUFFER,this.ib);if(n>this.cap){this.cap=F+(this.data.length*1.5|0)+20;gl.bufferData(gl.ARRAY_BUFFER,this.cap*4,gl.DYNAMIC_DRAW);this.fixed=0}if(F&&!this.fixed){gl.bufferSubData(gl.ARRAY_BUFFER,0,this.fix);this.fixed=1}if(this.data.length)gl.bufferSubData(gl.ARRAY_BUFFER,F*4,new Float32Array(this.data));this.data.length=0}
   draw(){if(!this.count)return;gl.bindVertexArray(this.vao);gl.vertexAttrib3f(2,1,1,1);gl.drawElementsInstanced(gl.TRIANGLES,this.n,gl.UNSIGNED_INT,0,this.count)}}
 /* draw one: mesh, matrix, colour, gloss 0-0.9 (add 2 to take its colour from the height bands) */
 /* WM: when set, everything put or printed is moved by it first, for scenes inside scenes */
-let WM=null;const put=(m,mat,c,g=0)=>{if(WM)mat=mmul(WM,mat);m.data.push(...mat,c[0],c[1],c[2],g)};
+let WM=null;const fixAll=L=>{const M=new Map;for(const[m,mat,c,g]of L){M.has(m)||M.set(m,[]);M.get(m).push(...mat,c[0],c[1],c[2],g||0)}for(const m of meshes){m.fix=M.has(m)?new Float32Array(M.get(m)):null;m.fixed=0}};
+const put=(m,mat,c,g=0)=>{if(WM)mat=mmul(WM,mat);m.data.push(...mat,c[0],c[1],c[2],g)};
 
 function builder(){const p=[],n=[],i=[];return{p,n,i,
   quad(a,b,c,d,na,nb=na,nc=na,nd=na){const k=p.length/3;p.push(...a,...b,...c,...d);n.push(...na,...nb,...nc,...nd);i.push(k,k+1,k+2,k,k+2,k+3)},
@@ -127,7 +129,7 @@ const sph=(u,v)=>[sin(v*PI)*cos(u*TAU),-cos(v*PI),-sin(v*PI)*sin(u*TAU)];
 const arc=(cx,cy,r,a,b,n)=>Array.from({length:n+1},(_,i)=>{const t=mix(a,b,i/n);return[cx+r*cos(t),cy+r*sin(t)]});
 let S={};
 function makeShapes(){
-  S={ball:param((u,v)=>mul(sph(u,v),.5),28,16),
+  S={ball:param((u,v)=>mul(sph(u,v),.5),28,16),dot:param((u,v)=>mul(sph(u,v),.5),12,8),
     cyl:lathe([[0,-.5],[.5,-.5],[.5,.5],[0,.5]],18),
     drum:lathe([[0,-.5],[.45,-.5],[.5,-.45],[.5,.45],[.45,.5],[0,.5]],36),
     cone:lathe([[0,-.5],[.5,-.5],[.5,-.44],[.06,.5],[0,.5]],32),
@@ -180,7 +182,7 @@ const onPlane=(r,p,n)=>{const k=dot(r.d,n);if(abs(k)<1e-5)return null;const t=do
 const SUN=norm([.45,1,.5]),NOCLIP=[0,0,0,999];
 function render(o){
   const w=max(1,round(innerWidth*DPR*quality)),h=max(1,round(innerHeight*DPR*quality));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}W=w;H=h;
-  const live=meshes.filter(m=>m.data.length);live.forEach(m=>m.upload());
+  const live=meshes.filter(m=>m.data.length||m.fix);live.forEach(m=>m.upload());
   const R=o.shadow||12,c=o.shadowAt||cam.tgt,sun=o.sun||SUN,LV=look(add(c,sun,60),c,[0,0,-1]),LP=[1/R,0,0,0,0,1/R,0,0,0,0,-1/60,0,0,0,-1,1],la=o.lamp,lk=la&&1/Math.tan(la.fov/2),LVP=la?mmul([lk,0,0,0,0,lk,0,0,0,0,-(40+1)/39,-1,0,0,-80/39,0],look(la.p,la.t,[.01,0,-1])):mmul(LP,LV),clip=o.clip||NOCLIP;
   gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
   gl.bindFramebuffer(gl.FRAMEBUFFER,shFbo);gl.viewport(0,0,SH,SH);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P2.p);gl.uniformMatrix4fv(P2.u.uLVP,false,LVP);gl.uniform4fv(P2.u.uClip,o.shadowClip||clip);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);live.forEach(m=>m!==S.ground&&!m.still&&m.draw());gl.disable(gl.POLYGON_OFFSET_FILL);
